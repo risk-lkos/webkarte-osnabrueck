@@ -544,6 +544,12 @@ def bauen() -> dict:
             teile_md.append(f"<!--{MARKE}:{k['id']}:{f['id']}-->\n\n{f['md']}\n")
             ort = f"{k['datei']} › {f['titel']}"
             stil += [f"{ort}: {s}" for s in _stil_pruefen(f["md"])]
+            # Obsidian-Hervorhebungen ==...== erscheinen im Handbuch als rohe Gleichheitszeichen
+            hervor = r"==((?:(?!==)[^\n])+)=="
+            for treffer in re.findall(hervor, f["md"]):
+                warnungen.append(f"{ort}: Hervorhebung ==…== entfernen: „{treffer[:50]}…“")
+            if "==" in re.sub(hervor, "", f["md"]):
+                warnungen.append(f"{ort}: einzelnes == im Text, vermutlich eine nicht geschlossene Hervorhebung")
             text_klein = f["md"].lower()
             for falsch, richtig, hinweis in abgleich:
                 n = _treffer(falsch, f["md"])

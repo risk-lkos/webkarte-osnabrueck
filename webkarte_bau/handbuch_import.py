@@ -45,6 +45,9 @@ KAPITEL = [
      "von": r"^## Komplexe Klimarisiken", "bis": None},
 ]
 
+# Zeilen mit diesen Arbeitsnotizen fallen beim Import ganz weg
+ARBEITSNOTIZEN = ["Erst Methodik schreiben und anwenden"]
+
 # Folientitel: Arbeitsnotizen und englische Doppeltitel weg
 TITEL = {
     "Was sind Straßen? – Historische Einordnung und Funktion": "Was sind Straßen?",
@@ -170,10 +173,17 @@ def seiten_ergaenzen(text: str, lv: dict, log: list[str]) -> tuple[str, int, int
 
 def bereinigen(text: str, log: list[str]) -> str:
     text = re.sub(r"%%.*?%%", "", text, flags=re.S)
-    n = len(re.findall(r"==([^=\n]+)==", text))
+    # Hervorhebungen duerfen ein einzelnes = enthalten (etwa eine Formel im Absatz), nur kein ==
+    hervor = r"==((?:(?!==)[^\n])+)=="
+    n = len(re.findall(hervor, text))
     if n:
         log.append(f"{n} Obsidian-Hervorhebungen (==…==) entfernt, Text bleibt")
-        text = re.sub(r"==([^=\n]+)==", r"\1", text)
+        text = re.sub(hervor, r"\1", text)
+    for notiz in ARBEITSNOTIZEN:
+        zeilen = [z for z in text.splitlines() if notiz in z]
+        if zeilen:
+            log.append(f"Arbeitsnotiz entfernt: „{zeilen[0].strip()[:80]}“")
+            text = "\n".join(z for z in text.splitlines() if notiz not in z)
     for muster in (r"\(siehe Abbildung @fig:[\w-]+\)\s*", r"\(vgl\. Abbildung @fig:[\w-]+\)\s*"):
         n = len(re.findall(muster, text))
         if n:
