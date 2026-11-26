@@ -111,6 +111,9 @@ KONTEXT = {
 SCHAUBILD = {
     "farben": {"1": "#fb464c", "2": "#e9973f", "3": "#e0de71", "4": "#44cf6e", "5": "#53dfdd", "6": "#a882ff"},
     "rand": "#8a8f98", "kante": "#8a8f98", "hervorhebung": H.WARM, "fuellung": 0.14, "gruppe_fuellung": 0.06,
+    # Erklaerer und Animationen im Handbuch (Dijkstra, Sperrung, Saum, Index, Komposit)
+    "weg": H.WARM, "umweg": "#7570b3", "fest": "#1b9e77", "aktuell": "#e6ab02", "gesperrt": "#d7191c",
+    "kreis": "#8a8f98", "saum": "#53dfdd", "wolke": "#9aa3ad",
 }
 
 

@@ -58,6 +58,14 @@ MARKE = "HB"
 SONDERTYPEN = {"bedienung", "glossar"}
 SCHAUBILD_MD = HB_MD / "schaubilder"
 SCHAUBILD_ZIEL = ZIEL / "schaubilder"
+# Schaubild-Typen und die Datendatei in schaubilder/, die sie brauchen (None = rechnet mit den Kartendaten)
+SCHAUBILD_TYPEN = {"canvas": None, "balltal": None, "simpson": "simpson", "dijkstra": "beispielnetz",
+                   "perzentil": None, "verschneidung": None, "hschema": "hschema", "komposit": "komposit",
+                   "belastungsprofil": None}
+SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "mittel"},
+                  "hschema": {"pluvial", "fluvial"}, "komposit": {"stapel", "puffer"},
+                  "verschneidung": {"pluvial", "fluvial", "hitze", "compound_hitze"},
+                  "perzentil": {"importance", "pluvial", "hitze"}}
 SEITEN = {"top", "bottom", "left", "right"}
 
 
@@ -251,6 +259,25 @@ def karte_pruefen(k: dict | None, kontext: dict) -> list[str]:
             aus.append(f"Ebene unbekannt: {e}")
     if k.get("kontext") and k["kontext"] not in {"aktiv", "gesamt", "gesamt_dunkel", "aktiv_dunkel", "keiner"}:
         aus.append(f"Kontextnetz unbekannt: {k['kontext']}")
+    # menge: {spalte: wert} blendet nur die Kanten ein, die alle Bedingungen erfuellen
+    menge = k.get("menge")
+    if menge is not None:
+        if not isinstance(menge, dict) or not menge:
+            aus.append("menge muss eine Zuordnung Spalte: Wert sein")
+        else:
+            for sp in menge:
+                if sp not in kontext["spalten"]:
+                    aus.append(f"Spalte unbekannt in menge: {sp}")
+    # klassen: nur diese Klassen der kategorialen Variable zeigen
+    if k.get("klassen") is not None:
+        var = k.get("variable") or kontext["preset_variable"].get(k.get("preset"))
+        werte = kontext["werte"].get(var)
+        if not werte:
+            aus.append(f"klassen braucht eine kategoriale Variable, gefunden: {var}")
+        else:
+            for w in k["klassen"]:
+                if str(w) not in werte:
+                    aus.append(f"Klasse unbekannt für {var}: {w}")
     return aus
 
 
@@ -261,6 +288,9 @@ def _kontext() -> dict:
     layers = (DOCS / "js" / "layers.js").read_text(encoding="utf-8")
     ebenen = set(re.findall(r"\bid:\s*'([a-z0-9_]+)'", config + layers))
     return {"presets": {p["id"] for p in meta["presets"]}, "variablen": {v["id"] for v in meta["variablen"]},
+            "preset_variable": {p["id"]: p.get("variable") for p in meta["presets"]},
+            "werte": {v["id"]: [str(w) for w in v["werte"]] for v in meta["variablen"] if v.get("werte")},
+            "spalten": set(meta.get("spalten", {})),
             "basemaps": {b["id"] for b in meta["basemaps"]}, "ebenen": ebenen,
             "begriffe": set(glossar.get("begriffe", {})), "bedienung": set(glossar.get("bedienung", {})),
             "kapitel": set()}
@@ -583,10 +613,20 @@ def bauen() -> dict:
     for k in aus_kapitel:
         for f in k["folien"]:
             sb = f.get("schaubild")
-            if sb and sb.get("typ", "canvas") == "canvas" and sb.get("quelle") not in schaubilder:
-                warnungen.append(f"{k['id']} › {f['titel']}: Schaubild unbekannt: {sb.get('quelle')}")
-            if sb and sb.get("typ") == "simpson" and (sb.get("quelle") or "simpson") not in schaubilder:
-                warnungen.append(f"{k['id']} › {f['titel']}: Daten für das Schaubild simpson fehlen (schaubilder/simpson.json)")
+            if not sb:
+                continue
+            typ = sb.get("typ", "canvas")
+            ort = f"{k['id']} › {f['titel']}"
+            if typ not in SCHAUBILD_TYPEN:
+                warnungen.append(f"{ort}: Schaubild-Typ unbekannt: {typ}")
+            elif typ == "canvas" and sb.get("quelle") not in schaubilder:
+                warnungen.append(f"{ort}: Schaubild unbekannt: {sb.get('quelle')}")
+            elif SCHAUBILD_TYPEN[typ] and (sb.get("quelle") or SCHAUBILD_TYPEN[typ]) not in schaubilder:
+                d = sb.get("quelle") or SCHAUBILD_TYPEN[typ]
+                warnungen.append(f"{ort}: Daten für das Schaubild {typ} fehlen (schaubilder/{d}.json)")
+            modi = SCHAUBILD_MODI.get(typ)
+            if modi and sb.get("modus") and sb["modus"] not in modi:
+                warnungen.append(f"{ort}: Modus unbekannt für {typ}: {sb['modus']} (möglich: {', '.join(sorted(modi))})")
 
     teile, gesehen = [], set()
     for k in aus_kapitel:

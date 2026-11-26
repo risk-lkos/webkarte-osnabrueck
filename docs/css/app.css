@@ -471,6 +471,37 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .sbx-treiber.sb-gewaehlt circle { stroke: var(--akzent); stroke-width: 4.5; }
 .sb-fokus .sbx-blatt, .sb-fokus .sbx-treiber { opacity: .3; transition: opacity .2s ease; }
 .sb-fokus .sbx-blatt.sb-teil, .sb-fokus .sbx-treiber.sb-teil { opacity: 1; }
+/* Erklaerer (Dijkstra, Perzentilrang, Verschneidungsindex, H-Schema, Komposit, Belastungsprofil) */
+.sbx-gruppe { display: inline-flex; flex-wrap: wrap; gap: 0; }
+.sbx-gruppe button { border-radius: 0; margin-left: -1px; }
+.sbx-gruppe button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.sbx-gruppe button:last-child { border-radius: 0 6px 6px 0; }
+.sbx-wert { min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--fg2); }
+.sbx-regler select { font-size: 12.5px; }
+.sbx-achse { font-family: var(--schrift); font-size: 11.5px; fill: var(--fg2); }
+.sbx-leinwand { display: block; max-width: 100%; margin: 0 auto; touch-action: manipulation; }
+.versch-leinwand, .hs-leinwand { max-width: 520px; cursor: crosshair; }
+.profil-leinwand { cursor: pointer; }
+.dj-kante.klickbar, .dj-knoten.zentrum { cursor: pointer; }
+.dj-kante.klickbar:hover path:last-of-type { filter: brightness(1.15); stroke-width: 7; }
+.dj-zeit { font-family: var(--schrift); font-size: 12px; font-weight: 600; fill: var(--fg); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; pointer-events: none; }
+.dj-zeit.dj-anders { fill: var(--akzent); }
+.dj-kreuz { font-size: 20px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.dj-zentrum { font-family: var(--schrift); font-size: 12.5px; font-weight: 700; fill: var(--fg); pointer-events: none; }
+.dj-zentrum.auf-farbe { fill: #fff; }
+.dj-name { font-family: var(--schrift); font-size: 10.5px; fill: var(--fg2); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.dj-badge { font-family: var(--schrift); font-size: 12px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; fill: var(--fg2); }
+.dj-badge.fest { fill: var(--fg); }
+.dj-badge.leer { opacity: .55; }
+.dj-chip { font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--bg3); }
+.perz-ziehen { cursor: ew-resize; }
+.hs-chips button { display: inline-flex; align-items: center; gap: 4px; }
+.hs-farbe { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.hs-status { padding: 4px 12px 2px; min-height: 1.4em; }
+.hs-seg.klickbar { cursor: pointer; }
+.hs-seg.blass { opacity: .3; }
+.hs-seg-text { font-family: var(--schrift); font-size: 13px; font-weight: 700; fill: var(--fg); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.komposit-wert { font-family: var(--schrift); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 /* Vollbild innerhalb des Handbuchs */
 .sb.sb-gross { position: absolute; inset: 0; z-index: 11; margin: 0; border-radius: 0; display: flex; flex-direction: column; box-shadow: var(--schatten); }
 .sb.sb-gross .sb-buehne { flex: 1; max-height: none; aspect-ratio: auto !important; height: auto; }

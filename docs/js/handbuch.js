@@ -12,7 +12,7 @@ WK.handbuch = (() => {
     folgtCb: null, standEl: null, kaertchen: null, bildBox: null,
     offen: false, extern: false, win: null, merkKlassen: null,
     reiter: ['start'], aktiv: 'start', folie: {},
-    vorher: null, angewendet: null, hbEbenen: new Set(), hbKante: null,
+    vorher: null, angewendet: null, hbEbenen: new Set(), hbKante: null, hbMenge: false, hbKlassen: false, setztKarte: false,
     karteFolgt: true, index: null, popAnker: null, popTimer: null,
   };
   const reduziert = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -70,7 +70,12 @@ WK.handbuch = (() => {
     S.buehne.addEventListener('mouseout', e => { const c = e.target.closest && e.target.closest('.citation'); if (c) popSpaeterZu(); });
     document.addEventListener('keydown', taste, true);
     WK.bus.on('auswahl', id => kaertchen(id));
-    WK.bus.on('variable', () => { if (S.kaertchen && WK.karte.auswahl !== null) kaertchen(WK.karte.auswahl); });
+    WK.bus.on('variable', () => {
+      if (S.kaertchen && WK.karte.auswahl !== null) kaertchen(WK.karte.auswahl);
+      // eine von Hand gewaehlte Karte behaelt keine Kantenmenge des Handbuchs
+      if (!S.setztKarte && S.hbMenge) mengeAus();
+      if (!S.setztKarte) S.hbKlassen = false;
+    });
   }
 
   // Breite der angedockten Ansicht mit der Maus ziehen
@@ -441,6 +446,7 @@ WK.handbuch = (() => {
     if (!S.vorher && WK.url) S.vorher = WK.url.bauen();
     const alt = S.angewendet || {};
     const gleich = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
+    S.setztKarte = true;
     try {
       // Filter der Nutzerin oder des Nutzers stoeren die Folie: zuruecksetzen, ausser die Folie bringt eigene mit
       if (WK.filter && (spec.filter || WK.filter.aktiv())) WK.filter.setZustand(spec.filter || {});
@@ -454,6 +460,20 @@ WK.handbuch = (() => {
       else if (spec.leer && K.setLeer) K.setLeer(spec.kontext || 'gesamt');
       if (spec.kontext && K.kontext !== spec.kontext) K.setKontext(spec.kontext, spec.kontext.endsWith('_dunkel') ? 'netz_dunkel' : null, spec.kontext.startsWith('gesamt') ? 'Straßennetz' : null);
       if (spec.basemap && WK.basemaps.aktuell !== spec.basemap) WK.basemaps.setzen(K.map, spec.basemap, 'kontext_netz');
+      // Kantenmenge der Folie, etwa eine Schnittmenge im Belastungsprofil: {spalte: wert}, fehlende Werte zaehlen als 0
+      if (spec.menge && typeof spec.menge === 'object') {
+        const teile = Object.entries(spec.menge).map(([sp, w]) => ['==', ['coalesce', ['get', sp], typeof w === 'number' ? 0 : ''], w]);
+        const uf = WK.filter ? WK.filter.ausdruck() : null;
+        K.setFilter(uf ? ['all', uf, ...teile] : (teile.length === 1 ? teile[0] : ['all', ...teile]));
+        S.hbMenge = true;
+      } else if (S.hbMenge) mengeAus();
+      // nur bestimmte Klassen einer kategorialen Variable zeigen
+      const werte = (K.meta && K.meta.typ === 'kategorial' && K.meta.werte) || [];
+      if (Array.isArray(spec.klassen) && werte.length) {
+        const soll = new Set(spec.klassen.map(String));
+        for (const w of werte) if (K.kategorieAus(w) === soll.has(String(w))) K.setKategorieAus(w, !soll.has(String(w)));
+        S.hbKlassen = true;
+      } else if (S.hbKlassen) { for (const w of werte) if (K.kategorieAus(w)) K.setKategorieAus(w, false); S.hbKlassen = false; }
       // Ebenen: nur die vom Handbuch eingeblendeten wieder ausblenden, von Hand geschaltete bleiben
       const soll = new Set(spec.ebenen || []);
       for (const e of [...S.hbEbenen]) if (!soll.has(e)) { WK.layers.setzen(e, false); S.hbEbenen.delete(e); }
@@ -466,7 +486,12 @@ WK.handbuch = (() => {
         else if (typeof spec.ansicht === 'object') K.map.flyTo({ center: [spec.ansicht.lng, spec.ansicht.lat], zoom: spec.ansicht.zoom, bearing: spec.ansicht.bearing || 0, duration: 700 });
       } else if (kante !== null && (erzwingen || alt.kante !== spec.kante)) K.fokus(kante, { maxZoom: 15 });
     } catch (e) { console.warn('Handbuch: Kartenansicht', e); }
+    S.setztKarte = false;
     S.angewendet = Object.assign({}, spec);
+  }
+  function mengeAus() {
+    S.hbMenge = false;
+    if (WK.filter) WK.filter.anwenden(true); else WK.karte.setFilter(null);
   }
   // Kartenansicht aus einem Link oder Schaubild-Schritt: mit den Vorgaben des Kapitels (Kontextnetz, Hintergrund),
   // aber ohne den Ausschnitt zu verstellen, solange die Angabe keinen eigenen nennt
@@ -480,7 +505,8 @@ WK.handbuch = (() => {
     const z = WK.url.parse(S.vorher) || {};
     for (const e of [...S.hbEbenen]) WK.layers.setzen(e, false);
     S.hbEbenen.clear();
-    if (WK.filter) WK.filter.setZustand(z.filter || {});
+    S.hbMenge = false; S.hbKlassen = false;
+    if (WK.filter) WK.filter.setZustand(z.filter || {}); else WK.karte.setFilter(null);
     if (z.kante === undefined) WK.karte.waehlen(null);
     if (!z.preset && !z.variable) WK.karte.setPreset(WK.config.karte.startPreset, { ohneAnsicht: true });
     if (!z.kontext && !z.preset && z.variable) WK.karte.setKontext('aktiv');

@@ -158,6 +158,35 @@ Determinanten als Blüte mit den Treibern der Arbeit, Inhalte aus `schaubilder/s
 Treiber mit ◉ stellen die Karte ein). Datendateien `*.json` im Schaubild-Ordner übernimmt der Build
 unverändert und prüft ihre Kartenverweise.
 
+Erklärer der Methode (gemeinsame Werkzeuge in `schaubilder/werkzeug.js` als `WK.sbx`):
+
+- `dijkstra`: Verbindungsbedeutung am Beispielnetz (`schaubilder/beispielnetz.json` im Vault) in fünf
+  Modi: `saum` (Ausweichraum mit Fünf-Kilometer-Saum, Vergleich ohne Saum), `vereinfachen` (Sackgassen
+  iterativ, Kurvenknoten auflösen), `dijkstra` (Schritt für Schritt mit Tempo), `sperren` (Umweg und
+  Reisezeitanstieg eines Paares) und `mittel` (Anstieg über alle relevanten Paare, alle Kanten
+  nacheinander, Knopf zu den echten Kanten). Gerechnet wird wie in `link_importance_parallel.py`:
+  Summe der Anstiege durch die Zahl der relevanten Paare, gesperrt werden Kanten mit Mitte im Landkreis.
+- `perzentil`: Rohwerte und Perzentilränge der echten Kanten (Modi `importance`, `pluvial`, `hitze`),
+  Vergleich mit der Min-Max-Normierung, Wert ziehen zeigt den Rang.
+- `verschneidung`: alle Kanten der Bezugsmenge als Punkte aus Rang der Verbindungsbedeutung und Rang
+  der Gefahr (Modi `pluvial` mit `imp_pct_pluvial` × `dv_pct`, `fluvial` mit `imp_pct_nb` ×
+  `haz_pct_nb`, `hitze` mit `imp_pct` × `heat_pct`), oberstes Dezil, additiver Vergleich, gedachte
+  Kante über zwei Regler, Klick wählt die Kante in der Karte.
+- `hschema`: Gefährdungsstufen H1 bis H6 aus Tiefe und Geschwindigkeit mit allen Kanten als Punkte
+  (`pluvial`) und die Zuordnung der fluvialen Tiefenklassen (`fluvial`), Stufen und Texte aus
+  `schaubilder/hschema.json`.
+- `komposit`: Pixelreihe des heißesten Pixels mit wählbarem Perzentil und Mindestzahl der Termine
+  (`stapel`) und Puffer je Kante mit Kronenbreite, Innenradius und Mindestbelegung (`puffer`), Daten
+  aus `schaubilder/komposit.json`.
+- `belastungsprofil`: Schnittmengen der obersten Dezile, gezählt aus `hoch_pluvial`,
+  `hoch_fluvial_bf` und `hoch_heat`; ein Klick zeigt genau diese Kanten in der Karte.
+
+Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
+Kanten ein, die alle Bedingungen erfüllen (fehlende Werte zählen als 0), `klassen: [..]` zeigt nur
+diese Klassen einer kategorialen Variable. Beides verschwindet mit der nächsten Folie oder sobald
+Voreinstellung oder Variable von Hand gewechselt werden. Die Farben der Erklärer (Weg, Umweg,
+festgelegt, aktuell, gesperrt, Kreis, Saum, Wolke) stehen im Abschnitt `schaubild` des Farbschemas.
+
 Theoriekapitel: `webkarte_bau/handbuch_import.py` hat den alten Theorieblock (Whole Draft) einmalig in
 fünf Kapiteldateien des Vaults übertragen (Wortlaut erhalten, Begriffe der abgegebenen Fassung,
 Seitenzahlen aus `Literaturverweise.md` bei hinreichend ähnlicher Aussage). Jede Änderung steht in

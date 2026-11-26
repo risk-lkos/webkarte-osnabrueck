@@ -333,6 +333,7 @@
   }
  },
  "schaubild": {
+  "aktuell": "#e6ab02",
   "farben": {
    "1": "#fb464c",
    "2": "#e9973f",
@@ -341,11 +342,18 @@
    "5": "#53dfdd",
    "6": "#a882ff"
   },
+  "fest": "#1b9e77",
   "fuellung": 0.14,
+  "gesperrt": "#d7191c",
   "gruppe_fuellung": 0.06,
   "hervorhebung": "#d95f02",
   "kante": "#8a8f98",
-  "rand": "#8a8f98"
+  "kreis": "#8a8f98",
+  "rand": "#8a8f98",
+  "saum": "#53dfdd",
+  "umweg": "#7570b3",
+  "weg": "#d95f02",
+  "wolke": "#9aa3ad"
  },
  "stufen_bereich": [
   0.2,
