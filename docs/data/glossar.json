@@ -10,16 +10,18 @@
    ]
   },
   "aktive_kante": {
-   "titel": "Aktive Kante",
-   "kurz": "Kante mit Link Importance größer als 0: Ihre Sperrung verlängert mindestens eine Verbindung zwischen den 129 Gemeindezentren. Das sind 4.212 Kanten. Nur für sie werden die Verschneidungsindizes gebildet; die übrigen erscheinen als graues Kontextnetz.",
+   "titel": "Topologisch aktive Kante",
+   "kurz": "Kante mit Verbindungsbedeutung größer als 0: Ihre Sperrung verlängert mindestens eine Verbindung zwischen den 129 Gemeindezentren. Das sind 4.212 Kanten. Nur für sie werden die Verschneidungsindizes gebildet; die übrigen erscheinen als graues Kontextnetz.",
    "siehe": [
     "link_importance",
     "demand_nodes"
-   ]
+   ],
+   "glossar": "Topologisch aktive Kante",
+   "lang": "Kante mit einer Verbindungsbedeutung größer null. Die aktiven Kanten bilden in allen drei Gefahrenbetrachtungen die Bezugsmenge der Perzentilränge; im Untersuchungsraum sind es 4.212 von 72.238 Kanten."
   },
   "link_importance": {
-   "titel": "Link Importance",
-   "glossar": "Link Importance",
+   "titel": "Verbindungsbedeutung (Link Importance)",
+   "glossar": "Verbindungsbedeutung (Link Importance)",
    "kurz": "Maß für die Bedeutung einer Kante im Netz: Um wie viele Sekunden steigt die Reisezeit im Durchschnitt je Quell-Ziel-Paar, wenn diese Kante gesperrt wird und alle kürzesten Wege neu berechnet werden. Hoch bei Kanten ohne gute Ausweichroute, über die viele Verbindungen laufen.",
    "siehe": [
     "demand_nodes",
@@ -28,16 +30,16 @@
     "redundanz",
     "site_exposure"
    ],
-   "lang": "Netzwerktopologisches Vulnerabilitätsmaß nach Jenelius et al.: der mittlere Reisezeitanstieg je Quell-Ziel-Paar, der entsteht, wenn eine Kante gesperrt und die kürzesten Wege neu berechnet werden. Misst die kantenbezogene Bedeutung im Netz (fehlende Redundanz und Umwegkosten, V1; Bündelung kürzester Wege, V3) und ist von der nachfrageseitigen Site Exposure abzugrenzen (Jenelius et al. 2006)."
+   "lang": "Netzwerktopologisches Vulnerabilitätsmaß nach Jenelius et al. (2006): der durchschnittliche Reisezeitanstieg je Quell-Ziel-Paar in Sekunden, der entsteht, wenn eine Kante gesperrt und die kürzesten Wege mit dem Dijkstra-Algorithmus neu berechnet werden. Bündelt die nicht getrennt messbaren Treiber fehlende Redundanz und Umwegkosten (V1) sowie Bündelung kürzester Wege auf Engpasskanten (V3). Vgl. Standortbetroffenheit."
   },
   "demand_nodes": {
    "titel": "Demand Nodes (Gemeindezentren)",
    "glossar": "Demand Nodes",
-   "kurz": "Die 129 Gemeindezentren im Landkreis und in den Nachbarkreisen, die als Start- und Zielpunkte der Netzwerkanalyse dienen. Über alle Verbindungen zwischen ihnen wird die Link Importance gemittelt.",
+   "kurz": "Die 129 Gemeindezentren im Landkreis und in den Nachbarkreisen, die als Start- und Zielpunkte der Netzwerkanalyse dienen. Über alle Verbindungen zwischen ihnen wird die Verbindungsbedeutung gemittelt.",
    "siehe": [
     "link_importance"
    ],
-   "lang": "Die geokodierten Gemeindezentren im Landkreis und den Nachbarkreisen, die als Quell- und Zielpunkte (Origin-Destination) der Netzwerkanalyse dienen. In dieser Arbeit 129 Standorte, erhoben über die Pendlerverflechtung der Bundesagentur für Arbeit; aus ihnen ergeben sich die gerichteten Quell-Ziel-Paare, über die die Link Importance gemittelt wird."
+   "lang": "Die 129 geokodierten Gemeindezentren im Landkreis und den Nachbarkreisen, die als Quell- und Zielpunkte der Netzwerkanalyse dienen. Ausgewählt über die Pendlerverflechtungen des Pendleratlas der Bundesagentur für Arbeit; aus ihnen ergeben sich 16.512 gerichtete Quell-Ziel-Paare (129 × 128), über die die Verbindungsbedeutung gleichgewichtet gemittelt wird."
   },
   "cut_link": {
    "titel": "Cut Link",
@@ -47,26 +49,26 @@
     "link_importance",
     "redundanz"
    ],
-   "lang": "Kante, deren Ausfall mindestens ein Quell-Ziel-Paar vollständig trennt, sodass keine Ausweichroute mehr besteht. Wird als eigenes binäres Merkmal (V2) neben der Link Importance geführt (Jenelius et al. 2006)."
+   "lang": "Verbindung, deren Sperrung Teile des Netzes vollständig vom Rest trennt, sodass keine Ausweichroute mehr besteht (Jenelius und Mattsson 2015)."
   },
   "redundanz": {
    "titel": "Redundanz",
    "glossar": "Redundanz (Redundancy)",
-   "kurz": "Verfügbarkeit von mehr als einer Route zwischen zwei Orten. Fehlt sie, steigt die Link Importance der verbleibenden Kante.",
+   "kurz": "Verfügbarkeit von mehr als einer Route zwischen zwei Orten. Fehlt sie, steigt die Verbindungsbedeutung der verbleibenden Kante.",
    "siehe": [
     "link_importance",
     "cut_link"
    ],
-   "lang": "Verfügbarkeit von mehr als einer Route zwischen zwei Netzwerkknoten. Aktiv redundante Routen werden im Normalbetrieb genutzt; passiv redundante Routen werden nur im Störungsfall aktiviert (Snelder et al. 2012; Vodák et al. 2015; Rivera Royero et al. 2022)."
+   "lang": "Verfügbarkeit von mehr als einem Weg zwischen zwei Netzwerkknoten. Aktive Redundanz verteilt den Verkehr bereits im Alltagsbetrieb auf mehrere Routen, passive Redundanz wird erst im Störungsfall aktiviert (Snelder et al. 2012; Rivera-Royero et al. 2022). In dieser Arbeit gemeinsam mit den Umwegkosten als Verwundbarkeitstreiber V1 erfasst."
   },
   "site_exposure": {
-   "titel": "Site Exposure",
-   "glossar": "Site Exposure",
-   "kurz": "Gegenstück zur Link Importance aus Sicht eines Ortes: der ungünstigste Reisezeitanstieg für einen Standort über alle Kantensperrungen. Die Karte zeigt die kantenbezogene Link Importance, weil auch die Gefahren je Kante vorliegen.",
+   "titel": "Standortbetroffenheit (Site Exposure)",
+   "glossar": "Standortbetroffenheit (Site Exposure)",
+   "kurz": "Gegenstück zur Verbindungsbedeutung aus Sicht eines Ortes: der ungünstigste Reisezeitanstieg für einen Standort über alle Kantensperrungen. Die Karte zeigt die kantenbezogene Verbindungsbedeutung, weil auch die Gefahren je Kante vorliegen.",
    "siehe": [
     "link_importance"
    ],
-   "lang": "Nachfrageseitiges Gegenstück zur Link Importance nach Jenelius et al.: der für einen Standort (Demand Node) ungünstigste Reisezeitanstieg über alle Kantensperrungen. In dieser Arbeit wird die kantenbezogene Link Importance verwendet, da die Gefahr ebenfalls kantenbezogen vorliegt (Jenelius et al. 2006)."
+   "lang": "Nachfrageseitiges Gegenstück zur Verbindungsbedeutung nach Jenelius et al. (2006): Sie misst, welche Orte oder Gemeinden am stärksten von Verbindungsausfällen betroffen wären. Kommt in dieser Arbeit nicht zum Einsatz, da die Gefahr ebenfalls kantenbezogen vorliegt."
   },
   "perzentilnormierung": {
    "titel": "Perzentilrang (Perzentilnormierung)",
@@ -77,7 +79,7 @@
     "verschneidungsindex",
     "oberstes_dezil"
    ],
-   "lang": "Ersetzung eines Messwerts durch seinen Rang innerhalb einer Bezugsmenge, ausgedrückt als Anteil zwischen 0 und 1. Macht Gefahren mit unterschiedlichen Einheiten vergleichbar und hängt — anders als die Min-Max-Normierung — nicht an einzelnen Extremwerten des Datensatzes. Grundlage des Verschneidungsindex."
+   "lang": "Ersetzung eines Messwerts durch seinen Perzentilrang innerhalb einer Bezugsmenge, ausgedrückt als Anteil zwischen 0 und 1. Macht Gefahren mit unterschiedlichen Einheiten vergleichbar und hängt — anders als die Min-Max-Normierung — nicht an den Extremwerten des Datensatzes. Grundlage des Verschneidungsindex."
   },
   "bezugsmenge": {
    "titel": "Bezugsmenge",
@@ -89,18 +91,18 @@
   "verschneidungsindex": {
    "titel": "Verschneidungsindex",
    "glossar": "Verschneidungsindex",
-   "kurz": "Produkt aus dem Perzentilrang der Gefahrengröße und dem Perzentilrang der Link Importance, gebildet über die betroffenen aktiven Kanten. Werte zwischen 0 und 1; hoch nur dort, wo hohe Gefährdung und hohe Netzbedeutung zusammenfallen. Es gibt ihn für Starkregen (vi_pct), Flusshochwasser (vi_pct_fluvial) und Hitze (vi_pct_heat).",
+   "kurz": "Produkt aus dem Perzentilrang der Gefahrengröße und dem Perzentilrang der Verbindungsbedeutung, gebildet über die betroffenen aktiven Kanten. Werte zwischen 0 und 1; hoch nur dort, wo hohe Gefährdung und hohe Verbindungsbedeutung zusammenfallen. Es gibt ihn für Starkregen (vi_pct), Flusshochwasser (vi_pct_fluvial) und Hitze (vi_pct_heat).",
    "siehe": [
     "perzentilnormierung",
     "link_importance",
     "oberstes_dezil",
     "rohindex"
    ],
-   "lang": "Kantenbezogener Index aus der multiplikativen Verknüpfung der Perzentilränge von Gefahrengröße und Link Importance innerhalb der betroffenen und aktiven Kanten. Hebt Kanten hervor, die zugleich hohe Gefährdung und hohe Netzbedeutung tragen (vi_pct pluvial, vi_pct_fluvial fluvial, vi_pct_heat thermisch)."
+   "lang": "Kantenbezogener multiplikativer Kompositindikator aus den Perzentilrängen von Gefahrengröße und Verbindungsbedeutung innerhalb der betroffenen und zugleich aktiven Kanten (vi_pct). Die multiplikative Form hebt Kanten hervor, die in beiden Dimensionen zugleich weit oben liegen; ein kleiner Faktor hält den Index klein. Gebildet für Starkregen, Flusshochwasser und Hitze nach derselben Rechenvorschrift; der Begriff bezeichnet den GIS-Overlay, aus dem er hervorgeht (OECD 2008)."
   },
   "rohindex": {
    "titel": "Unnormierte Fassung eines Index",
-   "kurz": "Produkt aus Link Importance in Sekunden und der Gefahrengröße, ohne Perzentilnormierung. Die Arbeit stellt es je Wassergefahr der normierten Fassung gegenüber, um zu zeigen, wie sich die Perzentilnormierung auf die Rangfolge auswirkt.",
+   "kurz": "Produkt aus Verbindungsbedeutung in Sekunden und der Gefahrengröße, ohne Perzentilnormierung. Die Arbeit stellt es je Wassergefahr der normierten Fassung gegenüber, um zu zeigen, wie sich die Perzentilnormierung auf die Rangfolge auswirkt.",
    "siehe": [
     "verschneidungsindex"
    ]
@@ -122,11 +124,13 @@
    ]
   },
   "robustheit": {
-   "titel": "Variantenrobustheit und Robustheitskern",
-   "kurz": "Variantenrobustheit meint die Unempfindlichkeit der Rangfolge gegenüber der methodischen Setzung. Für den thermischen Verschneidungsindex gibt es vier Bewertungsvarianten; die 23 Kanten, die in allen vier unter den Top 25 bleiben, bilden den thermischen Robustheitskern (varianteninvariante Kernmenge).",
+   "titel": "Robustheitskern und Bewertungsvarianten",
+   "kurz": "Robustheit meint die Stabilität der Rangfolge unter alternativen methodischen Setzungen. Für den thermischen Verschneidungsindex gibt es vier Bewertungsvarianten. Die 23 Kanten, die in allen vier unter den Top 25 bleiben, bilden den thermischen Robustheitskern.",
    "siehe": [
     "top25"
-   ]
+   ],
+   "glossar": "Robustheitskern",
+   "lang": "Die Kanten, die über alle geprüften Bewertungsvarianten des thermischen Index hinweg zu den höchstrangigen zählen (ranking robustness). Im Untersuchungsraum 23 Kanten, ausnahmslos unbeschattet und asphaltiert (Foster et al. 2013; OECD 2008)."
   },
   "gefaehrdungsstufe": {
    "titel": "Gefährdungsstufe (H1 bis H6)",
@@ -137,16 +141,14 @@
     "querbauwerk",
     "hqextrem"
    ],
-   "lang": "Sechsstufige Einordnung der Überflutungsgefahr (H1 bis H6) nach dem Produkt aus Wassertiefe und Fließgeschwindigkeit, das die Passierbarkeit für Fahrzeuge und Personen sowie die strukturelle Gebäudegefährdung abbildet (Smith et al.). Bei fehlenden Geschwindigkeitsdaten (fluvial) reduziert sich das Schema auf reine Tiefenschwellen und beginnt effektiv bei H2."
+   "lang": "Sechsstufige Einordnung der Überflutungsgefahr (H1 bis H6) nach dem Produkt aus Wassertiefe und Fließgeschwindigkeit, das die Passierbarkeit für Fahrzeuge und Personen sowie die Gebäudegefährdung abbildet (Smith et al.). Beim Flusshochwasser fehlen Geschwindigkeitsdaten, sodass sich das Schema auf Tiefenschwellen bei annähernd stehendem Wasser reduziert und effektiv bei H2 beginnt."
   },
   "ortsgekoppelt": {
-   "titel": "Ortsgekoppelt",
-   "glossar": "Ortsgekoppelt",
+   "titel": "Verknüpfung am selben Stützpunkt",
    "kurz": "Überflutungstiefe und Fließgeschwindigkeit werden am selben Punkt der Kante verknüpft, weil die tiefste und die schnellste Stelle nicht zusammenfallen müssen.",
    "siehe": [
     "gefaehrdungsstufe"
-   ],
-   "lang": "Rechenweise, bei der Wassertiefe und Fließgeschwindigkeit am selben Stützpunkt verknüpft werden, da die tiefste und die schnellste Stelle einer Kante nicht zusammenfallen müssen. Grundlage der pluvialen Intensitätsberechnung."
+   ]
   },
   "querbauwerk": {
    "titel": "Querbauwerk (Brücke, Tunnel)",
@@ -156,7 +158,7 @@
     "gefaehrdungsstufe",
     "betroffenheit"
    ],
-   "lang": "Brücken- oder Tunnelkante, an der die Gefahrenübertragung nicht den Fahrbahnzustand, sondern das Wasser unter dem Bauwerk erfasst. Querbauwerke werden über die OpenStreetMap-Markierungen identifiziert und mangels Angaben zu lichter Höhe und Höhenlage der Zufahrten aus der Wasserbewertung ausgeschlossen."
+   "lang": "Brücken-, Tunnel-, Über- oder Unterführungskante. Da sich bei übereinanderliegenden Straßen nicht sauber unterscheiden lässt, wo das Wasser steht, und Tunnel und Unterführungen baulich anders geschützt sind, werden Querbauwerke bei beiden Wassergefahren vollständig ausgeschlossen. Die Identifikation erfolgt über die bridge- und tunnel-Markierungen der OpenStreetMap-Rohdaten."
   },
   "betroffenheit": {
    "titel": "Betroffenheit",
@@ -165,7 +167,7 @@
    "siehe": [
     "exposition"
    ],
-   "lang": "Binärer Auswahlfilter der Exposition (E1): Eine Kante gilt als betroffen, sobald sie den Gefahrenraum berührt, unabhängig von Mindestlänge oder -fläche. Der Umfang der Berührung — überfluteter Anteil oder Länge — bildet den Expositionsumfang (E2)."
+   "lang": "Expositionstreiber E1: Jede Berührung einer Kante mit dem Gefahrenraum gilt als Betroffenheit, unabhängig von Mindestlänge oder -fläche. Der Umfang der Berührung — überfluteter Anteil bzw. überflutete Länge, bei Hitze die Pufferabdeckung — bildet den Umfang der Exposition (E2). Bei Hitze gilt die Betroffenheit universell, da jede Kante eine Temperatur trägt."
   },
   "hqextrem": {
    "titel": "HQextrem",
@@ -175,14 +177,16 @@
     "uesg",
     "gefaehrdungsstufe"
    ],
-   "lang": "Extremes Hochwasserszenario der Hochwassergefahrenkarten nach EG-HWRM-Richtlinie, das Ereignisse jenseits eines hundertjährlichen Hochwassers (HQ100) abbildet. Datengrundlage der fluvialen Gefahr in dieser Arbeit (NLWKN)."
+   "lang": "Extremszenario der Hochwassergefahrenkarten nach der EG-HWRM-Richtlinie: ein seltenes Extremhochwasser, dessen Eintrittswahrscheinlichkeit deutlich unter der des hundertjährlichen Hochwassers (HQ100) liegt. Datengrundlage der fluvialen Gefahr in dieser Arbeit (NLWKN)."
   },
   "uesg": {
    "titel": "Überschwemmungsgebiet und Prüffall",
    "kurz": "Wasserrechtliche Überschwemmungsgebiete und Risikogebiete weisen nur die Ausdehnung aus, keine Tiefe. Kanten, die allein darin liegen, führt die Arbeit als Prüffälle: betroffen, aber ohne Gefährdungsstufe und ohne Index.",
    "siehe": [
     "hqextrem"
-   ]
+   ],
+   "glossar": "Prüffall",
+   "lang": "Kante, die allein in einer fluvialen Ausdehnungsebene ohne Tiefenangabe liegt (wasserrechtliche Überschwemmungsgebiete, §78b-Risikogebiete, HQextrem-Ausdehnung; G-f2). Da für sie keine Gefährdungsstufe bestimmbar ist, wird sie gekennzeichnet, geht aber nicht in die Indexbildung ein."
   },
   "lst": {
    "titel": "Landoberflächentemperatur (LST)",
@@ -193,17 +197,17 @@
     "komposit",
     "beschattung_tcd"
    ],
-   "lang": "Satellitengestützt gemessene Temperatur der Erd- bzw. Fahrbahnoberfläche (hier Landsat 8/9, thermales Band). Als Indikator der Materialbeanspruchung der Lufttemperatur überlegen, da sonnenexponierter Asphalt weit höhere Temperaturen erreicht. Korreliert negativ mit dem Vegetationsanteil und positiv mit dem Versiegelungsgrad (Weng et al. 2004)."
+   "lang": "Satellitengestützt gemessene Temperatur der Erd- bzw. Fahrbahnoberfläche (hier Landsat 8/9, Thermalband ST_B10; ECOSTRESS als Kreuzvergleich). Als Indikator der Materialbeanspruchung der Lufttemperatur überlegen, da sonnenexponierter Asphalt bis zu 65 °C erreicht. Korreliert negativ mit dem Vegetationsanteil und positiv mit dem Versiegelungsgrad (Weng et al. 2004)."
   },
   "hitzewellenlage": {
-   "titel": "Hitzewellenlage (90. Perzentil)",
-   "glossar": "Hitzewellenlage",
+   "titel": "Komposittemperatur (90. Perzentil)",
+   "glossar": "Komposittemperatur",
    "kurz": "Das 90. Perzentil der Landoberflächentemperatur je Rasterzelle über alle ausgewerteten Aufnahmen. Es bildet die heißen Spitzen ab, die das Material schädigen, nicht den durchschnittlichen Sommertag.",
    "siehe": [
     "lst",
     "komposit"
    ],
-   "lang": "Das pixelweise 90. Perzentil der Landoberflächentemperatur über die ausgewerteten Aufnahmetermine; Hauptgröße der thermischen Gefahr (G-h1). Bildet die schädigungsrelevanten Lastspitzen ab, da die Materialschädigung überproportional mit der Temperatur wächst und nicht vom durchschnittlichen Sommertag getrieben wird."
+   "lang": "Thermische Gefahrengröße G-h1: das 90. Perzentil aller gültigen Terminwerte der Landoberflächentemperatur je Pixel, gebildet als pixelbasiertes Perzentilkomposit. Bildet die schädigungsrelevanten Lastspitzen ab, da die Materialschädigung überproportional mit der Temperatur wächst. Über die Zonenstatistik wird sie als mittlerer Wert im 50-m-Puffer auf die Kante übertragen; die geordneten Kantenwerte einer Bewertungsvariante bilden deren Temperaturserie (White et al. 2014)."
   },
   "komposit": {
    "titel": "Komposit",
@@ -213,7 +217,7 @@
     "lst",
     "hitzewellenlage"
    ],
-   "lang": "Aus einer Zeitreihe einzelner Satellitenszenen pixelweise abgeleitetes, zusammengesetztes Rasterbild. Für die Hitzeanalyse werden die Tagesschichten zu zwei Kompositen verdichtet: dem 90. Perzentil (Hitzewellenlage) als Hauptgröße und dem Median als Sensitivitätsvariante."
+   "lang": "Aus einer Zeitreihe einzelner Satellitenaufnahmen pixelweise abgeleitetes, zusammengesetztes Rasterbild. Für die Hitzeanalyse werden die Tagesschichten der Aufnahmetermine zu zwei Kompositen verdichtet: der Komposittemperatur (90. Perzentil) als Hauptgröße und dem Median als Vergleichsvariante (White et al. 2014)."
   },
   "beschattung_tcd": {
    "titel": "Baumbedeckung und Versiegelung",
@@ -225,13 +229,11 @@
   },
   "compound_index": {
    "titel": "Compound-Index",
-   "glossar": "Compound-Index",
    "kurz": "Produkt der Perzentilränge zweier Gefahren auf derselben Kante. Bei Starkregen und Flusshochwasser steht dahinter ein gemeinsamer Auslöser, der Niederschlag: Zwei für sich nicht extreme Größen können zusammen eine extreme Belastung ergeben.",
    "siehe": [
     "compound_events",
     "belastungsprofil"
-   ],
-   "lang": "Multiplikative Verknüpfung der Perzentilränge des pluvialen Verschneidungsindex und der fluvialen Gefährdungsstufe. Operationalisiert das über einen gemeinsamen meteorologischen Auslöser kausal gekoppelte Zusammentreffen zweier Wassergefahren auf netzbedeutsamen Kanten, aus dessen Kombination je für sich nicht extremer Größen eine extreme Belastung entstehen kann (Leonard et al. 2014; Simpson et al. 2021). Vgl. Belastungsprofil."
+   ]
   },
   "compound_events": {
    "titel": "Compound Events",
@@ -240,7 +242,7 @@
    "siehe": [
     "compound_index"
    ],
-   "lang": "Ereignisse, bei denen mehrere klimatische oder geophysikalische Treiber zeitlich oder räumlich korrelieren oder sequenziell interagieren und dadurch überproportionale Auswirkungen erzeugen. Beispiel: gesättigte Böden + Starkregen → Überflutung. Im Simpson-Framework als „Weather and Climate Events\" bezeichnet (Simpson et al. 2021)."
+   "lang": "Extreme Auswirkungen, die von mehreren statistisch abhängigen Variablen oder Ereignissen abhängen; auch eine Kombination für sich genommen nicht extremer Variablen kann zu einer extremen Auswirkung führen (Leonard et al. 2014). Im Simpson-Framework der Gefahrendeterminante zugeordnet und von der Aggregation abgegrenzt (Simpson et al. 2021). Ein Compound-Index beschreibt entsprechend die kausal gekoppelte Gleichzeitigkeit; er wird in dieser Arbeit nicht gebildet. Vgl. Aggregation, Belastungsprofil."
   },
   "belastungsprofil": {
    "titel": "Belastungsprofil",
@@ -251,7 +253,7 @@
     "compound_index",
     "querbauwerk"
    ],
-   "lang": "Überlagerung der drei gefahrenspezifischen Verschneidungsindizes (pluvial, fluvial, thermisch) auf dem Netz. Bildet die zweite, nicht kausal gekoppelte Ebene der Determinanten-Interaktion — ein \"Multi-Hazard-Profil der Mehrfachbelastung\" derselben Kante. Anders als der Compound-Index bildet es kein Produkt, sondern stuft eine Kante je Gefahr als hoch belastet ein, sobald sie das oberste Dezil ihres jeweiligen Index erreicht; die Schwelle ist relativ definiert, da die Bezugsmengen der Gefahren erheblich differieren (de Angeli et al. 2022; Simpson et al. 2021). Vgl. Compound-Index."
+   "lang": "Zweite Ebene der Determinanten-Interaktion: die Überlagerung der drei gefahrenspezifischen Verschneidungsindizes (pluvial, fluvial, thermisch) auf demselben Netz. Eine Kante gilt als hoch belastet, sobald sie das oberste Dezil ihres jeweiligen Index erreicht; die Schwelle ist relativ definiert, da die Bezugsmengen der Gefahren erheblich voneinander abweichen. Das Profil ist als Zusammenschau der je Gefahr höchstbewerteten Kanten zu lesen, nicht als gemeinsame Eintrittswahrscheinlichkeit, und bildet eine Aggregation, keine Compound-Betrachtung ab (Simpson et al. 2021). Vgl. Aggregation, Compound Events."
   },
   "baulastebene": {
    "titel": "Baulastebene (Baulastträger)",
@@ -265,12 +267,12 @@
   "gefahr": {
    "titel": "Gefahr (Hazard)",
    "glossar": "Gefahr (Hazard)",
-   "kurz": "Das auslösende Ereignis oder der physikalische Zustand, hier Starkregen, Flusshochwasser und Hitze. In der Karte als Gefahrengröße je Kante: Gefährdungsstufe, Überflutungstiefe oder Hitzewellenlage.",
+   "kurz": "Das auslösende Ereignis oder der physikalische Zustand, hier Starkregen, Flusshochwasser und Hitze. In der Karte als Gefahrengröße je Kante: Gefährdungsstufe, Überflutungstiefe oder Komposittemperatur.",
    "siehe": [
     "exposition",
     "verwundbarkeit"
    ],
-   "lang": "Im Simpson-Framework: Nicht ein isoliertes physikalisches Ereignis, sondern das Resultat interagierender atmosphärischer und geophysikalischer Treiber. Umfasst singuläre Extremwetterereignisse ebenso wie compound events und physische Vorbedingungen (Simpson et al. 2021). Bei Faturechi und Miller-Hooks (2015) in drei Kategorien unterteilt: natürliche Ereignisse, technologische Ausfälle und intentionale Angriffe."
+   "lang": "Im Simpson-Framework nicht ein isoliertes physikalisches Ereignis, sondern das Resultat interagierender atmosphärischer und geophysikalischer Treiber wie Temperatur, Niederschlag oder Windgeschwindigkeit. Umfasst physische Vorbedingungen wie gesättigte Böden sowie compound weather and climate events (Simpson et al. 2021). In dieser Arbeit Starkregen, Flusshochwasser und Hitze."
   },
   "exposition": {
    "titel": "Exposition",
@@ -281,18 +283,18 @@
     "gefahr",
     "verwundbarkeit"
    ],
-   "lang": "Im Simpson-Framework: Die raum-zeitliche Präsenz von menschlichen, ökologischen oder technologischen Systemen an Orten, an denen Gefahren auftreten können. Ist nicht statisch, sondern kann sich durch spezifische Treiber dynamisch akkumulieren (Simpson et al. 2021)."
+   "lang": "Im Simpson-Framework die raum-zeitliche Präsenz menschlicher, ökologischer oder technologischer Systeme an Orten, an denen Gefahren auftreten können. Sie verändert sich im Zeitverlauf und kann durch spezifische Treiber akkumulieren (Simpson et al. 2021). Für Straßeninfrastruktur akkumuliert sie durch Investitionsstau und veraltete Planungsstandards. In dieser Arbeit über die Treiber Betroffenheit (E1) und Umfang (E2) erfasst. Von der Exposition der RNP-Forschung im Sinne der konditionalen Vulnerabilität nach Jenelius et al. (2006) zu unterscheiden."
   },
   "verwundbarkeit": {
    "titel": "Verwundbarkeit (Vulnerabilität)",
-   "glossar": "Verwundbarkeit (Vulnerability)",
-   "kurz": "Die Anfälligkeit des Netzes, durch eine Gefahr in seiner Funktion beeinträchtigt zu werden. In der Karte über die Link Importance abgebildet: Wie stark leidet die Erreichbarkeit, wenn die Kante ausfällt.",
+   "glossar": "Verwundbarkeit / Vulnerabilität (Vulnerability)",
+   "kurz": "Die Anfälligkeit des Netzes, durch eine Gefahr in seiner Funktion beeinträchtigt zu werden. In der Karte über die Verbindungsbedeutung abgebildet: Wie stark leidet die Erreichbarkeit, wenn die Kante ausfällt.",
    "siehe": [
     "link_importance",
     "gefahr",
     "exposition"
    ],
-   "lang": "Im Simpson-Framework: Die Prädisposition eines Systems, durch das Auftreten einer Gefahr nachteilig beeinflusst zu werden (Simpson et al. 2021). Im RNP-Kontext: Die Anfälligkeit eines Netzwerkes für Vorfälle, die zu einer erheblichen Beeinträchtigung der Funktionsfähigkeit führen können (Berdica 2002). Einziges RNP-Konzept, das eine negative Netzwerkeigenschaft misst (Rivera Royero et al. 2022). Setzt sich zusammen aus Eintrittswahrscheinlichkeit und Konsequenzen; bei seltenen Extremereignissen kann die Wahrscheinlichkeit ausgespart werden (konditionelle Vulnerabilität/Exposition nach Jenelius et al. 2006)."
+   "lang": "In dieser Arbeit synonym verwendet. Im Simpson-Framework die Prädisposition eines Systems, durch das Auftreten einer Gefahr nachteilig beeinflusst zu werden, einschließlich Sensitivität und fehlender Bewältigungs- und Anpassungskapazität (Simpson et al. 2021). In der RNP-Forschung nach Berdica (2002) die Anfälligkeit des Straßenverkehrssystems gegenüber Vorfällen, die zu erheblichen Beeinträchtigungen seiner Funktionsfähigkeit führen können. In dieser Arbeit über die Verbindungsbedeutung erfasst. Vgl. Konditionale Vulnerabilität."
   },
   "starkregen_szenarien": {
    "titel": "Starkregen-Szenarien (BKG)",
@@ -312,17 +314,19 @@
   },
   "materielle_anfaelligkeit": {
    "titel": "Materielle Anfälligkeit",
-   "kurz": "Bei Hitze kommt zur Netzbedeutung eine materielle Anfälligkeit hinzu, die an Belag, Beton und Brücke hängt. Der Fahrbahnbelag stammt aus OpenStreetMap; Kanten ohne Angabe sind als asphaltiert approximiert und markiert. Betonbeläge und Brücken werden nicht bewertet. Die Beschattung geht nicht als eigener Faktor in den Index ein, weil ihr Kühleffekt schon in der Oberflächentemperatur steckt.",
+   "kurz": "Bei Hitze kommt zur Verbindungsbedeutung eine materielle Anfälligkeit hinzu, die an Belag, Beton und Brücke hängt. Der Fahrbahnbelag stammt aus OpenStreetMap; Kanten ohne Angabe sind als asphaltiert approximiert und markiert. Betonbeläge und Brücken werden nicht bewertet. Die Beschattung geht nicht als eigener Faktor in den Index ein, weil ihr Kühleffekt schon in der Oberflächentemperatur steckt.",
    "siehe": [
     "beschattung_tcd",
     "robustheit",
     "lst"
-   ]
+   ],
+   "glossar": "Materielle Anfälligkeit",
+   "lang": "Empfindlichkeit des Fahrbahnbelags, die die netzwerktopologische Vulnerabilität bei Hitze ergänzt: Sie beschreibt, wie stark dieselbe Temperatur einen Abschnitt je nach Belag schädigt. Wirkt anders als die Verbindungsbedeutung nur bei Hitze und geht als Aufschlag der Bewertungsvarianten ein. Datengrundlage sind die Belagsangaben aus OpenStreetMap."
   }
  },
  "gruppen": {
   "importance": {
-   "kurz": "Wie wichtig ist eine Kante für die Erreichbarkeit im Landkreis? Grundlage ist die Link Importance: der Reisezeitverlust, wenn die Kante gesperrt wird.",
+   "kurz": "Wie wichtig ist eine Kante für die Erreichbarkeit im Landkreis? Grundlage ist die Verbindungsbedeutung: der Reisezeitanstieg, wenn die Kante gesperrt wird.",
    "begriffe": [
     "link_importance",
     "aktive_kante",
@@ -331,7 +335,7 @@
    ]
   },
   "pluvial": {
-   "kurz": "Überflutung durch Starkregen: Gefährdungsstufen H1 bis H6 aus der Starkregen-Hinweiskarte des BKG (100 mm in einer Stunde) und der Verschneidungsindex mit der Netzbedeutung.",
+   "kurz": "Überflutung durch Starkregen: Gefährdungsstufen H1 bis H6 aus der Starkregen-Hinweiskarte des BKG (100 mm in einer Stunde) und der Verschneidungsindex mit der Verbindungsbedeutung.",
    "begriffe": [
     "gefaehrdungsstufe",
     "verschneidungsindex",
@@ -350,7 +354,7 @@
    ]
   },
   "heat": {
-   "kurz": "Thermische Gefahr: Hitzewellenlage der Landoberflächentemperatur aus Satellitendaten, thermische Exposition und thermischer Verschneidungsindex, dazu die Indikatoren der materiellen Anfälligkeit (Belag, Beton, Beschattung).",
+   "kurz": "Thermische Gefahr: Komposittemperatur der Landoberflächentemperatur aus Satellitendaten, thermische Exposition und thermischer Verschneidungsindex, dazu die Indikatoren der materiellen Anfälligkeit (Belag, Beton, Beschattung).",
    "begriffe": [
     "lst",
     "hitzewellenlage",
@@ -386,7 +390,7 @@
  },
  "variablen": {
   "imp_pct100": {
-   "kurz": "Rang der Link Importance unter den 4.212 aktiven Kanten, von 0 bis 100. 80 heißt: Diese Kante ist für die Erreichbarkeit wichtiger als 80 % der aktiven Kanten. Die Abbildung der Arbeit teilt in fünf gleich große Gruppen (Quintile).",
+   "kurz": "Rang der Verbindungsbedeutung unter den 4.212 aktiven Kanten, von 0 bis 100. 80 heißt: Diese Kante ist für die Erreichbarkeit wichtiger als 80 % der aktiven Kanten. Die Abbildung der Arbeit teilt in fünf gleich große Gruppen (Quintile).",
    "begriffe": [
     "link_importance",
     "perzentilnormierung",
@@ -408,14 +412,14 @@
    ]
   },
   "imp_pct_pluvial": {
-   "kurz": "Perzentilrang der Link Importance innerhalb der vom Starkregen betroffenen aktiven Kanten. Andere Bezugsmenge als beim Hitze-Index, deshalb ein eigener Wert.",
+   "kurz": "Perzentilrang der Verbindungsbedeutung innerhalb der vom Starkregen betroffenen aktiven Kanten. Andere Bezugsmenge als beim Hitze-Index, deshalb ein eigener Wert.",
    "begriffe": [
     "bezugsmenge",
     "perzentilnormierung"
    ]
   },
   "imp_pct_nb": {
-   "kurz": "Perzentilrang der Link Importance innerhalb der brückenfreien fluvialen Bezugsmenge (138 Kanten).",
+   "kurz": "Perzentilrang der Verbindungsbedeutung innerhalb der brückenfreien fluvialen Bezugsmenge (138 Kanten).",
    "begriffe": [
     "bezugsmenge",
     "querbauwerk"
@@ -427,7 +431,7 @@
    ]
   },
   "aktiv": {
-   "kurz": "Die Kante hat eine Link Importance größer als 0.",
+   "kurz": "Die Kante hat eine Verbindungsbedeutung größer als 0.",
    "begriffe": [
     "aktive_kante"
    ]
@@ -440,7 +444,7 @@
    ]
   },
   "vi_pct": {
-   "kurz": "Zeigt, wo hohe Starkregengefahr auf hohe Netzbedeutung trifft: Produkt der beiden Perzentilränge, 0 bis 1, gebildet über die 3.455 pluvial betroffenen und aktiven Kanten. Werte nahe 1 bilden die Spitzengruppe.",
+   "kurz": "Zeigt, wo hohe Starkregengefahr auf hohe Verbindungsbedeutung trifft: Produkt der beiden Perzentilränge, 0 bis 1, gebildet über die 3.455 pluvial betroffenen und aktiven Kanten. Werte nahe 1 bilden die Spitzengruppe.",
    "begriffe": [
     "verschneidungsindex",
     "bezugsmenge",
@@ -519,7 +523,7 @@
    ]
   },
   "vi_pct_fluvial": {
-   "kurz": "Zeigt, wo hohe Hochwassergefahr (HQextrem) auf hohe Netzbedeutung trifft: Produkt der beiden Perzentilränge, 0 bis 1, ohne Brücken. 138 Kanten; für diese Gefahr das Endergebnis der Arbeit.",
+   "kurz": "Zeigt, wo hohe Hochwassergefahr (HQextrem) auf hohe Verbindungsbedeutung trifft: Produkt der beiden Perzentilränge, 0 bis 1, ohne Brücken. 138 Kanten; für diese Gefahr das Endergebnis der Arbeit.",
    "begriffe": [
     "verschneidungsindex",
     "hqextrem",
@@ -585,7 +589,7 @@
    ]
   },
   "lst_p90_mean": {
-   "kurz": "Hitzewellenlage der Kante: 90. Perzentil der Landoberflächentemperatur aus Landsat 8 und 9, als Zonenstatistik im 50-m-Puffer. Liegt für fast alle Kanten vor, nicht nur für die aktiven.",
+   "kurz": "Komposittemperatur der Kante: 90. Perzentil der Landoberflächentemperatur aus Landsat 8 und 9, als Zonenstatistik im 50-m-Puffer. Liegt für fast alle Kanten vor, nicht nur für die aktiven.",
    "begriffe": [
     "lst",
     "hitzewellenlage",
@@ -593,14 +597,14 @@
    ]
   },
   "heat_pct": {
-   "kurz": "Rang der Oberflächentemperatur (LST, 90. Perzentil) unter den aktiven Kanten, 0 bis 1. Zeigt, welche Kanten besonders heiß werden, noch ohne Gewichtung mit der Netzbedeutung.",
+   "kurz": "Rang der Oberflächentemperatur (LST, 90. Perzentil) unter den aktiven Kanten, 0 bis 1. Zeigt, welche Kanten besonders heiß werden, noch ohne Gewichtung mit der Verbindungsbedeutung.",
    "begriffe": [
     "perzentilnormierung",
     "lst"
    ]
   },
   "vi_pct_heat": {
-   "kurz": "Zeigt, wo hohe Oberflächentemperatur auf hohe Netzbedeutung trifft: Produkt aus dem Temperatur-Rang und dem Rang der Link Importance über die aktiven Kanten, 0 bis 1.",
+   "kurz": "Zeigt, wo hohe Oberflächentemperatur auf hohe Verbindungsbedeutung trifft: Produkt aus dem Temperatur-Rang und dem Rang der Verbindungsbedeutung über die aktiven Kanten, 0 bis 1.",
    "begriffe": [
     "verschneidungsindex",
     "lst",
@@ -952,7 +956,7 @@
   },
   "erweiterte_werte": {
    "titel": "Kernwerte und erweiterte Werte",
-   "kurz": "Kernwerte sind die zwei bis drei Größen je Gruppe, die für das Verständnis genügen: etwa Link Importance in Sekunden und ihr Rang, Gefährdungsstufe, Überflutungstiefe und Verschneidungsindex, Hitzewellenlage und thermischer Verschneidungsindex. Fehlt einer Kante ein Kernwert, rückt ein Ersatzwert nach. Erweiterte Werte zeigt alle Zwischengrößen, Rohindizes und Varianten. Die gerade in der Karte gezeigte Variable ist immer dabei. Die Einstellung gilt auch für den Vergleich angepinnter Kanten und bleibt im Browser gespeichert.",
+   "kurz": "Kernwerte sind die zwei bis drei Größen je Gruppe, die für das Verständnis genügen: etwa Verbindungsbedeutung in Sekunden und ihr Rang, Gefährdungsstufe, Überflutungstiefe und Verschneidungsindex, Komposittemperatur und thermischer Verschneidungsindex. Fehlt einer Kante ein Kernwert, rückt ein Ersatzwert nach. Erweiterte Werte zeigt alle Zwischengrößen, Rohindizes und Varianten. Die gerade in der Karte gezeigte Variable ist immer dabei. Die Einstellung gilt auch für den Vergleich angepinnter Kanten und bleibt im Browser gespeichert.",
    "begriffe": [
     "verschneidungsindex",
     "link_importance",
@@ -1004,7 +1008,7 @@
   },
   "heat": {
    "titel": "Tipp: das Temperaturraster dazu einblenden",
-   "text": "Die Kantenwerte stammen aus der Hitzewellenlage, dem 90. Perzentil der Landoberflächentemperatur. Das Raster dahinter zeigt, wie Ortslagen, Wald und Offenland die Temperatur im Straßenumfeld prägen.",
+   "text": "Die Kantenwerte stammen aus der Komposittemperatur, dem 90. Perzentil der Landoberflächentemperatur. Das Raster dahinter zeigt, wie Ortslagen, Wald und Offenland die Temperatur im Straßenumfeld prägen.",
    "aktionen": [
     {
      "label": "Temperaturraster einblenden",
@@ -1026,5 +1030,267 @@
     }
    ]
   }
- }
+ },
+ "arbeit": [
+  {
+   "titel": "Adaptive Resilienz",
+   "text": "Resilienz, die während und nach Störungsereignissen aus den zur Bewältigung eingesetzten Ressourcen und Maßnahmen entsteht. Sie kann durch Lernen anwachsen, aber auch wieder „vergessen\" werden, wenn das institutionelle Gedächtnis verblasst. Vgl. Inhärente Resilienz (Zhou et al. 2010)."
+  },
+  {
+   "titel": "Aggregation",
+   "text": "Im Simpson-Framework das zufällige Zusammentreffen mehrerer unabhängiger Risiken, im Unterschied zum Compound Event mit kausal verknüpften, sich verstärkenden Treibern (z. B. zeitgleiches Erdbeben und Waldbrand). Das Belastungsprofil dieser Arbeit bildet eine Aggregation ab, keine Compound-Betrachtung (Simpson et al. 2021)."
+  },
+  {
+   "titel": "Attraktionsbereich (Domain of Attraction)",
+   "text": "Von Holling (1973) eingeführter Bereich im Zustandsraum, innerhalb dessen ein System stabil bleibt. Seine Grenze markiert die Schwelle, ab der das System in einen qualitativ anderen Zustand übergeht. In der Ball-und-Tal-Heuristik entspricht er dem bis zur Schwelle reichenden Teil der Mulde; Holling misst die Resilienz an seiner Größe und Tiefe (Holling 1973; Gunderson 2000)."
+  },
+  {
+   "titel": "Baulastebene",
+   "text": "Verwaltungsrechtliche Zuständigkeitsstufe für Bau und Unterhalt einer Straße (Autobahn, Bundes-, Landes-, Kreis- und Gemeindestraße). Gliedert in dieser Arbeit die Hitzeanalyse, da Querschnittsbreite und Fahrbahnanteil innerhalb einer Ebene weitgehend konstant sind."
+  },
+  {
+   "titel": "Belastungsprofil",
+   "text": "Zweite Ebene der Determinanten-Interaktion: die Überlagerung der drei gefahrenspezifischen Verschneidungsindizes (pluvial, fluvial, thermisch) auf demselben Netz. Eine Kante gilt als hoch belastet, sobald sie das oberste Dezil ihres jeweiligen Index erreicht; die Schwelle ist relativ definiert, da die Bezugsmengen der Gefahren erheblich voneinander abweichen. Das Profil ist als Zusammenschau der je Gefahr höchstbewerteten Kanten zu lesen, nicht als gemeinsame Eintrittswahrscheinlichkeit, und bildet eine Aggregation, keine Compound-Betrachtung ab (Simpson et al. 2021). Vgl. Aggregation, Compound Events."
+  },
+  {
+   "titel": "Betroffenheit",
+   "text": "Expositionstreiber E1: Jede Berührung einer Kante mit dem Gefahrenraum gilt als Betroffenheit, unabhängig von Mindestlänge oder -fläche. Der Umfang der Berührung — überfluteter Anteil bzw. überflutete Länge, bei Hitze die Pufferabdeckung — bildet den Umfang der Exposition (E2). Bei Hitze gilt die Betroffenheit universell, da jede Kante eine Temperatur trägt."
+  },
+  {
+   "titel": "Bewertungsvariante",
+   "text": "Variante der thermischen Indexbildung, mit der geprüft wird, wie die Rangfolge auf eine Gewichtung der materiellen Anfälligkeit und der Beschattung reagiert. Neben der Basisvariante erhalten in drei Varianten die Kanten mit Betondecke, die unbeschatteten Kanten oder beide Gruppen einen Aufschlag von 25 % auf den Gefahrenrang, und zwar vor der Rangbildung. Vgl. Robustheitskern."
+  },
+  {
+   "titel": "Binäre Zustandsannahme",
+   "text": "Aus der Verbindungszuverlässigkeit folgende Modellannahme, nach der eine Verbindung nur zwei Zustände kennt: funktionsfähig oder ausgefallen. Passt zu Extremszenarien, in denen Verbindungen vollständig unpassierbar werden, und wird in dieser Arbeit für die Wassergefahren übernommen (Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Compound Events",
+   "text": "Extreme Auswirkungen, die von mehreren statistisch abhängigen Variablen oder Ereignissen abhängen; auch eine Kombination für sich genommen nicht extremer Variablen kann zu einer extremen Auswirkung führen (Leonard et al. 2014). Im Simpson-Framework der Gefahrendeterminante zugeordnet und von der Aggregation abgegrenzt (Simpson et al. 2021). Ein Compound-Index beschreibt entsprechend die kausal gekoppelte Gleichzeitigkeit; er wird in dieser Arbeit nicht gebildet. Vgl. Aggregation, Belastungsprofil."
+  },
+  {
+   "titel": "Cut Link",
+   "text": "Verbindung, deren Sperrung Teile des Netzes vollständig vom Rest trennt, sodass keine Ausweichroute mehr besteht (Jenelius und Mattsson 2015)."
+  },
+  {
+   "titel": "Demand Nodes",
+   "text": "Die 129 geokodierten Gemeindezentren im Landkreis und den Nachbarkreisen, die als Quell- und Zielpunkte der Netzwerkanalyse dienen. Ausgewählt über die Pendlerverflechtungen des Pendleratlas der Bundesagentur für Arbeit; aus ihnen ergeben sich 16.512 gerichtete Quell-Ziel-Paare (129 × 128), über die die Verbindungsbedeutung gleichgewichtet gemittelt wird."
+  },
+  {
+   "titel": "Determinante",
+   "text": "Eine der vier gleichwertigen, interagierenden Größen, aus denen im Framework von Simpson et al. Klimarisiko entsteht: Gefahr, Exposition, Verwundbarkeit und Reaktion. Innerhalb jeder Determinante wirken einzelne Treiber (Simpson et al. 2021). Vgl. Treiber."
+  },
+  {
+   "titel": "Dijkstra-Algorithmus",
+   "text": "Algorithmus zur Berechnung der kürzesten Wege von einem Startknoten zu allen anderen Knoten eines gewichteten Graphen. Dient in dieser Arbeit der Neuberechnung der kürzesten Reisezeiten nach jeder Kantensperrung (Dijkstra 1959)."
+  },
+  {
+   "titel": "Ecological Resilience (Ökologische Resilienz)",
+   "text": "Resilienzverständnis, das Bedingungen fernab jedes Gleichgewichts betont und multiple Stabilitätsdomänen voraussetzt. Gemessen wird die Stärke der Störung, die ein System absorbieren kann, bevor es seine Struktur verändert; im Fokus steht die Aufrechterhaltung der Existenz von Funktionen. In der Ball-und-Tal-Heuristik entspricht sie der Breite der Mulde bis zur Schwelle (Holling 1996; Gunderson 2000)."
+  },
+  {
+   "titel": "Engineering Resilience (Ingenieursresilienz)",
+   "text": "Resilienzverständnis, das Stabilität in der Nähe eines einzigen Gleichgewichtszustands fokussiert und über den Widerstand gegen Störungen sowie die Geschwindigkeit der Rückkehr zum Gleichgewicht gemessen wird; im Fokus steht die Aufrechterhaltung der Effizienz von Funktionen. Ein Wiederherstellen des vorherigen Zustands ohne Ertüchtigung folgt dieser Logik (Holling 1996; Gunderson 2000)."
+  },
+  {
+   "titel": "Erreichbarkeit (Accessibility)",
+   "text": "RNP-Konzept, das der topologischen Menge und der Schwellenwert-Menge des Klassifikationsschemas angehört: Seine Bewertung beruht auf der Netzwerkstruktur und hängt von nutzerdefinierten Schwellenwerten akzeptabler Leistung ab (Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Exposition (Exposure)",
+   "text": "Im Simpson-Framework die raum-zeitliche Präsenz menschlicher, ökologischer oder technologischer Systeme an Orten, an denen Gefahren auftreten können. Sie verändert sich im Zeitverlauf und kann durch spezifische Treiber akkumulieren (Simpson et al. 2021). Für Straßeninfrastruktur akkumuliert sie durch Investitionsstau und veraltete Planungsstandards. In dieser Arbeit über die Treiber Betroffenheit (E1) und Umfang (E2) erfasst. Von der Exposition der RNP-Forschung im Sinne der konditionalen Vulnerabilität nach Jenelius et al. (2006) zu unterscheiden."
+  },
+  {
+   "titel": "Fail-Safe",
+   "text": "Paradigma des klassischen Infrastrukturmanagements, nach dem Systeme so entworfen und betrieben werden, dass Störungen möglichst verhindert werden. Holling und Meffe (1996) kritisieren diesen Command-and-Control-Ansatz als Pathologie des Gleichgewichtsmanagements, da das Streben nach Konstanz und optimaler Auslastung die Variabilität unterdrückt und langfristig die Resilienz untergräbt (Berdica 2002; Markolf et al. 2019). Vgl. Safe-to-Fail."
+  },
+  {
+   "titel": "Fehlanpassung (Maladaptation)",
+   "text": "Reaktion, die Risiko nicht mindert, sondern an anderer Stelle neu erzeugt oder verfestigt. Ihre Vermeidung zählt zu den Ermöglichern wirksamer Anpassung nach Simpson et al. (2025). In dieser Arbeit als Treiber R7 (reaktionsbedingte Risikoerzeugung) erfasst. Vgl. Lock-in."
+  },
+  {
+   "titel": "Flexibilität (Flexibility)",
+   "text": "RNP-Konzept der ereignisbasierten Menge (Rivera-Royero et al. 2022). Bei Markolf et al. (2019) Teil eines erweiterten Resilienzverständnisses: die Umkonfiguration eines Systems bei vorhersehbaren Veränderungen, ergänzt um die Agilität als Anpassung unter unvorhergesehenen Veränderungen."
+  },
+  {
+   "titel": "Funktionelle Diversität (Functional Diversity)",
+   "text": "Vielfalt der Bestandteile eines Systems, die an einer gemeinsamen Funktion beteiligt sind. Zusammen mit der Responsediversität, der Vielfalt unterschiedlicher Reaktionen auf dieselbe Störung, stützt sie die Resilienz; menschliche Eingriffe, die sie entfernen, erodieren die Resilienz systematisch (Folke et al. 2004)."
+  },
+  {
+   "titel": "Gefahr (Hazard)",
+   "text": "Im Simpson-Framework nicht ein isoliertes physikalisches Ereignis, sondern das Resultat interagierender atmosphärischer und geophysikalischer Treiber wie Temperatur, Niederschlag oder Windgeschwindigkeit. Umfasst physische Vorbedingungen wie gesättigte Böden sowie compound weather and climate events (Simpson et al. 2021). In dieser Arbeit Starkregen, Flusshochwasser und Hitze."
+  },
+  {
+   "titel": "Gefährdungsstufe (H-Schema)",
+   "text": "Sechsstufige Einordnung der Überflutungsgefahr (H1 bis H6) nach dem Produkt aus Wassertiefe und Fließgeschwindigkeit, das die Passierbarkeit für Fahrzeuge und Personen sowie die Gebäudegefährdung abbildet (Smith et al.). Beim Flusshochwasser fehlen Geschwindigkeitsdaten, sodass sich das Schema auf Tiefenschwellen bei annähernd stehendem Wasser reduziert und effektiv bei H2 beginnt."
+  },
+  {
+   "titel": "Graph",
+   "text": "Modell eines Straßennetzes als Menge von Knoten (Kreuzungen sowie Quell- und Zielorte) und Kanten (Straßenabschnitte zwischen diesen Knoten). Der Grad eines Knotens bezeichnet die Zahl der an ihm zusammenlaufenden Kanten: Grad eins kennzeichnet Sackgassen, Grad zwei durchgehende Straßenzüge, höhere Grade Kreuzungen (Rivera-Royero et al. 2022; Boeing 2025)."
+  },
+  {
+   "titel": "Hazard-Affected Bodies",
+   "text": "Von Gefahren betroffene Einheiten, deren ökonomische, institutionelle, soziale und ökologische Attribute im DRLRL-Modell eine der drei Dimensionen der Katastrophenresilienz bilden (Zhou et al. 2010)."
+  },
+  {
+   "titel": "HQextrem",
+   "text": "Extremszenario der Hochwassergefahrenkarten nach der EG-HWRM-Richtlinie: ein seltenes Extremhochwasser, dessen Eintrittswahrscheinlichkeit deutlich unter der des hundertjährlichen Hochwassers (HQ100) liegt. Datengrundlage der fluvialen Gefahr in dieser Arbeit (NLWKN)."
+  },
+  {
+   "titel": "Inhärente Resilienz",
+   "text": "Die unter normalen Umständen vorliegende Widerstandsfähigkeit eines Systems, die sich aus seinen strukturellen Eigenschaften ergibt. Vgl. Adaptive Resilienz (Zhou et al. 2010)."
+  },
+  {
+   "titel": "Interdependenz",
+   "text": "Wechselseitige Abhängigkeit zwischen Infrastrukturnetzwerken: Stromausfälle können Verkehrsleitsysteme lahmlegen, überflutete Straßen den Zugang zu Wasserversorgungsanlagen blockieren. Erzeugt zusätzliche Verwundbarkeiten, die in rein sektoralen Analysen außer Betracht bleiben (Liu et al. 2022)."
+  },
+  {
+   "titel": "Kapazitätszuverlässigkeit (Capacity Reliability)",
+   "text": "Zuverlässigkeitskonzept der RNP-Forschung: die Aufnahmefähigkeit des Netzes für ein bestimmtes Nachfrageniveau. Spielt in dieser Arbeit keine Rolle, da alltägliche Auslastungsschwankungen nicht Gegenstand sind (Berdica 2002; Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Kaskadierende Ausfälle (Cascading Failures)",
+   "text": "Zentraler Schadensmechanismus in Netzen: Fällt eine Komponente aus, wird der Verkehr umgeleitet, und die Zusatzbelastung kann weitere Abschnitte über ihre Kapazitätsgrenze hinaus beanspruchen. Es entsteht eine positive Rückkopplungsschleife, bis das System einen neuen stationären Zustand erreicht (Liu et al. 2022)."
+  },
+  {
+   "titel": "Kipppunkt (Tipping Point)",
+   "text": "Kritischer Schwellenwert, ab dem ein System in einen qualitativ anderen Zustand übergeht. Die Kopplung verschiedener Klima-Kipppunkte, etwa das Schmelzen der Polkappen oder die Degradation des Amazonas-Regenwaldes, verschärft die Zunahme von Extremereignissen (Wunderling et al. 2024; Armstrong McKay et al. 2022)."
+  },
+  {
+   "titel": "Komposit (Kompositbildung)",
+   "text": "Aus einer Zeitreihe einzelner Satellitenaufnahmen pixelweise abgeleitetes, zusammengesetztes Rasterbild. Für die Hitzeanalyse werden die Tagesschichten der Aufnahmetermine zu zwei Kompositen verdichtet: der Komposittemperatur (90. Perzentil) als Hauptgröße und dem Median als Vergleichsvariante (White et al. 2014)."
+  },
+  {
+   "titel": "Komposittemperatur",
+   "text": "Thermische Gefahrengröße G-h1: das 90. Perzentil aller gültigen Terminwerte der Landoberflächentemperatur je Pixel, gebildet als pixelbasiertes Perzentilkomposit. Bildet die schädigungsrelevanten Lastspitzen ab, da die Materialschädigung überproportional mit der Temperatur wächst. Über die Zonenstatistik wird sie als mittlerer Wert im 50-m-Puffer auf die Kante übertragen; die geordneten Kantenwerte einer Bewertungsvariante bilden deren Temperaturserie (White et al. 2014)."
+  },
+  {
+   "titel": "Konditionale Vulnerabilität",
+   "text": "Unterdefinition der Vulnerabilität, die ausschließlich die Konsequenzen störender Ereignisse betrachtet, unabhängig von deren Eintrittswahrscheinlichkeit. Geeignet für sehr seltene Ereignisse, für die sich keine belastbaren Wahrscheinlichkeiten ableiten lassen; Jenelius et al. (2006) schlagen dafür alternativ den Begriff der Exposition vor (Faturechi und Miller-Hooks 2015; Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Konnektivität (Connectivity)",
+   "text": "RNP-Konzept der topologischen Menge, dessen Bewertung ausschließlich auf der Netzwerkstruktur basiert (Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Kritische Infrastruktur",
+   "text": "Infrastrukturen, die das Rückgrat moderner Gesellschaften bilden; ein partieller oder vollständiger Funktionsverlust zieht großflächige Schäden nach sich, die weit über den unmittelbar betroffenen Sektor hinausreichen (Liu et al. 2022)."
+  },
+  {
+   "titel": "Kronenbreite",
+   "text": "Die gesamte Querschnittsbreite der Straßenkrone, also der Oberseite des Straßenkörpers einschließlich Fahrbahn, Rand- und Markierungsstreifen sowie Bankette, bei Autobahnen zusätzlich Mittel- und Standstreifen. In dieser Arbeit wird je Baulastebene eine typische Kronenbreite als bewusst konservative Setzung angenommen, aus der Fahrbahnanteil und Innenradius für die Geometrieprüfungen berechnet werden."
+  },
+  {
+   "titel": "Landoberflächentemperatur (LST)",
+   "text": "Satellitengestützt gemessene Temperatur der Erd- bzw. Fahrbahnoberfläche (hier Landsat 8/9, Thermalband ST_B10; ECOSTRESS als Kreuzvergleich). Als Indikator der Materialbeanspruchung der Lufttemperatur überlegen, da sonnenexponierter Asphalt bis zu 65 °C erreicht. Korreliert negativ mit dem Vegetationsanteil und positiv mit dem Versiegelungsgrad (Weng et al. 2004)."
+  },
+  {
+   "titel": "Lock-in",
+   "text": "Strukturelle Festlegung, die spätere Anpassungen erschwert. Ein Wiederaufbau, der lediglich den vorherigen Zustand herstellt, kann solche Lock-ins verfestigen (Bottero et al. 2026; Simpson et al. 2025). Vgl. Fehlanpassung."
+  },
+  {
+   "titel": "Materielle Anfälligkeit",
+   "text": "Empfindlichkeit des Fahrbahnbelags, die die netzwerktopologische Vulnerabilität bei Hitze ergänzt: Sie beschreibt, wie stark dieselbe Temperatur einen Abschnitt je nach Belag schädigt. Wirkt anders als die Verbindungsbedeutung nur bei Hitze und geht als Aufschlag der Bewertungsvarianten ein. Datengrundlage sind die Belagsangaben aus OpenStreetMap."
+  },
+  {
+   "titel": "Modularität",
+   "text": "Netzwerkeigenschaft, bei der dicht vernetzte Knotengruppen (Module) untereinander nur schwach verbunden sind. Die intermodularen Verbindungen sind für die Robustheit des Gesamtsystems besonders bedeutsam; steigende Modularität kann die Anfälligkeit für kaskadierende Ausfälle erhöhen. Im ländlichen Raum lassen sich Gemeinden als Module verstehen, die über wenige überörtliche Straßen verbunden sind (Liu et al. 2022)."
+  },
+  {
+   "titel": "Perzentilnormierung",
+   "text": "Ersetzung eines Messwerts durch seinen Perzentilrang innerhalb einer Bezugsmenge, ausgedrückt als Anteil zwischen 0 und 1. Macht Gefahren mit unterschiedlichen Einheiten vergleichbar und hängt — anders als die Min-Max-Normierung — nicht an den Extremwerten des Datensatzes. Grundlage des Verschneidungsindex."
+  },
+  {
+   "titel": "Prüffall",
+   "text": "Kante, die allein in einer fluvialen Ausdehnungsebene ohne Tiefenangabe liegt (wasserrechtliche Überschwemmungsgebiete, §78b-Risikogebiete, HQextrem-Ausdehnung; G-f2). Da für sie keine Gefährdungsstufe bestimmbar ist, wird sie gekennzeichnet, geht aber nicht in die Indexbildung ein."
+  },
+  {
+   "titel": "Querbauwerk",
+   "text": "Brücken-, Tunnel-, Über- oder Unterführungskante. Da sich bei übereinanderliegenden Straßen nicht sauber unterscheiden lässt, wo das Wasser steht, und Tunnel und Unterführungen baulich anders geschützt sind, werden Querbauwerke bei beiden Wassergefahren vollständig ausgeschlossen. Die Identifikation erfolgt über die bridge- und tunnel-Markierungen der OpenStreetMap-Rohdaten."
+  },
+  {
+   "titel": "Räumliches Netzwerk (Spatial Network)",
+   "text": "Netzwerk, das in den Raum eingebettet ist und damit geometrischen Beschränkungen unterliegt. Bei Straßennetzen entstehen daraus typischerweise dicht vernetzte lokale Cluster, die durch wenige überregionale Verbindungen wie Autobahnen oder Bundesstraßen verknüpft sind (Liu et al. 2022; Barthelemy 2011)."
+  },
+  {
+   "titel": "Reaktion (Response)",
+   "text": "Vierte Determinante und zentrale Innovation des Simpson-Frameworks: Anpassung, Minderung oder bewusste Untätigkeit sind nicht allein Resultat einer Risikobewertung, sondern wirken selbst als aktive Treiber, die das Risikoprofil verändern; Reaktionen, die Risiken in einem System reduzieren, können sie in einem anderen verschärfen (Simpson et al. 2021). In dieser Arbeit qualitativ aus den Expert\\*inneninterviews erhoben und über die Treiber R1 bis R7 erfasst."
+  },
+  {
+   "titel": "Redundanz (Redundancy)",
+   "text": "Verfügbarkeit von mehr als einem Weg zwischen zwei Netzwerkknoten. Aktive Redundanz verteilt den Verkehr bereits im Alltagsbetrieb auf mehrere Routen, passive Redundanz wird erst im Störungsfall aktiviert (Snelder et al. 2012; Rivera-Royero et al. 2022). In dieser Arbeit gemeinsam mit den Umwegkosten als Verwundbarkeitstreiber V1 erfasst."
+  },
+  {
+   "titel": "Reisezeitzuverlässigkeit (Travel Time Reliability, TTR)",
+   "text": "Die Wahrscheinlichkeit, ein Ziel innerhalb einer gegebenen Zeit zu erreichen. Spielt in dieser Arbeit keine Rolle, da alltägliche Auslastungsschwankungen nicht Gegenstand sind (Berdica 2002; Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Resilienz",
+   "text": "Nach Folke et al. (2004) die Kapazität eines Systems, Störungen zu absorbieren und sich unter laufender Veränderung so zu reorganisieren, dass es im Wesentlichen dieselbe Funktion, Struktur, Identität und dieselben Rückkopplungen beibehält; konzeptionelle Ausgangsbasis dieser Arbeit. Ursprünglich von Holling (1973) als Maß für die Persistenz von Systemen und ihre Fähigkeit eingeführt, Veränderungen von Zustands- und Steuervariablen sowie Parametern zu absorbieren und fortzubestehen. Vgl. Engineering Resilience, Ecological Resilience."
+  },
+  {
+   "titel": "Risiko (Risk)",
+   "text": "Im Verständnis des IPCC eine Funktion von Gefahr, Exposition und Vulnerabilität (Risikotriade); bei Simpson et al. (2021) um die Reaktion als vierte Determinante erweitert. Anders als die konditionale Vulnerabilität schließt Risiko die Eintrittswahrscheinlichkeit ein. Eine Netzwerkkomponente gilt als kritisch, wenn sie zugleich schwach (hohe Ausfallwahrscheinlichkeit) und wichtig (hohe Bedeutung ihres Ausfalls) ist (Jenelius et al. 2006)."
+  },
+  {
+   "titel": "Risikotriade",
+   "text": "Rahmung des IPCC, die Klimarisiko als Funktion von Gefahr, Exposition und Vulnerabilität fasst; durchgesetzt mit dem fünften Sachstandsbericht (AR5). Kritisiert wird, dass sie die dynamische Natur von Risikolandschaften und die Rolle menschlicher Reaktionen nur unzureichend abbildet (Viner et al. 2020; Simpson et al. 2021)."
+  },
+  {
+   "titel": "Road Network Performance (RNP)",
+   "text": "Forschungsfeld zur systematischen Erfassung und Bewertung der Stärken und Schwächen von Straßennetzen. Rivera-Royero et al. (2022) identifizieren elf Konzepte — Konnektivität, Redundanz, Erreichbarkeit, Zuverlässigkeit mit Verbindungs-, Reisezeit- und Kapazitätszuverlässigkeit, Flexibilität, Robustheit, Vulnerabilität und Resilienz — und ordnen sie den Mengen Topologie, Schwellenwert und Ereignis zu; Faturechi und Miller-Hooks (2015) ergänzen risk und survivability."
+  },
+  {
+   "titel": "Robustheit (Robustness)",
+   "text": "Fähigkeit eines Netzwerks, mit störenden Ereignissen umzugehen, genauer den Betrieb fortzusetzen und ein gewisses Maß an Funktionalität aufrechtzuerhalten, selbst wenn das System einer Störung ausgesetzt ist. Verhält sich invers zur Vulnerabilität (Berdica 2002; Faturechi und Miller-Hooks 2015). Markolf et al. (2019) kritisieren, dass Transportresilienz bislang vorwiegend über Robustheit gestärkt wird."
+  },
+  {
+   "titel": "Robustheitskern",
+   "text": "Die Kanten, die über alle geprüften Bewertungsvarianten des thermischen Index hinweg zu den höchstrangigen zählen (ranking robustness). Im Untersuchungsraum 23 Kanten, ausnahmslos unbeschattet und asphaltiert (Foster et al. 2013; OECD 2008)."
+  },
+  {
+   "titel": "Safe-to-Fail",
+   "text": "Prinzip, das die Fail-Safe-Logik umkehrt: Anstatt Störungen um jeden Preis zu verhindern, wird das System so gestaltet, dass es Störungen absorbieren, sich anpassen und aus ihnen lernen kann (Berdica 2002). Folke et al. (2004) untermauern den Wechsel empirisch, da gerade das Unterdrücken von Variabilität und Störungen die Resilienz schwächt."
+  },
+  {
+   "titel": "Stabilität (Stability)",
+   "text": "Fähigkeit eines Systems, nach einer Störung schnell und mit geringen Schwankungen in einen Gleichgewichtszustand zurückzukehren. Von Holling (1973) ausdrücklich von der Resilienz unterschieden: Ein System kann sehr resilient und zugleich instabil sein."
+  },
+  {
+   "titel": "Standortbetroffenheit (Site Exposure)",
+   "text": "Nachfrageseitiges Gegenstück zur Verbindungsbedeutung nach Jenelius et al. (2006): Sie misst, welche Orte oder Gemeinden am stärksten von Verbindungsausfällen betroffen wären. Kommt in dieser Arbeit nicht zum Einsatz, da die Gefahr ebenfalls kantenbezogen vorliegt."
+  },
+  {
+   "titel": "Störungsregime",
+   "text": "Die charakteristischen Muster von Häufigkeit, Intensität und Dauer natürlicher Störungsereignisse, an die ein System angepasst ist (Folke et al. 2004)."
+  },
+  {
+   "titel": "Topologisch aktive Kante",
+   "text": "Kante mit einer Verbindungsbedeutung größer null. Die aktiven Kanten bilden in allen drei Gefahrenbetrachtungen die Bezugsmenge der Perzentilränge; im Untersuchungsraum sind es 4.212 von 72.238 Kanten."
+  },
+  {
+   "titel": "Treiber",
+   "text": "Einzelne, benannte Einflussgröße innerhalb einer Determinante des Simpson-Frameworks, etwa Temperatur als Treiber der Gefahr (Simpson et al. 2021). In dieser Arbeit mit Kurzlabels geführt: V1 und V3 (Verwundbarkeit), E1 und E2 (Exposition), G-p, G-f und G-h (Gefahren) sowie R1 bis R7 (Reaktion)."
+  },
+  {
+   "titel": "Umwegigkeit (Circuity)",
+   "text": "Verhältnis der Streckenlänge zur Luftlinie; Kenngröße zur Beschreibung von Straßennetzen, für US-amerikanische Metropolregionen im Median 1,076 (Boeing 2020)."
+  },
+  {
+   "titel": "Verbindungsbedeutung (Link Importance)",
+   "text": "Netzwerktopologisches Vulnerabilitätsmaß nach Jenelius et al. (2006): der durchschnittliche Reisezeitanstieg je Quell-Ziel-Paar in Sekunden, der entsteht, wenn eine Kante gesperrt und die kürzesten Wege mit dem Dijkstra-Algorithmus neu berechnet werden. Bündelt die nicht getrennt messbaren Treiber fehlende Redundanz und Umwegkosten (V1) sowie Bündelung kürzester Wege auf Engpasskanten (V3). Vgl. Standortbetroffenheit."
+  },
+  {
+   "titel": "Verbindungszuverlässigkeit (Connectivity Reliability, CR)",
+   "text": "Die Wahrscheinlichkeit, ein gewähltes Ziel überhaupt zu erreichen. Maßgeblicher Zuverlässigkeitsbegriff dieser Arbeit, da aus ihr die binäre Zustandsannahme folgt (Berdica 2002; Rivera-Royero et al. 2022)."
+  },
+  {
+   "titel": "Verschneidungsindex",
+   "text": "Kantenbezogener multiplikativer Kompositindikator aus den Perzentilrängen von Gefahrengröße und Verbindungsbedeutung innerhalb der betroffenen und zugleich aktiven Kanten (vi_pct). Die multiplikative Form hebt Kanten hervor, die in beiden Dimensionen zugleich weit oben liegen; ein kleiner Faktor hält den Index klein. Gebildet für Starkregen, Flusshochwasser und Hitze nach derselben Rechenvorschrift; der Begriff bezeichnet den GIS-Overlay, aus dem er hervorgeht (OECD 2008)."
+  },
+  {
+   "titel": "Verwundbarkeit / Vulnerabilität (Vulnerability)",
+   "text": "In dieser Arbeit synonym verwendet. Im Simpson-Framework die Prädisposition eines Systems, durch das Auftreten einer Gefahr nachteilig beeinflusst zu werden, einschließlich Sensitivität und fehlender Bewältigungs- und Anpassungskapazität (Simpson et al. 2021). In der RNP-Forschung nach Berdica (2002) die Anfälligkeit des Straßenverkehrssystems gegenüber Vorfällen, die zu erheblichen Beeinträchtigungen seiner Funktionsfähigkeit führen können. In dieser Arbeit über die Verbindungsbedeutung erfasst. Vgl. Konditionale Vulnerabilität."
+  }
+ ]
 }

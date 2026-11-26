@@ -9,7 +9,7 @@
     WK.stil.init(WK.daten.paletten, WK.daten.schemata, (meta.stil || {}).standard_schema || 'arbeit');
     WK.util.utmInit();
     const map = WK.karte.erzeugen('karte');
-    const module = ['legende', 'panel', 'ui', 'layers', 'filter', 'suche', 'histogramm', 'rangliste', 'vergleich', 'farben', 'detail', 'exportPng', 'exportSvg', 'layoutArbeit', 'url', 'hilfe', 'favoriten', 'report', 'tipps'];
+    const module = ['legende', 'panel', 'ui', 'layers', 'filter', 'suche', 'histogramm', 'rangliste', 'vergleich', 'farben', 'detail', 'exportPng', 'exportSvg', 'layoutArbeit', 'url', 'hilfe', 'favoriten', 'report', 'tipps', 'handbuch'];
     WK.bus.on('karte-bereit', () => {
       for (const m of module) { if (WK[m] && typeof WK[m].init === 'function') { try { WK[m].init(map); } catch (e) { console.error('init', m, e); } } }
       const url = WK.url ? WK.url.lesen() : null;
@@ -29,7 +29,10 @@
       for (const ev of ['ansicht', 'variable', 'basemap']) WK.bus.on(ev, merken);
       WK.basemaps.verfuegbarkeitPruefen();
       laden.hidden = true;
-      if (WK.tour) WK.tour.autostart();       // beim ersten Besuch startet die Anleitung von selbst
+      // Handbuch aus dem Permalink oeffnen, sonst beim ersten Besuch die Anleitung von selbst zeigen
+      if (WK.handbuch && url && url.hb) WK.handbuch.ausZustand(url.hb);
+      else if (WK.handbuch) WK.handbuch.autostart();
+      else if (WK.tour) WK.tour.autostart();
       console.info(`Web-Karte bereit: ${WK.daten.anzahl} Kanten in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
     });
   } catch (e) {

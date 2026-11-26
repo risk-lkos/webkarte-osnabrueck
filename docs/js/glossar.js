@@ -64,7 +64,9 @@ WK.glossar = (() => {
     if (e.lang) p.appendChild(U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, e.lang)));
     const chips = (e.begriffe || []).filter(k => (D().begriffe || {})[k]);
     if (chips.length) p.appendChild(U.el('div', { class: 'gp-chips' }, U.el('span', { class: 'klein' }, 'Begriffe:'), ...chips.map(k => U.el('button', { onclick: () => zeigen(anker, { begriff: k }) }, D().begriffe[k].titel))));
-    p.appendChild(U.el('div', { class: 'gp-fuss' }, U.el('span', { class: 'klein' }, e.art || ''), U.el('button', { class: 'gp-link', onclick: () => { schliessen(); dialog(); } }, 'ganzes Glossar')));
+    const imHandbuch = spec.begriff && WK.handbuch;
+    p.appendChild(U.el('div', { class: 'gp-fuss' }, U.el('span', { class: 'klein' }, e.art || ''),
+      U.el('button', { class: 'gp-link', onclick: () => { schliessen(); if (imHandbuch) WK.handbuch.oeffnen({ glossar: spec.begriff }); else if (WK.handbuch) WK.handbuch.oeffnen({ kapitel: 'glossar' }); else dialog(); } }, imHandbuch ? 'im Handbuch' : 'ganzes Glossar')));
     p.hidden = false;
     platzieren(anker);
   }

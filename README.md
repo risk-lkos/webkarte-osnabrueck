@@ -102,10 +102,50 @@ bleibt innerhalb der Gruppe bestehen und wird ausgeblendet, sobald eine andere G
 „Ebenen" von Hand geschaltete Ebenen bleiben unberührt; wer eine Tipp-Ebene dort aus- und wieder
 einschaltet, macht sie dauerhaft.
 
-## Anleitung, Glossar und ?-Knöpfe
+## Handbuch („Anleitung")
 
-„Anleitung" (A) startet eine geführte Tour durch alle Bereiche; beim ersten Besuch startet sie
-von selbst (Merker `wk.tour.gesehen` im Browser). Die ?-Knöpfe an Abschnitten, Gruppen, Variablen,
+„Anleitung" (A) öffnet das Handbuch in der rechten Hälfte; Menü und Kantendetails klappen dafür
+ein, die Karte bekommt die linke Hälfte (Breite am linken Rand ziehbar, auf dem Telefon ein Blatt
+über der unteren Kartenhälfte). Beim ersten Besuch öffnet es von selbst (Merker
+`wk.handbuch.gesehen`). Die Übersicht „Anleitung" (fetter Reiter) zeigt Kacheln je Kapitel, nach
+Teilen gruppiert; „▸ n Folien" klappt die Folientitel aus. Ein Klick öffnet das Kapitel als eigenen
+Reiter mit Zoom-Animation aus der Kachel, „‹ Übersicht" führt zurück. Folien blättern mit den
+Knöpfen, den Punkten oder ← →; auf der letzten Folie führt der Knopf ins nächste Kapitel.
+
+Jede Folie kann eine Kartenansicht tragen (Voreinstellung, Variable oder nur das Netz,
+Kontextnetz, Hintergrund, Ebenen, Kante, Ausschnitt). Solange „Karte folgt" an ist, stellt das
+Blättern die Karte ein; „Karte zurücksetzen" holt den Zustand von vor dem ersten Eingriff zurück
+und schaltet „Karte folgt" aus. Ohne Variable zeichnet das Handbuch das ganze Netz dunkel
+(Kontextnetz „gesamtes Netz (dunkel)", Farbe `netz_dunkel` des Schemas), mit Variable bleibt es
+graues Kontextnetz. Kartenlinks im Text (◉) stellen die Karte ebenfalls ein, Begriffe (gepunktet
+unterstrichen) öffnen ihre Erklärung, Belege zeigen beim Überfahren die Vollangabe (Klick heftet
+sie an). Solange das Handbuch angedockt ist, zeigt ein Kärtchen unten links Wert und Rang der
+gewählten Kante, „Alle Kennwerte" blendet das Handbuch aus und öffnet die Kantendetails.
+
+⧉ löst das Handbuch als Bild-in-Bild-Fenster (Document Picture-in-Picture, Chromium) heraus, ↗ als
+eigenes Fenster; ist Bild-in-Bild von der Detailkarte belegt oder nicht verfügbar, öffnet ein
+eigenes Fenster. ⇲ dockt wieder an. Die Suche im Handbuch und die Suchleiste oben finden Begriffe
+(Glossar) und Sätze aller Folien; ein Treffer springt an die Stelle und markiert das Wort. Der
+Permalink trägt Kapitel und Folie (`hb=<kapitel>.<folie>`).
+
+Die Texte liegen im Vault der Arbeit, Ordner `0_Masterarbeit\Webkarte_Handbuch\`, je Kapitel eine
+Markdown-Datei (Format in `_Lies_mich.md` dort). `build_webkarte.py --handbuch` (und jeder volle
+Build) wandelt sie mit pandoc und citeproc (Bibliothek und GEO-UOS-Zitierstil wie beim PDF der
+Arbeit) nach `docs/data/handbuch/inhalt.json` und `literatur.json`, kopiert Bilder nach
+`docs/data/handbuch/bilder/` und schreibt `_Pruefbericht.md` in den Vault-Ordner: offene Belege,
+ungültige Karten-, Begriffs- und Kapitelverweise, Begriffe außerhalb der Nomenklatur der Arbeit
+(Liste `_Begriffsabgleich.md`), Anonymisierungstreffer (Liste `_Anonymisierung.md`, bleibt privat
+im Vault) und Gedankenstriche oder Semikolons im Fließtext. Ist der Vault nicht erreichbar, bleibt
+der letzte Stand von `docs/data/handbuch/` stehen.
+
+Das Glossar-Kapitel führt alle Begriffe aus `Glossar.md` der Arbeit (Feld `arbeit` in
+`glossar.json`) und die Kurztexte der Karte in einer filterbaren Liste.
+
+## Geführte Tour, Glossar und ?-Knöpfe
+
+Die geführte Tour durch alle Bedienelemente startet im Handbuch, Kapitel „Bedienung der Karte"
+(einzelne Folien springen mit „An der Karte zeigen" an die passende Stelle der Tour), oder unter
+„Hilfe". Die ?-Knöpfe an Abschnitten, Gruppen, Variablen,
 Bedienelementen, in der Legende und an jeder Zeile der Kantendetails öffnen eine Kurzerklärung mit
 verwandten Begriffen; das ganze Glossar steht unter „Hilfe". Alle Texte liegen als Daten in
 `docs/data/glossar.json`:

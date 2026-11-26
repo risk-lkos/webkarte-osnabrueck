@@ -120,7 +120,7 @@ WK.ui = (() => {
     const labelsCb = U.el('input', { type: 'checkbox', id: 'cb-labels' });
     labelsCb.addEventListener('change', () => WK.karte.setLabels(labelsCb.checked));
     a3.inhalt.appendChild(U.el('div', { class: 'zeile' }, U.el('label', {}, breiteCb, ' Linienbreite nach Wert'), U.el('label', {}, labelsCb, ` Wert-Labels ab Zoom ${WK.config.karte.labelsAbZoom}`)));
-    const kontextSel = U.el('select', { id: 'sel-kontext' }, U.el('option', { value: 'aktiv' }, 'aktive Kanten (grau)'), U.el('option', { value: 'gesamt' }, 'gesamtes Netz (grau)'), U.el('option', { value: 'aktiv_dunkel' }, 'aktive Kanten (dunkel)'), U.el('option', { value: 'keiner' }, 'kein Kontextnetz'));
+    const kontextSel = U.el('select', { id: 'sel-kontext' }, U.el('option', { value: 'aktiv' }, 'aktive Kanten (grau)'), U.el('option', { value: 'gesamt' }, 'gesamtes Netz (grau)'), U.el('option', { value: 'gesamt_dunkel' }, 'gesamtes Netz (dunkel)'), U.el('option', { value: 'aktiv_dunkel' }, 'aktive Kanten (dunkel)'), U.el('option', { value: 'keiner' }, 'kein Kontextnetz'));
     kontextSel.addEventListener('change', () => WK.karte.setKontext(kontextSel.value));
     a3.inhalt.appendChild(U.el('div', { class: 'zeile' }, U.el('label', { for: 'sel-kontext' }, 'Kontextnetz'), kontextSel, hk('kontextnetz')));
     const schemaSel = U.el('select', { id: 'sel-schema' });
@@ -184,12 +184,18 @@ WK.ui = (() => {
     S.seite.appendChild(a8.d);
 
     // Kopfknoepfe
-    document.getElementById('btn-seite').addEventListener('click', () => { const app = document.getElementById('app'); if (window.innerWidth <= 900) app.classList.toggle('seite-offen'); else app.classList.toggle('ohne-seite'); setTimeout(() => WK.karte.map && WK.karte.map.resize(), 50); });
+    document.getElementById('btn-seite').addEventListener('click', () => {
+      const app = document.getElementById('app');
+      // angedocktes Handbuch verdeckt das Menue: dann holt ☰ das Menue zurueck und schliesst das Handbuch
+      if (WK.handbuch && WK.handbuch.angedockt) { WK.handbuch.schliessen(); app.classList.remove('ohne-seite'); if (window.innerWidth <= 900) app.classList.add('seite-offen'); setTimeout(() => WK.karte.map && WK.karte.map.resize(), 50); return; }
+      if (window.innerWidth <= 900) app.classList.toggle('seite-offen'); else app.classList.toggle('ohne-seite');
+      setTimeout(() => WK.karte.map && WK.karte.map.resize(), 50);
+    });
     document.getElementById('btn-farben').addEventListener('click', () => WK.farben && WK.farben.oeffnen());
     document.getElementById('btn-export').addEventListener('click', () => WK.exportPng && WK.exportPng.dialog());
     document.getElementById('btn-rangliste').addEventListener('click', () => WK.rangliste && WK.rangliste.umschalten());
     document.getElementById('btn-melden').addEventListener('click', () => WK.report && WK.report.oeffnen());
-    document.getElementById('btn-tour').addEventListener('click', () => WK.tour && WK.tour.start());
+    document.getElementById('btn-tour').addEventListener('click', () => { if (WK.handbuch) WK.handbuch.umschalten(); else if (WK.tour) WK.tour.start(); });
     document.getElementById('btn-hilfe').addEventListener('click', () => WK.hilfe && WK.hilfe.hilfe());
     document.getElementById('btn-ueber').addEventListener('click', () => WK.hilfe && WK.hilfe.ueber());
     document.getElementById('dialog-schliessen').addEventListener('click', dialogSchliessen);
@@ -299,7 +305,7 @@ WK.ui = (() => {
         case 'c': case 'C': if (WK.farben) WK.farben.oeffnen(); break;
         case 'r': case 'R': if (WK.rangliste) WK.rangliste.umschalten(); break;
         case 'm': case 'M': if (WK.report) WK.report.oeffnen(); break;
-        case 'a': case 'A': if (WK.tour) WK.tour.start(); break;
+        case 'a': case 'A': if (WK.handbuch) WK.handbuch.umschalten(); else if (WK.tour) WK.tour.start(); break;
         case 'd': case 'D': document.getElementById('app').classList.toggle('ohne-panel'); setTimeout(() => K.map && K.map.resize(), 50); break;
         case 'l': case 'L': document.getElementById('cb-labels').click(); break;
         case 'p': case 'P': if (WK.vergleich && K.auswahl !== null) WK.vergleich.anpinnen(K.auswahl); break;

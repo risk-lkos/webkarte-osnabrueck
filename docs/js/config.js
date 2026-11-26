@@ -78,6 +78,13 @@ WK.config = {
     },
     tiefenklassen: ['0 bis 0,5 m', 'über 0,5 bis 1 m', 'über 1 bis 2 m', 'über 2 bis 4 m', 'über 4 m'],
   },
+  // Handbuch (data/handbuch/, gebaut aus dem Vault-Ordner Webkarte_Handbuch). startKarte = Kartenansicht der
+  // Uebersicht "Anleitung": nur das Netz (gesamtes Netz, dunkel), normaler Hintergrund, Landkreis-Ausschnitt.
+  // originalzitat: Belege beim Ueberfahren zusaetzlich mit Originalzitat (aus, bis die Zitatfrage geklaert ist).
+  handbuch: {
+    startKarte: { leer: true, kontext: 'gesamt_dunkel', basemap: 'topplus_grau', ansicht: 'landkreis' },
+    originalzitat: false,
+  },
   // Meldefunktion: Issues im GitHub-Repository (kein Token in der Seite; die meldende Person schickt auf GitHub ab).
   // seite = oeffentliche Adresse fuer den Link im Ticket; email = optionaler Rueckweg ohne GitHub-Konto (leer = aus)
   report: { repo: 'risk-lkos/webkarte-osnabrueck', seite: 'https://risk-lkos.github.io/webkarte-osnabrueck/', email: '' },

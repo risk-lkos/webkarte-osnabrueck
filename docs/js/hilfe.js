@@ -2,15 +2,16 @@
 WK.hilfe = (() => {
   const U = WK.util;
   const KUERZEL = [
-    ['F', 'Suche fokussieren'], ['E', 'Export-Dialog'], ['C', 'Farbeditor'], ['R', 'Rangliste anstelle des Menüs öffnen / schließen'], ['M', 'Fehler oder Feedback melden'], ['A', 'Anleitung (geführte Tour) starten'], ['D', 'Detailpanel ein-/ausblenden'],
+    ['F', 'Suche fokussieren'], ['E', 'Export-Dialog'], ['C', 'Farbeditor'], ['R', 'Rangliste anstelle des Menüs öffnen / schließen'], ['M', 'Fehler oder Feedback melden'], ['A', 'Anleitung (Handbuch) öffnen / schließen, im Handbuch blättern ← →'], ['D', 'Detailpanel ein-/ausblenden'],
     ['L', 'Wert-Labels ein/aus'], ['P', 'gewählte Kante anpinnen (Vergleich, bis zu 10)'], ['S', 'gewählte Kante als Favorit merken'], ['0', 'Ausschnitt Landkreis'], ['1–7', 'Gruppe wählen (erste Variable)'],
     ['← →', 'vorherige / nächste Variable'], ['Esc', 'Auswahl aufheben, Dialog schließen'], ['?', 'diese Hilfe'],
   ];
   function hilfe() {
     const box = U.el('div');
     box.appendChild(U.el('div', { class: 'zeile', style: { marginBottom: '8px' } },
-      U.el('button', { class: 'aktiv', onclick: () => { WK.ui.dialogSchliessen(); if (WK.tour) WK.tour.start(); } }, 'Anleitung starten (geführte Tour)'),
-      U.el('button', { onclick: () => { if (WK.glossar) WK.glossar.dialog(); } }, 'Glossar öffnen'),
+      U.el('button', { class: 'aktiv', onclick: () => { WK.ui.dialogSchliessen(); if (WK.handbuch) WK.handbuch.oeffnen({ start: true }); } }, 'Handbuch öffnen'),
+      U.el('button', { onclick: () => { WK.ui.dialogSchliessen(); if (WK.tour) WK.tour.start(); } }, 'Geführte Tour'),
+      U.el('button', { onclick: () => { if (WK.handbuch) { WK.ui.dialogSchliessen(); WK.handbuch.oeffnen({ kapitel: 'glossar' }); } else if (WK.glossar) WK.glossar.dialog(); } }, 'Glossar öffnen'),
       U.el('button', { onclick: () => ueber() }, 'Über diese Karte'),
       U.el('button', { title: 'Die Hinweise beim ersten Anklicken einer Gruppe (passende Ebenen einblenden) wieder einschalten', onclick: () => { if (WK.tipps) WK.tipps.zuruecksetzen(); } }, 'Tipps erneut zeigen')));
     box.appendChild(U.el('p', {}, 'Klicke auf eine Kante, um ihre Kennwerte zu sehen: zuerst die Kernwerte (zwei bis drei je Gruppe), über „Erweiterte Werte" unter der Detailkarte alle berechneten Größen. Beim Überfahren erscheinen Wert und Rang der aktuellen Variablen; der Marker auf der Legende zeigt die Position in der Skala. Ziehe einen Bereich auf dem Farbbalken der Legende, um nur Kanten in diesem Wertebereich zu zeigen (Brushing). Klicke in einer Klassenlegende auf eine Klasse, um sie aus- oder einzublenden.'));

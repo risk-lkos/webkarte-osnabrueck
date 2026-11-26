@@ -71,6 +71,14 @@ def main() -> int:
     for pfad in sorted((DOCS / "data" / "raster").glob("*.png")):
         name = pfad.name.replace("_3857.png", "")
         inline[f"raster/{name}"] = "data:image/png;base64," + base64.b64encode(pfad.read_bytes()).decode("ascii")
+    # Handbuch: Kapitel, Literatur, Canvas-Schaubilder und Bilder
+    for pfad in sorted((DOCS / "data" / "handbuch").rglob("*.json")):
+        rel = pfad.relative_to(DOCS / "data").as_posix()
+        inline[f"./data/{rel}"] = json.loads(pfad.read_text(encoding="utf-8"))
+    mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp"}
+    for pfad in sorted((DOCS / "data" / "handbuch" / "bilder").glob("*")):
+        if pfad.suffix.lower() in mime:
+            inline[f"handbuch/bilder/{pfad.name}"] = f"data:{mime[pfad.suffix.lower()]};base64," + base64.b64encode(pfad.read_bytes()).decode("ascii")
     bin_: dict[str, str] = {}
     for pfad in sorted((DOCS / "vendor" / "glyphs").rglob("*.pbf")):
         rel = pfad.relative_to(DOCS / "vendor").as_posix()   # glyphs/Open Sans Regular/0-255.pbf

@@ -30,7 +30,12 @@ WK.suche = (() => {
     if (!refTreffer && nummer) for (const r of S.index.refs) if (r.k.replace(/^[a-z]+/, '') === nummer) aus.push({ art: 'Straßenzug (gleiche Nummer)', label: `${r.ref} (${r.ids.length} Kanten) – keine „${q.trim().toUpperCase()}" im Netz`, ids: r.ids, ref: r.ref });
     const nm = S.index.namen.filter(n => norm(n.name).includes(nq)).sort((a, b) => (norm(a.name).startsWith(nq) ? 0 : 1) - (norm(b.name).startsWith(nq) ? 0 : 1) || a.name.localeCompare(b.name, 'de'));
     for (const n of nm.slice(0, 40)) aus.push({ art: 'Straße', label: `${n.name}${n.gemeinde ? ' · ' + n.gemeinde : ''} (${n.ids.length})`, ids: n.ids });
-    return aus.slice(0, 14);
+    // Begriffe und Saetze aus dem Handbuch (Saetze erst, wenn die Kapitel geladen sind)
+    const orte = aus.slice(0, 10);
+    if (WK.handbuch && q.trim().length >= 3) {
+      for (const t of WK.handbuch.suchen(q, 6)) orte.push({ art: t.art === 'Begriff' ? 'Begriff' : 'Handbuch', label: t.titel, html: t.html, ort: t.ort, handbuch: t.ziel });
+    }
+    return orte.slice(0, 16);
   }
   function bboxIds(ids) {
     let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity; const b = WK.daten.S.bboxes;
@@ -38,6 +43,7 @@ WK.suche = (() => {
     return [w, s, e, n];
   }
   async function springen(t) {
+    if (t.handbuch && WK.handbuch) { WK.handbuch.springen(t.handbuch); return; }
     const map = WK.karte.map;
     if (t.gemeinde) {
       try {
@@ -66,11 +72,15 @@ WK.suche = (() => {
       const q = inp.value; S.treffer = q.length >= 1 ? suchen(q) : []; S.aktiv = -1;
       box.innerHTML = '';
       if (!S.treffer.length) { box.hidden = true; return; }
-      S.treffer.forEach((t, i) => { const d = U.el('div', { onclick: () => { springen(t); box.hidden = true; inp.blur(); } }, U.el('span', { class: 'art' }, t.art), t.label); box.appendChild(d); });
+      S.treffer.forEach((t, i) => {
+        const text = t.html ? U.el('span', { class: 'hb-satz', html: t.html }) : t.label;
+        const d = U.el('div', { class: t.handbuch ? 'treffer-hb' : null, title: t.ort || null, onclick: () => { springen(t); box.hidden = true; inp.blur(); } }, U.el('span', { class: 'art' }, t.art), text, t.ort ? U.el('span', { class: 'ort' }, t.ort) : null);
+        box.appendChild(d);
+      });
       box.hidden = false;
     };
     inp.addEventListener('input', U.debounce(zeigen, 120));
-    inp.addEventListener('focus', () => { if (inp.value) zeigen(); });
+    inp.addEventListener('focus', () => { if (WK.handbuch && !WK.handbuch.daten) WK.handbuch.laden().then(() => { if (document.activeElement === inp && inp.value) zeigen(); }).catch(() => {}); if (inp.value) zeigen(); });
     inp.addEventListener('keydown', e => {
       const kinder = box.children;
       if (e.key === 'ArrowDown') { S.aktiv = Math.min(kinder.length - 1, S.aktiv + 1); [...kinder].forEach((k, i) => k.classList.toggle('aktiv', i === S.aktiv)); e.preventDefault(); }

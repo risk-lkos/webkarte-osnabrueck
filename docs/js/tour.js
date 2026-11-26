@@ -25,23 +25,23 @@ WK.tour = (() => {
     const gruppenListe = U.el('ul', {}, ...meta.gruppen.map(g => U.el('li', {}, U.el('strong', {}, g.label + ': '), (gl[g.id] || {}).kurz || '')));
     const heatKopf = () => { const t = gruppeAuf('heat'); if (!t) return [el('abs-variablen')]; const kopf = t.closest('.gruppe-kopf'); const aus = [kopf]; let n = kopf.nextElementSibling; while (n && !n.classList.contains('gruppe-kopf')) { aus.push(n); n = n.nextElementSibling; } return aus; };
     return [
-      { titel: 'Willkommen', text: ['Diese Karte zeigt die Ergebnisse der Masterarbeit zur Multi-Hazard-Vulnerabilität des Straßennetzes im Landkreis Osnabrück. Jede der 72.238 Kanten trägt ihre berechneten Kennwerte: Netzbedeutung, Starkregen, Flusshochwasser, Hitze und deren Zusammentreffen.', 'Die Tour führt in etwa zwei Minuten durch alle Bereiche. Weiter geht es mit den Knöpfen oder den Pfeiltasten, Esc beendet sie. Du findest sie später jederzeit oben unter „Anleitung".'] },
-      { ziel: () => el('karte'), titel: 'Die Karte', text: ['Jede farbige Linie ist eine Kante mit einem Wert der gerade gezeigten Variable. Graue Linien sind das Kontextnetz ohne Wert.', 'Überfahren zeigt Name, Wert und Rang. Ein Klick öffnet rechts alle Kennwerte der Kante. Zoomen mit dem Mausrad oder den Knöpfen oben links.'] },
-      { ziel: () => abschnittAuf('abs-presets'), block: 'start', titel: 'Karten der Arbeit', text: [B('abs-presets'), B('arbeitsansicht')] },
-      { ziel: () => abschnittAuf('abs-variablen'), block: 'start', titel: 'Variablen nach Gefahr', text: ['Hier liegen alle Kennwerte in sieben Gruppen. Ein Klick auf den Gruppennamen klappt die Variablen auf oder zu.', gruppenListe] },
-      { ziel: () => { abschnittAuf('abs-variablen'); return heatKopf(); }, block: 'center', titel: 'Eine Gruppe im Detail', text: ['Jede Zeile ist eine Variable; ein Klick färbt das Netz danach ein. Der Balken zeigt die Farbskala, die Zahl die Kanten mit Wert. Ein oranger Punkt am Gruppennamen zeigt, wo die gerade gezeigte Variable liegt.', B('top25'), B('top_ebene'), 'Die ?-Knöpfe erklären jede Gruppe und jede Variable, oft mit dem Wortlaut aus dem Glossar der Arbeit.'] },
-      { ziel: () => abschnittAuf('abs-darstellung'), block: 'start', titel: 'Darstellung', text: [B('abs-darstellung'), 'Liegen Werte so nah beieinander, dass die Farben kaum zu unterscheiden sind: Skala „an Kartenausschnitt anpassen" wählen, mit Gamma spreizen oder Wert-Labels einschalten.'] },
-      { ziel: () => abschnittAuf('abs-basemap'), block: 'center', titel: 'Hintergrundkarte', text: [B('abs-basemap')] },
-      { ziel: () => abschnittAuf('abs-ebenen'), block: 'center', titel: 'Ebenen', text: [B('abs-ebenen')] },
-      { ziel: () => abschnittAuf('abs-filter'), block: 'start', titel: 'Filter', text: [B('abs-filter'), B('filter_topn')] },
-      { ziel: () => abschnittAuf('abs-histogramm'), block: 'center', titel: 'Verteilung', text: [B('abs-histogramm')] },
-      { ziel: () => [abschnittAuf('abs-favoriten'), abschnittAuf('abs-werkzeuge')], block: 'center', titel: 'Favoriten und Werkzeuge', text: [B('abs-favoriten'), B('abs-werkzeuge')] },
-      { ziel: () => el('legende'), titel: 'Legende', text: [B('legende')] },
-      { vorher: kanteWaehlen, ziel: () => el('kante-info'), titel: 'Kantendetails', text: [B('panel'), B('strassenzug'), B('pins')] },
-      { vorher: kanteWaehlen, ziel: () => el('detailkarte-wrap'), titel: 'Detailkarte', text: [B('detailkarte')] },
-      { ziel: () => document.querySelector('.kopf .suche'), titel: 'Suche', text: ['Findet Straßennamen, Straßennummern wie B 68, Gemeinden und Kanten-Nummern. Ein Treffer auf eine Straßennummer zoomt auf den ganzen Straßenzug und öffnet dessen Auswertung.'] },
-      { ziel: () => document.querySelector('.kopf .knoepfe'), titel: 'Knöpfe oben', text: [U.el('ul', {}, U.el('li', {}, U.el('strong', {}, 'Farben: '), B('farbschema')), U.el('li', {}, U.el('strong', {}, 'Export: '), B('export')), U.el('li', {}, U.el('strong', {}, 'Rangliste: '), B('rangliste')), U.el('li', {}, U.el('strong', {}, 'Melden: '), B('melden')), U.el('li', {}, U.el('strong', {}, 'Anleitung, Hilfe, Über: '), 'diese Tour, Tastaturkürzel und Glossar, Datenquellen und Lizenzen.'))] },
-      { titel: 'Fertig', text: ['Das war der Rundgang. Guter Start: eine „Karte der Arbeit" wählen, in eine Gegend zoomen und Kanten anklicken.', 'Wo immer ein ? steht, gibt es eine kurze Erklärung. Das ganze Glossar und die Tastaturkürzel stehen unter „Hilfe", die Tour unter „Anleitung".'] },
+      { id: 'willkommen', titel: 'Willkommen', text: ['Diese Karte zeigt die Ergebnisse der Masterarbeit zur Multi-Hazard-Vulnerabilität des Straßennetzes im Landkreis Osnabrück. Jede der 72.238 Kanten trägt ihre berechneten Kennwerte: Verbindungsbedeutung, Starkregen, Flusshochwasser, Hitze und deren Zusammentreffen.', 'Die Tour führt in etwa zwei Minuten durch alle Bereiche. Weiter geht es mit den Knöpfen oder den Pfeiltasten, Esc beendet sie. Du findest sie später im Handbuch unter „Anleitung" im Kapitel „Bedienung der Karte".'] },
+      { id: 'karte', ziel: () => el('karte'), titel: 'Die Karte', text: ['Jede farbige Linie ist eine Kante mit einem Wert der gerade gezeigten Variable. Graue Linien sind das Kontextnetz ohne Wert.', 'Überfahren zeigt Name, Wert und Rang. Ein Klick öffnet rechts alle Kennwerte der Kante. Zoomen mit dem Mausrad oder den Knöpfen oben links.'] },
+      { id: 'presets', ziel: () => abschnittAuf('abs-presets'), block: 'start', titel: 'Karten der Arbeit', text: [B('abs-presets'), B('arbeitsansicht')] },
+      { id: 'variablen', ziel: () => abschnittAuf('abs-variablen'), block: 'start', titel: 'Variablen nach Gefahr', text: ['Hier liegen alle Kennwerte in sieben Gruppen. Ein Klick auf den Gruppennamen klappt die Variablen auf oder zu.', gruppenListe] },
+      { id: 'gruppe', ziel: () => { abschnittAuf('abs-variablen'); return heatKopf(); }, block: 'center', titel: 'Eine Gruppe im Detail', text: ['Jede Zeile ist eine Variable; ein Klick färbt das Netz danach ein. Der Balken zeigt die Farbskala, die Zahl die Kanten mit Wert. Ein oranger Punkt am Gruppennamen zeigt, wo die gerade gezeigte Variable liegt.', B('top25'), B('top_ebene'), 'Die ?-Knöpfe erklären jede Gruppe und jede Variable, oft mit dem Wortlaut aus dem Glossar der Arbeit.'] },
+      { id: 'darstellung', ziel: () => abschnittAuf('abs-darstellung'), block: 'start', titel: 'Darstellung', text: [B('abs-darstellung'), 'Liegen Werte so nah beieinander, dass die Farben kaum zu unterscheiden sind: Skala „an Kartenausschnitt anpassen" wählen, mit Gamma spreizen oder Wert-Labels einschalten.'] },
+      { id: 'basemap', ziel: () => abschnittAuf('abs-basemap'), block: 'center', titel: 'Hintergrundkarte', text: [B('abs-basemap')] },
+      { id: 'ebenen', ziel: () => abschnittAuf('abs-ebenen'), block: 'center', titel: 'Ebenen', text: [B('abs-ebenen')] },
+      { id: 'filter', ziel: () => abschnittAuf('abs-filter'), block: 'start', titel: 'Filter', text: [B('abs-filter'), B('filter_topn')] },
+      { id: 'histogramm', ziel: () => abschnittAuf('abs-histogramm'), block: 'center', titel: 'Verteilung', text: [B('abs-histogramm')] },
+      { id: 'werkzeuge', ziel: () => [abschnittAuf('abs-favoriten'), abschnittAuf('abs-werkzeuge')], block: 'center', titel: 'Favoriten und Werkzeuge', text: [B('abs-favoriten'), B('abs-werkzeuge')] },
+      { id: 'legende', ziel: () => el('legende'), titel: 'Legende', text: [B('legende')] },
+      { id: 'panel', vorher: kanteWaehlen, ziel: () => el('kante-info'), titel: 'Kantendetails', text: [B('panel'), B('strassenzug'), B('pins')] },
+      { id: 'detailkarte', vorher: kanteWaehlen, ziel: () => el('detailkarte-wrap'), titel: 'Detailkarte', text: [B('detailkarte')] },
+      { id: 'suche', ziel: () => document.querySelector('.kopf .suche'), titel: 'Suche', text: ['Findet Straßennamen, Straßennummern wie B 68, Gemeinden und Kanten-Nummern, dazu Begriffe und Sätze aus dem Handbuch. Ein Treffer auf eine Straßennummer zoomt auf den ganzen Straßenzug und öffnet dessen Auswertung.'] },
+      { id: 'knoepfe', ziel: () => document.querySelector('.kopf .knoepfe'), titel: 'Knöpfe oben', text: [U.el('ul', {}, U.el('li', {}, U.el('strong', {}, 'Farben: '), B('farbschema')), U.el('li', {}, U.el('strong', {}, 'Export: '), B('export')), U.el('li', {}, U.el('strong', {}, 'Rangliste: '), B('rangliste')), U.el('li', {}, U.el('strong', {}, 'Melden: '), B('melden')), U.el('li', {}, U.el('strong', {}, 'Anleitung: '), 'das Handbuch mit allen Kapiteln, auch zum Rauslösen in ein eigenes Fenster.'), U.el('li', {}, U.el('strong', {}, 'Hilfe, Über: '), 'Tastaturkürzel und Glossar, Datenquellen und Lizenzen.'))] },
+      { id: 'fertig', titel: 'Fertig', text: ['Das war der Rundgang. Guter Start: eine „Karte der Arbeit" wählen, in eine Gegend zoomen und Kanten anklicken.', 'Wo immer ein ? steht, gibt es eine kurze Erklärung. Ausführliche Erklärungen zu Begriffen, Daten und Verarbeitung stehen im Handbuch unter „Anleitung".'] },
     ];
   }
 
@@ -51,8 +51,10 @@ WK.tour = (() => {
     S.karte = U.el('div', { class: 'tour-karte', role: 'dialog', 'aria-label': 'Anleitung' });
     document.body.appendChild(S.sperre); document.body.appendChild(S.loch); document.body.appendChild(S.karte);
   }
-  function start() {
+  // ab: Kennung des Schritts, mit dem die Tour beginnt (aus dem Handbuch), sonst von vorn
+  function start(ab) {
     if (S.aktiv) return;
+    if (WK.handbuch && WK.handbuch.offen) WK.handbuch.schliessen();
     if (WK.glossar) WK.glossar.schliessen();
     if (WK.tipps) WK.tipps.schliessen();
     if (WK.ui && WK.ui.dialogSchliessen) WK.ui.dialogSchliessen();
@@ -73,7 +75,8 @@ WK.tour = (() => {
     document.addEventListener('keydown', S.taste, true);
     window.addEventListener('resize', S.groesse);
     setTimeout(() => WK.karte.map && WK.karte.map.resize(), 60);
-    zeigen(0);
+    const i = typeof ab === 'string' ? S.schritte.findIndex(s => s.id === ab) : -1;
+    zeigen(i > 0 ? i : 0);
   }
   function weiter() { if (S.i >= S.schritte.length - 1) beenden(true); else zeigen(S.i + 1); }
   function zurueck() { if (S.i > 0) zeigen(S.i - 1); }
@@ -143,7 +146,7 @@ WK.tour = (() => {
     const seite = el('seite'); if (seite) seite.scrollTop = 0;
     setTimeout(() => WK.karte.map && WK.karte.map.resize(), 60);
     U.ls('wk.tour.gesehen', 1);
-    if (WK.ui) WK.ui.melden(fertig ? 'Tour beendet. Du findest sie jederzeit oben unter „Anleitung".' : 'Tour geschlossen. Du findest sie jederzeit oben unter „Anleitung".', 3500);
+    if (WK.ui) WK.ui.melden(fertig ? 'Tour beendet. Das Handbuch mit allen Erklärungen öffnet „Anleitung" oben.' : 'Tour geschlossen. Das Handbuch mit der Tour öffnet „Anleitung" oben.', 3500);
   }
   // beim ersten Besuch von selbst starten
   function autostart() { if (!U.ls('wk.tour.gesehen')) setTimeout(() => { if (!S.aktiv) start(); }, 700); }

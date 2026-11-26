@@ -304,6 +304,133 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 /* Histogramm */
 .histogramm canvas { width: 100%; height: 110px; display: block; }
 
+/* Handbuch: rechte Haelfte (angedockt), Bild-in-Bild oder eigenes Fenster */
+:root { --hb-breite: 50vw; --hb-satz: 14.5px; }
+.app.handbuch-offen, .app.handbuch-offen.ohne-seite, .app.handbuch-offen.ohne-panel, .app.handbuch-offen.ohne-seite.ohne-panel { grid-template-columns: 0 1fr var(--hb-breite); }
+.app.handbuch-offen .seite, .app.handbuch-offen .panel { display: none !important; }
+.handbuch { grid-area: panel; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); border-left: 1px solid var(--rand); font-size: var(--hb-satz); line-height: 1.55; }
+.app:not(.handbuch-offen) > .handbuch { display: none; }
+.hb-griff { position: absolute; left: -4px; top: 0; bottom: 0; width: 8px; cursor: ew-resize; z-index: 4; }
+.hb-griff:hover { background: linear-gradient(90deg, transparent 3px, var(--akzent2) 3px, var(--akzent2) 5px, transparent 5px); }
+.hb-kopf { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 6px 8px 0 10px; border-bottom: 1px solid var(--rand); background: var(--bg2); }
+.hb-reiter { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.hb-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 6px 10px; border: 1px solid var(--rand); border-bottom: none; border-radius: 8px 8px 0 0; background: var(--bg3); color: var(--fg2); font-size: 13px; line-height: 1.2; }
+.hb-tab span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-tab.aktiv, .hb-tab.aktiv:hover { background: var(--bg); color: var(--fg); border-color: var(--rand); position: relative; top: 1px; }
+.hb-tab-start { font-weight: 700; }
+.hb-tab-zu { font-size: 11px; color: var(--fg2); padding: 0 2px; border-radius: 4px; }
+.hb-tab-zu:hover { background: var(--bg3); color: var(--fg); }
+.hb-werkzeuge { flex: none; display: flex; align-items: center; gap: 4px; padding-bottom: 5px; }
+.hb-werkzeuge button { padding: 3px 8px; font-size: 14px; line-height: 1.2; }
+.hb-suche input { width: 210px; padding: 4px 8px; font-size: 13px; }
+.hb-andocken, .hb-klein { display: none; }
+.hb-treffer { position: absolute; z-index: 8; top: 44px; right: 8px; width: min(520px, calc(100% - 16px)); max-height: 62%; overflow: auto; background: var(--bg); border: 1px solid var(--rand); border-radius: 8px; box-shadow: var(--schatten); font-size: 13px; }
+.hb-treffer .hinweis { margin: 10px 12px; }
+.hb-treffer-zeile { padding: 7px 10px; border-bottom: 1px solid var(--bg3); cursor: pointer; }
+.hb-treffer-zeile:hover, .hb-treffer-zeile.aktiv { background: var(--bg3); }
+.hb-treffer-zeile .art { float: right; font-size: 11px; color: #fff; background: var(--akzent2); border-radius: 8px; padding: 0 7px; margin-left: 6px; }
+.hb-treffer-zeile .ort { display: block; margin-bottom: 2px; }
+.hb-treffer mark, .treffer mark { background: #ffe08a; color: inherit; border-radius: 2px; padding: 0 1px; }
+.treffer .treffer-hb .ort { display: block; font-size: 11.5px; color: var(--fg2); }
+.treffer .hb-satz { font-size: 13px; }
+.hb-buehne { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.hb-laden { margin: 20px; }
+.hb-start { padding: 14px 18px 30px; }
+.hb-start h2, .hb-folie h2 { font-size: 21px; margin: 2px 0 8px; line-height: 1.25; }
+.hb-einleitung { color: var(--fg2); margin: 0 0 8px; max-width: 72ch; }
+.hb-teil { margin: 18px 0 8px; }
+.hb-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.hb-kachel { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 10px; border: 1px solid var(--rand); border-radius: 12px; background: var(--bg2); cursor: pointer; transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease; }
+.hb-kachel:hover, .hb-kachel:focus-visible { box-shadow: 0 4px 14px rgba(0,0,0,.14); border-color: var(--akzent2); transform: translateY(-1px); outline: none; }
+.hb-kachel strong { font-size: 15.5px; }
+.hb-kachel p { margin: 0; color: var(--fg2); font-size: 13px; line-height: 1.4; flex: 1; }
+.hb-kachel-fuss { display: flex; justify-content: flex-end; }
+.hb-ausklappen { background: none; border: none; padding: 2px 0; color: var(--akzent2); font-size: 12.5px; }
+.hb-ausklappen:hover { background: none; text-decoration: underline; }
+.hb-folienliste { margin: 4px 0 0; padding: 6px 0 0 22px; border-top: 1px solid var(--bg3); font-size: 13px; }
+.hb-folienliste li { margin: 1px 0; }
+.hb-folienliste button { background: none; border: none; padding: 1px 0; text-align: left; color: var(--fg); font-size: 13px; }
+.hb-folienliste button:hover { background: none; color: var(--akzent2); text-decoration: underline; }
+.hb-kapitel { display: flex; flex-direction: column; min-height: 100%; background: var(--bg); }
+.hb-kapitel-kopf { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 7px 14px; background: var(--bg); border-bottom: 1px solid var(--bg3); }
+.hb-kapitel-kopf strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--fg2); }
+.hb-zurueck { font-size: 13px; padding: 3px 10px; }
+.hb-folie { flex: 1; padding: 12px 22px 18px; max-width: 860px; }
+.hb-text p { margin: 8px 0; }
+.hb-text blockquote { margin: 12px 0; padding: 8px 14px; border-left: 4px solid var(--akzent2); background: var(--bg2); border-radius: 0 8px 8px 0; }
+.hb-text blockquote p { margin: 4px 0; }
+.hb-text ul, .hb-text ol { padding-left: 22px; margin: 8px 0; }
+.hb-text li { margin: 4px 0; }
+.hb-text h3 { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 16px 0 4px; }
+.hb-text table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; line-height: 1.4; }
+.hb-text th, .hb-text td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--bg3); }
+.hb-text th { background: var(--bg2); font-weight: 600; }
+.hb-text figure { margin: 14px 0; }
+.hb-text img { max-width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--bg3); background: #fff; cursor: zoom-in; }
+.hb-text figcaption { font-size: 12.5px; color: var(--fg2); margin-top: 5px; line-height: 1.4; }
+.hb-text a[href^="karte:"] { color: var(--akzent); text-decoration: none; border-bottom: 1px dashed var(--akzent); }
+.hb-text a[href^="karte:"]::before { content: "◉ "; font-size: 10px; vertical-align: 1px; }
+.hb-text a[href^="karte:"]:hover { background: rgba(217,95,2,.1); }
+.hb-text a[href^="karte:"].hb-besucht { border-bottom-style: solid; }
+.hb-text a[href^="begriff:"] { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--akzent2); cursor: help; }
+.hb-text a[href^="begriff:"]:hover { color: var(--akzent2); }
+.hb-text a[href^="kapitel:"] { color: var(--akzent2); }
+.hb-text .citation { color: var(--akzent2); cursor: help; border-bottom: 1px dotted transparent; }
+.hb-text .citation:hover { border-bottom-color: var(--akzent2); }
+.hb-mark { background: #ffe08a; color: inherit; border-radius: 2px; padding: 0 1px; }
+.hb-mark-ziel { outline: 2px solid var(--akzent); }
+.hb-extras { margin-top: 10px; }
+.hb-bedienung { margin: 10px 0; }
+.hb-bedienung dt { font-weight: 600; margin-top: 10px; }
+.hb-bedienung dd { margin: 2px 0 0; color: var(--fg); }
+.hb-nav { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: var(--bg); border-top: 1px solid var(--bg3); }
+.hb-nav button:disabled { opacity: .4; cursor: default; }
+.hb-punkte { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.hb-punkte button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: none; background: var(--bg3); }
+.hb-punkte button.an { background: var(--akzent); }
+.hb-punkte button:hover { background: var(--akzent2); }
+.hb-leiste { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 5px 10px; border-top: 1px solid var(--rand); background: var(--bg2); font-size: 12.5px; }
+.hb-leiste button { font-size: 12px; padding: 2px 8px; }
+.hb-folgt { display: inline-flex; align-items: center; gap: 4px; }
+.hb-stand { margin-left: auto; }
+.hb-pop { position: absolute; z-index: 9; width: min(420px, calc(100% - 16px)); max-height: 60%; overflow: auto; background: var(--bg); color: var(--fg); border: 1px solid var(--rand); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.25); padding: 9px 12px; font-size: 13px; line-height: 1.45; }
+.hb-pop[data-art="beleg"] { pointer-events: none; }        /* beim Ueberfahren nur Hinweis; Klick auf den Beleg heftet an */
+.hb-pop[data-art="beleg"] .hb-pop-zu { visibility: hidden; }
+.hb-pop-kopf { display: flex; align-items: center; gap: 6px; }
+.hb-pop-kopf strong { flex: 1; }
+.hb-pop-zu { padding: 0 6px; font-size: 12px; line-height: 1.5; }
+.hb-quelle { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--bg3); }
+.hb-quelle a { word-break: break-all; }
+.hb-pop details { margin: 6px 0; border-left: 3px solid var(--bg3); padding-left: 8px; }
+.hb-pop summary { cursor: pointer; color: var(--akzent2); font-size: 12.5px; }
+.hb-pop-fuss { margin-top: 6px; text-align: right; }
+.hb-pop-fuss button { background: none; border: none; color: var(--akzent2); text-decoration: underline; padding: 0; font-size: 12.5px; }
+.hb-bildbox { position: absolute; inset: 0; z-index: 12; background: rgba(0,0,0,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+.hb-bildbox img { max-width: 100%; max-height: 85%; object-fit: contain; background: #fff; border-radius: 6px; }
+.hb-bildbox p { color: #fff; font-size: 12.5px; max-width: 80ch; text-align: center; }
+.hb-glossar input[type="search"] { width: 100%; margin: 4px 0 10px; }
+.hb-begriff { padding: 8px 0 10px; border-bottom: 1px solid var(--bg3); scroll-margin-top: 50px; border-radius: 6px; }
+.hb-begriff h3 { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 2px 0 2px; }
+.hb-begriff p { margin: 4px 0; }
+.hb-begriff details p { color: var(--fg2); font-size: 13.5px; }
+.hb-begriff summary { cursor: pointer; color: var(--akzent2); font-size: 12.5px; }
+.hb-chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; }
+.hb-chips button { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; }
+.hb-blink { animation: hb-blink 1.6s ease; }
+@keyframes hb-blink { 0%, 60% { background: rgba(31,120,180,.16); } 100% { background: transparent; } }
+.hb-kaertchen { position: absolute; z-index: 16; left: 10px; bottom: calc(var(--unten-rechts, 24px) + 34px); width: min(300px, calc(100% - 20px)); background: var(--bg); color: var(--fg); border: 1px solid var(--rand); border-left: 4px solid var(--akzent); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.22); padding: 8px 10px; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 3px; }
+.hb-k-kopf { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.hb-k-kopf button { padding: 0 6px; line-height: 1.5; font-size: 12px; }
+.hb-kaertchen > button { align-self: flex-start; margin-top: 4px; font-size: 12.5px; padding: 2px 10px; }
+/* rausgeloest: das Fenster gehoert ganz dem Handbuch */
+.hb-extern-body { margin: 0; height: 100vh; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--schrift); }
+.handbuch.hb-extern { height: 100vh; border-left: none; }
+.handbuch.hb-extern .hb-griff, .handbuch.hb-extern .hb-bib, .handbuch.hb-extern .hb-fenster { display: none; }
+.handbuch.hb-extern .hb-andocken { display: inline-block; }
+.handbuch.hb-extern .hb-suche input { width: 160px; }
+@media (max-width: 560px) { .handbuch.hb-extern .hb-suche input { width: 110px; } .handbuch.hb-extern .hb-folie { padding: 10px 14px; } }
+@media (prefers-reduced-motion: reduce) { .hb-kachel, .hb-blink { transition: none; animation: none; } }
+
 /* Druck */
 @media print {
   .kopf, .seite, .panel, .status, .maplibregl-ctrl { display: none !important; }
@@ -330,4 +457,19 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
   .kopf .knoepfe button { flex: none; }
   .kopf .knoepfe button { padding: 4px 5px; font-size: 11px; }
   .legende { max-width: 60vw; }
+  /* Handbuch als Blatt ueber der unteren Kartenhaelfte; ▾ klappt es auf die Reiterleiste zusammen */
+  .app.handbuch-offen, .app.handbuch-offen.ohne-seite, .app.handbuch-offen.ohne-panel, .app.handbuch-offen.ohne-seite.ohne-panel { grid-template-columns: 0 1fr 0; }
+  .handbuch:not(.hb-extern) { position: fixed; left: 0; right: 0; bottom: 0; height: 62vh; z-index: 26; border-left: none; border-top: 1px solid var(--rand); box-shadow: 0 -4px 18px rgba(0,0,0,.2); border-radius: 12px 12px 0 0; }
+  .handbuch.hb-minimiert:not(.hb-extern) { height: auto; }
+  .handbuch.hb-minimiert .hb-buehne, .handbuch.hb-minimiert .hb-leiste { display: none; }
+  .handbuch .hb-klein { display: inline-block; }
+  .handbuch .hb-bib, .handbuch .hb-fenster { display: none; }
+  .hb-griff { display: none; }
+  .hb-kopf { flex-wrap: wrap; align-items: center; padding-top: 4px; }
+  .hb-reiter { order: 2; flex-basis: 100%; }
+  .hb-werkzeuge { flex: 1; justify-content: flex-end; padding-bottom: 2px; }
+  .hb-suche { flex: 1; } .hb-suche input { width: 100%; }
+  .hb-folie { padding: 10px 14px 14px; }
+  .hb-kacheln { grid-template-columns: 1fr; }
+  .hb-kaertchen { bottom: calc(62vh + 8px); }
 }

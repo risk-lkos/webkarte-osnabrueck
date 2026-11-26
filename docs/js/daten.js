@@ -206,7 +206,7 @@ WK.daten = (() => {
   }
   function featureCollection() { return { type: 'FeatureCollection', features: S.features }; }
   return {
-    S, laden, entpacken, imBereich, nachbarn, werte, sortiert, rang, statistik, variable, preset, spalte, gruppe,
+    S, laden, ladeJson, entpacken, imBereich, nachbarn, werte, sortiert, rang, statistik, variable, preset, spalte, gruppe,
     kontext, raster, rasterBild, featureCollection,
     get meta() { return S.meta; }, get features() { return S.features; }, get anzahl() { return S.n; },
     get paletten() { return S.paletten; }, get schemata() { return S.schemata; }, get byId() { return S.byId; },

@@ -3,7 +3,8 @@
 
 Die Kurztexte der ?-Knoepfe (``kurz``) werden in ``glossar.json`` von Hand gepflegt. Fuer Begriffe mit dem
 Schluessel ``glossar`` (= fett gesetzter Begriff in ``Glossar.md`` der Arbeit) liest dieses Modul den Wortlaut
-der Arbeit als ``lang`` ein. Alles andere in der Datei bleibt unangetastet. Fehlt ``Glossar.md`` (anderer
+der Arbeit als ``lang`` ein. Zusaetzlich steht die ganze Begriffsliste der Arbeit unter ``arbeit`` (Glossar-
+Kapitel des Handbuchs). Alles andere in der Datei bleibt unangetastet. Fehlt ``Glossar.md`` (anderer
 Rechner), bleibt der zuletzt eingelesene Wortlaut stehen.
 """
 
@@ -62,5 +63,8 @@ def einlesen(pfad_md: Path = GLOSSAR_MD, pfad_json: Path = GLOSSAR_JSON) -> dict
         b["lang"] = glossar[name]
         info["uebernommen"] += 1
     info["begriffe_glossar_md"] = len(glossar)
+    # alle Begriffe der Arbeit im Wortlaut fuer das Glossar-Kapitel des Handbuchs (Reihenfolge wie in Glossar.md)
+    daten["arbeit"] = [{"titel": t, "text": x} for t, x in glossar.items() if x]
+    info["leer_arbeit"] = [t for t, x in glossar.items() if not x]
     pfad_json.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return info

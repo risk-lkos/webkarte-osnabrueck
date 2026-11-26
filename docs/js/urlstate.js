@@ -2,9 +2,12 @@
 WK.url = (() => {
   const U = WK.util;
   const S = { bereit: false, still: false };
-  function lesen() {
-    const h = location.hash.replace(/^#/, ''); if (!h) return null;
+  function lesen() { return parse(location.hash); }
+  // Zustand aus einem Hash-Text (mit oder ohne #); das Handbuch merkt sich so den Zustand vor seinem ersten Eingriff
+  function parse(text) {
+    const h = String(text || '').replace(/^#/, ''); if (!h) return null;
     const p = new URLSearchParams(h), z = {};
+    if (p.get('hb')) z.hb = p.get('hb');
     if (p.get('p')) z.preset = p.get('p');
     if (p.get('v')) z.variable = p.get('v');
     if (p.get('m')) z.modus = p.get('m');
@@ -38,6 +41,7 @@ WK.url = (() => {
     if (K.kontext && K.kontext !== 'aktiv' && !(K.preset && K.preset.id)) p.set('n', K.kontext);
     if (WK.vergleich && WK.vergleich.ids.length) p.set('pins', WK.vergleich.ids.join(','));
     if (WK.stil.breitenFaktor !== 1) p.set('w', WK.stil.breitenFaktor);
+    if (opts.mitHandbuch !== false && WK.handbuch && WK.handbuch.zustand()) p.set('hb', WK.handbuch.zustand());
     return p.toString();
   }
   function stilDiff() {
@@ -47,8 +51,8 @@ WK.url = (() => {
   const schreiben = U.debounce(() => { if (!S.bereit || S.still) return; const h = bauen(); history.replaceState(null, '', h ? '#' + h : location.pathname); }, 300);
   function permalink(opts) { const h = bauen(opts); return location.origin + location.pathname + (h ? '#' + h : ''); }
   function init() {
-    for (const ev of ['variable', 'ansicht', 'auswahl', 'basemap', 'filter', 'stil', 'ebenen', 'pins', 'kontext']) WK.bus.on(ev, schreiben);
-    window.addEventListener('hashchange', () => { if (S.still) return; const z = lesen(); if (z) anwenden(z, true); });
+    for (const ev of ['variable', 'ansicht', 'auswahl', 'basemap', 'filter', 'stil', 'ebenen', 'pins', 'kontext', 'handbuch']) WK.bus.on(ev, schreiben);
+    window.addEventListener('hashchange', () => { if (S.still) return; const z = lesen(); if (z) { anwenden(z, true); if (z.hb && WK.handbuch) WK.handbuch.ausZustand(z.hb); } });
   }
   function anwenden(z, ausHash) {
     S.still = true;
@@ -73,5 +77,5 @@ WK.url = (() => {
     else d.textContent = 'QR-Bibliothek fehlt';
     return d;
   }
-  return { init, lesen, bauen, permalink, anwenden, qrDom, schreiben };
+  return { init, lesen, parse, bauen, permalink, anwenden, qrDom, schreiben };
 })();

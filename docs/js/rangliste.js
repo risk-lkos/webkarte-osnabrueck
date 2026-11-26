@@ -114,6 +114,7 @@ WK.rangliste = (() => {
   }
   // opts: { ansicht: 'liste' | 'dezile', zuId: Kante, die in der Liste gezeigt werden soll }
   function oeffnen(opts) {
+    if (WK.handbuch && WK.handbuch.angedockt) WK.handbuch.schliessen();     // Rangliste braucht den Platz des Menues
     if (!S.el) return;
     opts = opts || {};
     if (opts.ansicht) S.ansicht = opts.ansicht;

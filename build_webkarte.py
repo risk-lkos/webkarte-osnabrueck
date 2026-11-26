@@ -12,6 +12,9 @@ Aufruf (immer als Skriptdatei, nie als -c-Argument):
                Aenderungen an abb_helfer.py); eigene Schemata bleiben unangetastet.
 --glossar      liest nur den Wortlaut der Begriffe aus Glossar.md der Arbeit nach
                docs/data/glossar.json ein (Feld lang); die Kurztexte bleiben unangetastet.
+--handbuch     baut nur das Handbuch (Kapitel aus dem Vault-Ordner Webkarte_Handbuch ->
+               docs/data/handbuch/) und schreibt dort den Pruefbericht _Pruefbericht.md.
+               Ein voller Build baut das Handbuch am Ende ebenfalls.
 
 Gelesen wird ausschliesslich; die Ergebnisdateien der Arbeitspakete werden nicht veraendert.
 """
@@ -29,7 +32,7 @@ if str(HIER) not in sys.path:
     sys.path.insert(0, str(HIER))
 
 from webkarte_bau import quellen as Q          # noqa: E402  (setzt Umgebung, laedt abb_helfer)
-from webkarte_bau import kanten, kontext, raster, stil, meta, schreiben, pruefen, glossar  # noqa: E402
+from webkarte_bau import kanten, kontext, raster, stil, meta, schreiben, pruefen, glossar, handbuch  # noqa: E402
 
 KANTEN_MAX_MB = 8.0
 GESAMT_MAX_MB = 16.0
@@ -114,6 +117,8 @@ def main(argv=None) -> int:
     ap.add_argument("--protokoll", action="store_true")
     ap.add_argument("--glossar", action="store_true",
                     help="nur den Wortlaut aus Glossar.md der Arbeit nach docs/data/glossar.json einlesen")
+    ap.add_argument("--handbuch", action="store_true",
+                    help="nur das Handbuch aus dem Vault-Ordner Webkarte_Handbuch bauen")
     args = ap.parse_args(argv)
     t0 = time.time()
     Q.ordner_anlegen()
@@ -123,6 +128,9 @@ def main(argv=None) -> int:
              + (f", nicht gefunden: {g_info['fehlend']}" if g_info["fehlend"] else "")
              + ("" if g_info["vorhanden"] else " (Glossar.md nicht erreichbar, Wortlaut bleibt wie er ist)"))
     if args.glossar:
+        return 0
+    if args.handbuch:
+        _handbuch(t0)
         return 0
 
     stil_info = stil.schreiben_alle()
@@ -185,8 +193,19 @@ def main(argv=None) -> int:
     if args.protokoll:
         pfad = _protokoll(m, ergebnisse, p, groessen, stil_info, kontext_info)
         _log(t0, f"Protokoll: {pfad}")
+    _handbuch(t0)
     _log(t0, "fertig")
     return 0
+
+
+def _handbuch(t0: float) -> None:
+    h = handbuch.bauen()
+    if not h["vorhanden"]:
+        _log(t0, f"Handbuch: Ordner {handbuch.HB_MD} nicht erreichbar, docs/data/handbuch bleibt wie es ist")
+        return
+    _log(t0, f"Handbuch: {h['kapitel']} Kapitel, {h['folien']} Folien, {h['belege']} Belege, "
+             f"{h['warnungen']} Warnungen, {h.get('begriffe', 0)} Begriffs- und {h.get('stil', 0)} Stilhinweise "
+             f"-> Pruefbericht {h['bericht']}")
 
 
 if __name__ == "__main__":

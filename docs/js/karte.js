@@ -134,8 +134,8 @@ WK.karte = (() => {
     if (S.kontext === 'keiner') map.setLayoutProperty('kontext_netz', 'visibility', 'none');
     else {
       map.setLayoutProperty('kontext_netz', 'visibility', 'visible');
-      map.setFilter('kontext_netz', S.kontext === 'gesamt' ? null : ['has', 'aktiv']);
-      map.setPaintProperty('kontext_netz', 'line-color', S.kontext === 'aktiv_dunkel' ? WK.stil.kontext('netz_dunkel') : WK.stil.kontext('grau'));
+      map.setFilter('kontext_netz', S.kontext === 'gesamt' || S.kontext === 'gesamt_dunkel' ? null : ['has', 'aktiv']);
+      map.setPaintProperty('kontext_netz', 'line-color', S.kontext.endsWith('_dunkel') ? WK.stil.kontext('netz_dunkel') : WK.stil.kontext('grau'));
       map.setPaintProperty('kontext_netz', 'line-width', WK.stil.kontextBreite(lw));
     }
     if (!still) WK.bus.emit('kontext', S.kontext);
@@ -184,6 +184,15 @@ WK.karte = (() => {
     }
     if (ansicht && S.bereit) fitLK();
     WK.bus.emit('preset', p);
+  }
+  // Nur das Netz ohne Variable (Handbuch: "Gesamtnetz und normaler Hintergrund")
+  function setLeer(kontext) {
+    S.variable = null; S.meta = null; S.preset = null; S.skala = { modus: 'keine' };
+    if (WK.layers) WK.layers.presetOverlays({});
+    if (S.bereit) S.map.setFilter('daten', ['==', ['id'], -1]);
+    kontext = kontext || 'gesamt';
+    setKontext(kontext, kontext.endsWith('_dunkel') ? 'netz_dunkel' : 'kontext', 'Straßennetz', true);
+    WK.bus.emit('variable', { variable: null, meta: null, skala: S.skala, preset: null });
   }
 
   // --- Interaktion --------------------------------------------------------------------
@@ -317,7 +326,7 @@ WK.karte = (() => {
   const sichtbarZaehlen = U.debounce(() => { if (!S.bereit) return; S.sichtbar = S.variable ? sichtbareIndizes().length : 0; WK.bus.emit('sichtbar', S.sichtbar); }, 150);
 
   return {
-    S, erzeugen, setVariable, setModus, setFilter, setKategorieAus, kategorieAus, setLabels, setKontext, setPreset, waehlen,
+    S, erzeugen, setVariable, setModus, setFilter, setKategorieAus, kategorieAus, setLabels, setKontext, setPreset, setLeer, waehlen,
     nachbarnZeigen, pinsSetzen, fokus, fitLK, zustand, ansicht, bboxAnsicht, praedikat, sichtbareIndizes, skalaNeu, anwenden, basisFilter,
     messen, messLeeren, get messAn() { return S.mess.an; },
     setArbeitsansicht, get arbeitsansicht() { return S.arbeitsansicht; },
