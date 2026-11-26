@@ -203,7 +203,7 @@ def _handbuch(t0: float) -> None:
     if not h["vorhanden"]:
         _log(t0, f"Handbuch: Ordner {handbuch.HB_MD} nicht erreichbar, docs/data/handbuch bleibt wie es ist")
         return
-    _log(t0, f"Handbuch: {h['kapitel']} Kapitel, {h['folien']} Folien, {h['belege']} Belege, "
+    _log(t0, f"Handbuch: {h['kapitel']} Kapitel, {h['folien']} Folien, {h.get('schaubilder', 0)} Schaubilder, {h['belege']} Belege, "
              f"{h['warnungen']} Warnungen, {h.get('begriffe', 0)} Begriffs- und {h.get('stil', 0)} Stilhinweise "
              f"-> Pruefbericht {h['bericht']}")
 

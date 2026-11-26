@@ -56,6 +56,9 @@ BILD_MAX_PX = 2400
 
 MARKE = "HB"
 SONDERTYPEN = {"bedienung", "glossar"}
+SCHAUBILD_MD = HB_MD / "schaubilder"
+SCHAUBILD_ZIEL = ZIEL / "schaubilder"
+SEITEN = {"top", "bottom", "left", "right"}
 
 
 def _slug(text: str) -> str:
@@ -270,6 +273,179 @@ def _stil_pruefen(md: str) -> list[str]:
     return aus
 
 
+# ------------------------------------------------------------------------------------------- Schaubilder (Canvas)
+def _canvas_md(text: str) -> str:
+    """Obsidian-Canvas-Text nach pandoc-Markdown: einfache Zeilenumbrueche bleiben Umbrueche, Listen bleiben Listen."""
+    zeilen = text.replace("\r", "").split("\n")
+    aus = []
+    for i, z in enumerate(zeilen):
+        liste = bool(re.match(r"^\s*(\d+\.|[-*])\s", z))
+        if liste and aus and aus[-1] != "" and not re.match(r"^\s*(\d+\.|[-*])\s", aus[-1].rstrip("\\")):
+            aus[-1] = aus[-1].rstrip("\\")
+            aus.append("")
+        naechste = zeilen[i + 1] if i + 1 < len(zeilen) else None
+        harter_umbruch = (naechste is not None and naechste.strip() and not liste
+                          and not re.match(r"^\s*(\d+\.|[-*])\s", naechste))
+        aus.append(z + ("\\" if harter_umbruch else ""))
+    return "\n".join(aus)
+
+
+def _erklaerungen(pfad: Path) -> tuple[dict, dict]:
+    """Begleitdatei: Kopf (titel, abspielen) und je Knoten-id Markdown und Angaben (karte)."""
+    if not pfad.exists():
+        return {}, {}
+    roh = re.sub(r"%%.*?%%", "", pfad.read_text(encoding="utf-8"), flags=re.S)
+    kopf = {}
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?", roh, re.S)
+    if m:
+        kopf = yaml.safe_load(m.group(1)) or {}
+        roh = roh[m.end():]
+    abschnitte = {}
+    for teil in re.split(r"(?m)^##\s+", roh)[1:]:
+        kid, _, md = teil.partition("\n")
+        meta = {}
+        mm = re.search(r"```handbuch\s*\n(.*?)\n```", md, re.S)
+        if mm:
+            meta = yaml.safe_load(mm.group(1)) or {}
+            md = md[:mm.start()] + md[mm.end():]
+        abschnitte[kid.strip()] = {"md": md.strip(), "meta": meta}
+    return kopf, abschnitte
+
+
+def _reihenfolge(knoten: list[dict], kanten: list[dict]) -> list[str]:
+    """Abspielreihenfolge ohne Vorgabe: topologisch entlang der Kanten, sonst von oben nach unten."""
+    texte = {k["id"]: k for k in knoten if k["typ"] == "text" and k.get("erkl")}
+    ein = {i: 0 for i in texte}
+    nach = {i: [] for i in texte}
+    for e in kanten:
+        if e["von"] in texte and e["nach"] in texte:
+            nach[e["von"]].append(e["nach"])
+            ein[e["nach"]] += 1
+    lage = lambda i: (texte[i]["y"], texte[i]["x"])                        # noqa: E731
+    frei = sorted([i for i, n in ein.items() if n == 0], key=lage)
+    aus = []
+    while frei:
+        i = frei.pop(0)
+        aus.append(i)
+        for j in nach[i]:
+            ein[j] -= 1
+            if ein[j] == 0:
+                frei.append(j)
+        frei.sort(key=lage)
+    return aus + sorted([i for i in texte if i not in aus], key=lage)
+
+
+def schaubilder_bauen(kontext: dict, warnungen: list[str], stil: list[str], begriff_treffer: list[str],
+                      anonym_treffer: list[str], abgleich, anonym) -> tuple[dict, dict]:
+    """Liest alle Canvas aus Webkarte_Handbuch/schaubilder, schreibt docs/data/handbuch/schaubilder/<name>.json.
+    Gibt (Namen -> Kurzinfo, Literatur) zurueck."""
+    aus, literatur = {}, {}
+    if not SCHAUBILD_MD.exists():
+        return aus, literatur
+    roh = []
+    for cpfad in sorted(SCHAUBILD_MD.glob("*.canvas")):
+        try:
+            canvas = json.loads(cpfad.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            warnungen.append(f"{cpfad.name}: kein gültiges JSON ({e})")
+            continue
+        kopf, erkl = _erklaerungen(cpfad.with_suffix(".md"))
+        roh.append((cpfad, canvas, kopf, erkl))
+    teile_md = []
+    for cpfad, canvas, kopf, erkl in roh:
+        name = cpfad.stem
+        ids = {n.get("id") for n in canvas.get("nodes", [])}
+        for n in canvas.get("nodes", []):
+            if n.get("type") == "text" and n.get("text"):
+                teile_md.append(f"<!--{MARKE}:{name}~t:{n['id']}-->\n\n{_canvas_md(n['text'])}\n")
+        for kid, e in erkl.items():
+            ort = f"schaubilder/{cpfad.with_suffix('.md').name} › {kid}"
+            if kid not in ids:
+                warnungen.append(f"{ort}: Knoten gibt es im Canvas nicht")
+                continue
+            teile_md.append(f"<!--{MARKE}:{name}~e:{kid}-->\n\n{e['md']}\n")
+            stil.extend(f"{ort}: {s}" for s in _stil_pruefen(e["md"]))
+            warnungen.extend(f"{ort}: {w}" for w in karte_pruefen(e["meta"].get("karte"), kontext))
+        for e in canvas.get("edges", []):
+            if e.get("fromNode") not in ids or e.get("toNode") not in ids:
+                warnungen.append(f"{cpfad.name}: Verbindung {e.get('id')} zeigt auf einen fehlenden Knoten")
+        for kid in kopf.get("abspielen") or []:
+            if kid not in ids:
+                warnungen.append(f"{cpfad.with_suffix('.md').name}: abspielen nennt unbekannten Knoten {kid}")
+        texte = " ".join(n.get("text", "") for n in canvas.get("nodes", [])) + " " + " ".join(e["md"] for e in erkl.values())
+        klein = texte.lower()
+        for falsch, richtig, hinweis in abgleich:
+            n = len(re.findall(r"(?<![\wäöüß])" + re.escape(falsch.lower()) + r"(?![\wäöüß])", klein))
+            if n:
+                begriff_treffer.append(f"schaubilder/{cpfad.name}: „{falsch}“ ({n}×) → {richtig or 'prüfen'}")
+        for t in anonym:
+            if t.lower() in klein:
+                anonym_treffer.append(f"schaubilder/{cpfad.name}: „{t}“")
+    if not teile_md:
+        return aus, literatur
+    html, pandoc_warn = _pandoc("\n".join(teile_md))
+    warnungen.extend(f"pandoc (Schaubilder): {w}" for w in pandoc_warn)
+    i = html.find('<div id="refs"')
+    if i >= 0:
+        soup = BeautifulSoup(html[i:], "html.parser")
+        for d in soup.select("div.csl-entry"):
+            key = (d.get("id") or "").removeprefix("ref-")
+            if key:
+                literatur[key] = d.decode_contents().strip()
+        html = html[:i]
+    stuecke = re.split(r"<!--" + MARKE + r":([^~>]+)~([te]):([^>]+)-->", html)
+    teile = {}
+    for j in range(1, len(stuecke), 4):
+        teile[(stuecke[j], stuecke[j + 1], stuecke[j + 2])] = stuecke[j + 3].strip()
+    SCHAUBILD_ZIEL.mkdir(parents=True, exist_ok=True)
+    geschrieben = set()
+    for cpfad, canvas, kopf, erkl in roh:
+        name = cpfad.stem
+        knoten = []
+        for n in canvas.get("nodes", []):
+            typ = n.get("type", "text")
+            k = {"id": n["id"], "typ": typ, "x": n.get("x", 0), "y": n.get("y", 0), "b": n.get("width", 250),
+                 "h": n.get("height", 60), "farbe": n.get("color") or None}
+            if typ == "group":
+                k["label"] = n.get("label") or ""
+            elif typ == "text":
+                k["html"] = teile.get((name, "t", n["id"]), "")
+                k["text"] = _text(k["html"])
+            else:
+                k["html"] = f"<p>{n.get('file') or n.get('url') or ''}</p>"
+            e = erkl.get(n["id"])
+            if e:
+                h = teile.get((name, "e", n["id"]), "")
+                _links_pruefen(h, kontext, warnungen, f"schaubilder/{name} › {n['id']}")
+                k["erkl"] = h
+                for schl in ("karte", "notiz"):
+                    if e["meta"].get(schl) is not None:
+                        k[schl] = e["meta"][schl]
+            knoten.append(k)
+        kanten = []
+        for e in canvas.get("edges", []):
+            kanten.append({"id": e.get("id"), "von": e.get("fromNode"), "nach": e.get("toNode"),
+                           "vonSeite": e.get("fromSide") if e.get("fromSide") in SEITEN else None,
+                           "nachSeite": e.get("toSide") if e.get("toSide") in SEITEN else None,
+                           "farbe": e.get("color") or None, "label": e.get("label") or None,
+                           "gestrichelt": ((e.get("styleAttributes") or {}).get("path") in {"dotted", "short-dashed", "long-dashed"}),
+                           "ende": e.get("toEnd", "arrow"), "anfang": e.get("fromEnd", "none")})
+        xs = [k["x"] for k in knoten] + [k["x"] + k["b"] for k in knoten]
+        ys = [k["y"] - (40 if k["typ"] == "group" and k.get("label") else 0) for k in knoten] + [k["y"] + k["h"] for k in knoten]
+        abspielen = [i for i in (kopf.get("abspielen") or []) if any(k["id"] == i for k in knoten)] or _reihenfolge(knoten, kanten)
+        daten = {"format": 1, "name": name, "titel": kopf.get("titel") or name,
+                 "rahmen": [min(xs), min(ys), max(xs), max(ys)] if xs else [0, 0, 100, 100],
+                 "knoten": knoten, "kanten": kanten, "abspielen": abspielen}
+        (SCHAUBILD_ZIEL / f"{name}.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                                     encoding="utf-8", newline="\n")
+        geschrieben.add(f"{name}.json")
+        aus[name] = {"titel": daten["titel"], "knoten": len(knoten), "erklaert": sum(1 for k in knoten if k.get("erkl"))}
+    for p in SCHAUBILD_ZIEL.glob("*.json"):
+        if p.name not in geschrieben:
+            p.unlink()
+    return aus, literatur
+
+
 def bauen() -> dict:
     info = {"vorhanden": HB_MD.exists(), "kapitel": 0, "folien": 0, "belege": 0, "warnungen": 0, "bericht": None}
     if not HB_MD.exists():
@@ -357,6 +533,15 @@ def bauen() -> dict:
     if fehlend:
         warnungen.append(f"Belege ohne Literatureintrag: {', '.join(fehlend)}")
 
+    schaubilder, sb_literatur = schaubilder_bauen(kontext, warnungen, stil, begriff_treffer, anonym_treffer, abgleich, anonym)
+    for key, eintrag in sb_literatur.items():
+        literatur.setdefault(key, eintrag)
+    for k in aus_kapitel:
+        for f in k["folien"]:
+            sb = f.get("schaubild")
+            if sb and sb.get("typ", "canvas") == "canvas" and sb.get("quelle") not in schaubilder:
+                warnungen.append(f"{k['id']} › {f['titel']}: Schaubild unbekannt: {sb.get('quelle')}")
+
     teile, gesehen = [], set()
     for k in aus_kapitel:
         if k["teil"] not in gesehen:
@@ -380,6 +565,7 @@ def bauen() -> dict:
                 p.unlink()
 
     info.update({"kapitel": len(aus_kapitel), "folien": sum(len(k["folien"]) for k in aus_kapitel),
+                 "schaubilder": len(schaubilder),
                  "belege": len(zitiert), "warnungen": len(warnungen) + len(anonym_treffer),
                  "begriffe": len(begriff_treffer), "stil": len(stil), "anonym": len(anonym_treffer)})
     info["bericht"] = str(_bericht(info, warnungen, begriff_treffer, anonym_treffer, stil, anonym, abgleich))
@@ -392,7 +578,8 @@ def _bericht(info, warnungen, begriffe, anonym, stil, anonym_liste, abgleich) ->
     teile = [
         "# Prüfbericht Handbuch der Web-Karte\n",
         f"Erzeugt am {datetime.now():%d.%m.%Y %H:%M} durch `build_webkarte.py --handbuch`. "
-        f"{info['kapitel']} Kapitel, {info['folien']} Folien, {info['belege']} verschiedene Belege.\n",
+        f"{info['kapitel']} Kapitel, {info['folien']} Folien, {info.get('schaubilder', 0)} Schaubilder, "
+        f"{info['belege']} verschiedene Belege in den Kapiteln.\n",
         block("Fehler und Warnungen", warnungen, "Keine."),
         block("Anonymisierung", anonym,
               "Keine Treffer." if anonym_liste else "Suchliste `_Anonymisierung.md` fehlt, Prüfung nicht gelaufen."),

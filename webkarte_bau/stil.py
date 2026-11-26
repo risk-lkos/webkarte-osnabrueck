@@ -106,6 +106,13 @@ KONTEXT = {
     "risiko": dict(H.RISIKO),
 }
 
+# Schaubilder im Handbuch (Obsidian-Canvas): die Canvas-Farben 1 bis 6 in den Farben von Obsidian, dazu Rand,
+# Verbindungslinien, Hervorhebung der gewaehlten Kette und Deckkraft der Flaechenfuellung.
+SCHAUBILD = {
+    "farben": {"1": "#fb464c", "2": "#e9973f", "3": "#e0de71", "4": "#44cf6e", "5": "#53dfdd", "6": "#a882ff"},
+    "rand": "#8a8f98", "kante": "#8a8f98", "hervorhebung": H.WARM, "fuellung": 0.14, "gruppe_fuellung": 0.06,
+}
+
 
 def hex_(rgba) -> str:
     return "#%02x%02x%02x" % tuple(int(round(float(c) * 255)) for c in rgba[:3])
@@ -197,6 +204,7 @@ def schema_arbeit() -> dict:
         "quintile": quintile,
         "breiten": BREITEN,
         "kontext": KONTEXT,
+        "schaubild": SCHAUBILD,
         "kein_wert": "rgba(0,0,0,0)",
         "stufen_bereich": [0.20, 1.0],
     }

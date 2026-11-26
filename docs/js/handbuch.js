@@ -83,10 +83,12 @@ WK.handbuch = (() => {
     const resize = U.debounce(() => WK.karte.map && WK.karte.map.resize(), 60);
     griff.addEventListener('pointermove', e => {
       if (!start) return;
+      if (Math.abs(start.x - e.clientX) > 3) start.bewegt = true;
+      if (!start.bewegt) return;
       const w = Math.round(Math.max(360, Math.min(window.innerWidth - 380, start.w + (start.x - e.clientX))));
       app().style.setProperty('--hb-breite', w + 'px'); resize();
     });
-    griff.addEventListener('pointerup', () => { if (!start) return; start = null; U.ls('wk.handbuch.breite', Math.round(S.root.getBoundingClientRect().width)); WK.karte.map && WK.karte.map.resize(); });
+    griff.addEventListener('pointerup', () => { if (!start) return; const bewegt = start.bewegt; start = null; if (bewegt) { U.ls('wk.handbuch.breite', Math.round(S.root.getBoundingClientRect().width)); WK.karte.map && WK.karte.map.resize(); } });
   }
 
   // ---------------------------------------------------------------------------------- Oeffnen und Schliessen
@@ -351,13 +353,7 @@ WK.handbuch = (() => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (a && S.buehne.contains(a)) {
       const href = a.getAttribute('href') || '';
-      if (href.startsWith('karte:')) {
-        // Kartenlink mit den Vorgaben des Kapitels (Kontextnetz, Hintergrund), aber ohne den Ausschnitt zu verstellen
-        e.preventDefault();
-        const link = karteAusLink(href), spec = karteSpec(kapitel(S.aktiv), { karte: link });
-        if (!link.ansicht) delete spec.ansicht;
-        karteAnwenden(spec, true); a.classList.add('hb-besucht'); return;
-      }
+      if (href.startsWith('karte:')) { e.preventDefault(); karteZeigen(karteAusLink(href)); a.classList.add('hb-besucht'); return; }
       if (href.startsWith('begriff:')) { e.preventDefault(); begriffZeigen(a, href.slice(8)); return; }
       if (href.startsWith('kapitel:')) { e.preventDefault(); const [kid, fid] = href.slice(8).split('#'); zeigeKapitel(kid, fid || 0); return; }
       if (/^https?:/.test(href)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
@@ -450,7 +446,11 @@ WK.handbuch = (() => {
       if (WK.filter && (spec.filter || WK.filter.aktiv())) WK.filter.setZustand(spec.filter || {});
       if (WK.filter && spec.top) WK.filter.setTopN(+spec.top, spec.top_ebene || null);
       if (spec.preset) { if (erzwingen || !K.preset || K.preset.id !== spec.preset || !gleich(alt.preset, spec.preset)) K.setPreset(spec.preset, { ohneAnsicht: true }); }
-      else if (spec.variable) { if (erzwingen || K.variable !== spec.variable || K.preset) K.setVariable(spec.variable); }
+      else if (spec.variable) {
+        // Ebenen, die ein vorheriges Preset mitgebracht hat (etwa die HQextrem-Flaeche), gehoeren nicht zur Variable
+        if (K.preset && WK.layers) WK.layers.presetOverlays({});
+        if (erzwingen || K.variable !== spec.variable || K.preset) K.setVariable(spec.variable);
+      }
       else if (spec.leer && K.setLeer) K.setLeer(spec.kontext || 'gesamt');
       if (spec.kontext && K.kontext !== spec.kontext) K.setKontext(spec.kontext, spec.kontext.endsWith('_dunkel') ? 'netz_dunkel' : null, spec.kontext.startsWith('gesamt') ? 'Straßennetz' : null);
       if (spec.basemap && WK.basemaps.aktuell !== spec.basemap) WK.basemaps.setzen(K.map, spec.basemap, 'kontext_netz');
@@ -467,6 +467,13 @@ WK.handbuch = (() => {
       } else if (kante !== null && (erzwingen || alt.kante !== spec.kante)) K.fokus(kante, { maxZoom: 15 });
     } catch (e) { console.warn('Handbuch: Kartenansicht', e); }
     S.angewendet = Object.assign({}, spec);
+  }
+  // Kartenansicht aus einem Link oder Schaubild-Schritt: mit den Vorgaben des Kapitels (Kontextnetz, Hintergrund),
+  // aber ohne den Ausschnitt zu verstellen, solange die Angabe keinen eigenen nennt
+  function karteZeigen(angabe) {
+    const spec = karteSpec(S.aktiv === 'start' ? null : kapitel(S.aktiv), { karte: angabe });
+    if (!angabe.ansicht && angabe.kante === undefined) delete spec.ansicht;
+    karteAnwenden(spec, true);
   }
   function karteZuruecksetzen() {
     if (!S.vorher || !WK.url) { WK.ui.melden('Die Karte ist noch im Zustand von vor dem Handbuch.'); return; }
@@ -705,7 +712,8 @@ WK.handbuch = (() => {
   }
 
   const api = {
-    init, oeffnen, schliessen, umschalten, autostart, vorladen, laden, suchen, springen, karteAnwenden, karteZuruecksetzen,
+    init, oeffnen, schliessen, umschalten, autostart, vorladen, laden, suchen, springen, karteAnwenden, karteZeigen, karteZuruecksetzen,
+    get karteFolgt() { return S.karteFolgt; },
     zeigeKapitel, zeigeStart, rausloesen, zurueckdocken, zustand, ausZustand, kanteAus, normalisieren, markiertHtml,
     get offen() { return S.offen; }, get angedockt() { return S.offen && !S.extern; }, get extern() { return S.extern; },
     get daten() { return S.daten; }, get aktiv() { return S.aktiv; }, get S() { return S; },

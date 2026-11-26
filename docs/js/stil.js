@@ -10,7 +10,7 @@ WK.stil = (() => {
   function mischen(basis, teil) {
     const aus = tief(basis);
     if (!teil) return aus;
-    for (const k of ['rollen', 'kategorien', 'breiten', 'kontext']) {
+    for (const k of ['rollen', 'kategorien', 'breiten', 'kontext', 'schaubild']) {
       if (teil[k]) aus[k] = Object.assign({}, aus[k] || {}, tief(teil[k]));
     }
     for (const k of ['quintile', 'kein_wert', 'stufen_bereich', 'name', 'id', 'beschreibung', 'version']) if (teil[k] !== undefined) aus[k] = tief(teil[k]);
@@ -164,6 +164,8 @@ WK.stil = (() => {
   }
   function kontext(k) { const c = (S.schema.kontext || {})[k]; return c !== undefined ? c : (S.basis.kontext || {})[k]; }
   function quintile() { return S.schema.quintile || S.basis.quintile; }
+  // Farben der Canvas-Schaubilder im Handbuch (Abschnitt schaubild des Schemas, fehlende Eintraege aus arbeit)
+  function schaubild() { return Object.assign({}, S.basis.schaubild || {}, S.schema.schaubild || {}); }
 
   // --- MapLibre-Ausdruecke ------------------------------------------------------
   function normAusdruck(variable, vmin, vmax) {
@@ -276,7 +278,7 @@ WK.stil = (() => {
   }
   return {
     S, init, setSchema, aendern, importieren, exportieren, zuruecksetzen, pruefen, rampe, rolleFarbe, paletteFarbe,
-    kategorieFarben, kategorieBreiten, breite, breiteFuer, kontext, quintile, ausdruckFarbe, ausdruckBreite, ausdruckBreiteBasis,
+    kategorieFarben, kategorieBreiten, breite, breiteFuer, kontext, quintile, schaubild, ausdruckFarbe, ausdruckBreite, ausdruckBreiteBasis,
     kontextBreite, mitZoom, farbe, legendeSpec, normAusdruck, setBreitenFaktor,
     get breitenFaktor() { return S.breitenFaktor; },
     get schema() { return S.schema; }, get schemaId() { return S.schemaId; }, get geaendert() { return S.geaendert; },

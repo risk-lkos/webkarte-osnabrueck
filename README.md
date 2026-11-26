@@ -141,6 +141,16 @@ der letzte Stand von `docs/data/handbuch/` stehen.
 Das Glossar-Kapitel führt alle Begriffe aus `Glossar.md` der Arbeit (Feld `arbeit` in
 `glossar.json`) und die Kurztexte der Karte in einer filterbaren Liste.
 
+Schaubilder: Obsidian-Canvas aus `Webkarte_Handbuch\schaubilder\` (je Canvas eine gleichnamige
+Markdown-Datei mit Erklärung und Kartenansicht je Knoten) baut der Build nach
+`docs/data/handbuch/schaubilder/<name>.json`; `docs/js/schaubild.js` zeichnet sie als SVG. Ein Klick
+auf einen Knoten zeigt Text und Erklärung, hebt die Kette davor und danach hervor (Verbindungen
+zwischen Gruppen gelten für alle Knoten der Gruppe) und stellt die Kartenansicht des Schritts ein,
+solange „Karte folgt" an ist; ◉ markiert Knoten mit Kartenansicht. „▶ Abspielen" geht die Schritte
+im Takt durch (Reihenfolge aus `abspielen` oder entlang der Pfeile), ‹ › schalten von Hand. Ziehen
+verschiebt, Doppelklick, Strg und Mausrad sowie + und − zoomen, ⤢ zeigt alles, ⛶ füllt das
+Handbuch. Die Farben 1 bis 6 der Canvas kommen aus dem Abschnitt `schaubild` des Farbschemas.
+
 ## Geführte Tour, Glossar und ?-Knöpfe
 
 Die geführte Tour durch alle Bedienelemente startet im Handbuch, Kapitel „Bedienung der Karte"
