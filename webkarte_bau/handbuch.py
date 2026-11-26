@@ -151,6 +151,14 @@ def _liste_aus_md(pfad: Path) -> list[str]:
     return [a for a in aus if a]
 
 
+def _treffer(begriff: str, text: str) -> int:
+    """Fundstellen eines Begriffs als ganzes Wort. Grossgeschriebene Begriffe (Substantive) nur in dieser
+    Schreibung, damit die gewollte englische Erstnennung in Kleinschreibung, etwa (link importance), nicht anschlaegt."""
+    muster = r"(?<![\wäöüß])" + re.escape(begriff) + r"(?![\wäöüß])"
+    flags = 0 if begriff[:1].isupper() else re.IGNORECASE
+    return len(re.findall(muster, text, flags))
+
+
 def _begriffsabgleich() -> list[tuple[str, str, str]]:
     pfad = HB_MD / "_Begriffsabgleich.md"
     if not pfad.exists():
@@ -375,7 +383,7 @@ def schaubilder_bauen(kontext: dict, warnungen: list[str], stil: list[str], begr
         texte = " ".join(n.get("text", "") for n in canvas.get("nodes", [])) + " " + " ".join(e["md"] for e in erkl.values())
         klein = texte.lower()
         for falsch, richtig, hinweis in abgleich:
-            n = len(re.findall(r"(?<![\wäöüß])" + re.escape(falsch.lower()) + r"(?![\wäöüß])", klein))
+            n = _treffer(falsch, texte)
             if n:
                 begriff_treffer.append(f"schaubilder/{cpfad.name}: „{falsch}“ ({n}×) → {richtig or 'prüfen'}")
         for t in anonym:
@@ -440,6 +448,37 @@ def schaubilder_bauen(kontext: dict, warnungen: list[str], stil: list[str], begr
                                                      encoding="utf-8", newline="\n")
         geschrieben.add(f"{name}.json")
         aus[name] = {"titel": daten["titel"], "knoten": len(knoten), "erklaert": sum(1 for k in knoten if k.get("erkl"))}
+    # Datendateien fuer eigene Schaubild-Typen (etwa simpson.json): pruefen und unveraendert uebernehmen
+    for jpfad in sorted(SCHAUBILD_MD.glob("*.json")):
+        try:
+            daten = json.loads(jpfad.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            warnungen.append(f"schaubilder/{jpfad.name}: kein gültiges JSON ({e})")
+            continue
+
+        def gehen(o, ort):
+            if isinstance(o, dict):
+                if "karte" in o and isinstance(o["karte"], dict):
+                    warnungen.extend(f"schaubilder/{jpfad.name} › {ort}: {w}" for w in karte_pruefen(o["karte"], kontext))
+                for k, v in o.items():
+                    gehen(v, o.get("id", ort))
+            elif isinstance(o, list):
+                for v in o:
+                    gehen(v, ort)
+        gehen(daten, jpfad.stem)
+        text = json.dumps(daten, ensure_ascii=False)
+        for falsch, richtig, hinweis in abgleich:
+            n = _treffer(falsch, text)
+            if n:
+                begriff_treffer.append(f"schaubilder/{jpfad.name}: „{falsch}“ ({n}×) → {richtig or 'prüfen'}")
+        for t in anonym:
+            if t.lower() in text.lower():
+                anonym_treffer.append(f"schaubilder/{jpfad.name}: „{t}“")
+        SCHAUBILD_ZIEL.mkdir(parents=True, exist_ok=True)
+        (SCHAUBILD_ZIEL / jpfad.name).write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                                 encoding="utf-8", newline="\n")
+        geschrieben.add(jpfad.name)
+        aus[jpfad.stem] = {"titel": daten.get("titel", jpfad.stem), "daten": True}
     for p in SCHAUBILD_ZIEL.glob("*.json"):
         if p.name not in geschrieben:
             p.unlink()
@@ -451,11 +490,16 @@ def bauen() -> dict:
     if not HB_MD.exists():
         return info
     dateien = sorted(p for p in HB_MD.glob("*.md") if not p.name.startswith("_"))
-    kapitel = [kapitel_lesen(p) for p in dateien]
+    kapitel, kopf_fehler = [], []
+    for p in dateien:
+        try:
+            kapitel.append(kapitel_lesen(p))
+        except yaml.YAMLError as e:                                       # Kopf kaputt: Kapitel auslassen, melden
+            kopf_fehler.append(f"{p.name}: Kopf (YAML) nicht lesbar, Kapitel ausgelassen. Werte mit Doppelpunkt in Anführungszeichen setzen. {str(e).splitlines()[0]}")
     kapitel.sort(key=lambda k: (float(k.get("reihenfolge", 999)), k["id"]))
     kontext = _kontext()
     kontext["kapitel"] = {k["id"] for k in kapitel}
-    warnungen: list[str] = []
+    warnungen: list[str] = list(kopf_fehler)
     stil: list[str] = []
     abgleich = _begriffsabgleich()
     anonym = _liste_aus_md(HB_MD / "_Anonymisierung.md")
@@ -472,7 +516,7 @@ def bauen() -> dict:
             stil += [f"{ort}: {s}" for s in _stil_pruefen(f["md"])]
             text_klein = f["md"].lower()
             for falsch, richtig, hinweis in abgleich:
-                n = len(re.findall(r"(?<![\wäöüß])" + re.escape(falsch.lower()) + r"(?![\wäöüß])", text_klein))
+                n = _treffer(falsch, f["md"])
                 if n:
                     begriff_treffer.append(f"{ort}: „{falsch}“ ({n}×) → {richtig or 'prüfen'}" + (f" ({hinweis})" if hinweis else ""))
             for t in anonym:
@@ -541,6 +585,8 @@ def bauen() -> dict:
             sb = f.get("schaubild")
             if sb and sb.get("typ", "canvas") == "canvas" and sb.get("quelle") not in schaubilder:
                 warnungen.append(f"{k['id']} › {f['titel']}: Schaubild unbekannt: {sb.get('quelle')}")
+            if sb and sb.get("typ") == "simpson" and (sb.get("quelle") or "simpson") not in schaubilder:
+                warnungen.append(f"{k['id']} › {f['titel']}: Daten für das Schaubild simpson fehlen (schaubilder/simpson.json)")
 
     teile, gesehen = [], set()
     for k in aus_kapitel:

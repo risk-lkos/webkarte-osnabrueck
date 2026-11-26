@@ -384,8 +384,9 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .hb-bedienung dt { font-weight: 600; margin-top: 10px; }
 .hb-bedienung dd { margin: 2px 0 0; color: var(--fg); }
 .hb-nav { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: var(--bg); border-top: 1px solid var(--bg3); }
+.hb-nav button { white-space: nowrap; flex: none; }
 .hb-nav button:disabled { opacity: .4; cursor: default; }
-.hb-punkte { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.hb-punkte { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; flex: 1; min-width: 0; }
 .hb-punkte button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: none; background: var(--bg3); }
 .hb-punkte button.an { background: var(--akzent); }
 .hb-punkte button:hover { background: var(--akzent2); }
@@ -451,6 +452,25 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .sb-knotentext { font-size: 14px; }
 .sb-knotentext p { margin: 2px 0 6px; }
 .sb-erkl { clear: both; border-top: 1px dashed var(--bg3); margin-top: 6px; padding-top: 4px; }
+/* eigene Schaubild-Typen (Ball-und-Tal, Simpson-Bluete) */
+.sbx-buehne { min-height: 0; max-height: none; }
+.sbx-svg { cursor: default; height: auto; }
+.sbx-zweite { border-top: none; padding-top: 0; }
+.sbx-regler { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.sbx-regler input[type="range"] { width: 120px; }
+.sbx-linie { stroke: var(--fg2); }
+.sbx-schwelle { stroke: var(--fg2); }
+.sbx-label { font-family: var(--schrift); font-size: 14px; fill: var(--fg2); }
+.sbx-blatt { cursor: pointer; }
+.sbx-blatt:hover ellipse, .sbx-blatt:focus ellipse { stroke-width: 4; }
+.sbx-blatt:focus, .sbx-treiber:focus { outline: none; }
+.sbx-blatt-name { font-family: var(--schrift); font-size: 17px; font-weight: 700; fill: var(--fg); pointer-events: none; }
+.sbx-treiber { cursor: pointer; }
+.sbx-treiber-id { font-family: var(--schrift); font-size: 12px; font-weight: 600; fill: var(--fg); pointer-events: none; }
+.sbx-treiber:hover circle, .sbx-treiber:focus circle { stroke-width: 4; }
+.sbx-treiber.sb-gewaehlt circle { stroke: var(--akzent); stroke-width: 4.5; }
+.sb-fokus .sbx-blatt, .sb-fokus .sbx-treiber { opacity: .3; transition: opacity .2s ease; }
+.sb-fokus .sbx-blatt.sb-teil, .sb-fokus .sbx-treiber.sb-teil { opacity: 1; }
 /* Vollbild innerhalb des Handbuchs */
 .sb.sb-gross { position: absolute; inset: 0; z-index: 11; margin: 0; border-radius: 0; display: flex; flex-direction: column; box-shadow: var(--schatten); }
 .sb.sb-gross .sb-buehne { flex: 1; max-height: none; aspect-ratio: auto !important; height: auto; }

@@ -151,6 +151,18 @@ im Takt durch (Reihenfolge aus `abspielen` oder entlang der Pfeile), ‹ › sch
 verschiebt, Doppelklick, Strg und Mausrad sowie + und − zoomen, ⤢ zeigt alles, ⛶ füllt das
 Handbuch. Die Farben 1 bis 6 der Canvas kommen aus dem Abschnitt `schaubild` des Farbschemas.
 
+Eigene Schaubild-Typen melden sich über `WK.schaubild.typ(name, fabrik)` an (`docs/js/schaubilder/`):
+`balltal` (Ball-und-Tal-Heuristik als Simulation: Engineering Resilience mit Rückkehrzeit, Ecological
+Resilience mit zwei Becken, Störung und Dauerbelastung bis zum Kipppunkt) und `simpson` (die vier
+Determinanten als Blüte mit den Treibern der Arbeit, Inhalte aus `schaubilder/simpson.json` im Vault,
+Treiber mit ◉ stellen die Karte ein). Datendateien `*.json` im Schaubild-Ordner übernimmt der Build
+unverändert und prüft ihre Kartenverweise.
+
+Theoriekapitel: `webkarte_bau/handbuch_import.py` hat den alten Theorieblock (Whole Draft) einmalig in
+fünf Kapiteldateien des Vaults übertragen (Wortlaut erhalten, Begriffe der abgegebenen Fassung,
+Seitenzahlen aus `Literaturverweise.md` bei hinreichend ähnlicher Aussage). Jede Änderung steht in
+`_Import_Theorie_Pruefliste.md`. Ein erneuter Lauf überschreibt nur mit `--ueberschreiben`.
+
 ## Geführte Tour, Glossar und ?-Knöpfe
 
 Die geführte Tour durch alle Bedienelemente startet im Handbuch, Kapitel „Bedienung der Karte"
