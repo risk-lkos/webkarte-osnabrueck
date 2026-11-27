@@ -205,7 +205,10 @@ Zufallsstrom) und zählt gemeinsame Extreme gegen die Erwartung bei Unabhängigk
 erfundenem Gelände, wie die Wassergefahren auf die Kante kommen: Stützpunkte im Meterabstand mit Tiefe,
 Geschwindigkeit und Produkt am selben Punkt wie in `h_schema_vollnetz_sampling.py` und
 `flut_sampling_parallel.py` (fehlender Rasterwert zählt als fehlend, nicht als trocken), beim Flusshochwasser
-die höchste geschnittene Tiefenklasse, die überflutete Länge und der Querungspunkt. Das Kapitel „Interviews und Reaktion" nutzt zwei
+die höchste geschnittene Tiefenklasse, die überflutete Länge und der Querungspunkt. `netzform` stellt ein
+erfundenes städtisches Raster einem ländlichen Baum gegenüber, berechnet Knotengrad, Sackgassenanteil, Knoten
+ab drei Anschlüssen und cut links live und zeigt die Landkreiswerte aus der Tabelle der Netzkenngrößen. Ein
+Klick sperrt eine Kante und nennt den mittleren Umweg oder die abgetrennten Knoten. Das Kapitel „Interviews und Reaktion" nutzt zwei
 Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
 
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur

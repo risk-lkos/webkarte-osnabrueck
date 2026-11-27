@@ -571,6 +571,17 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .ab-tabelle td { padding: 2px 10px 2px 0; vertical-align: top; }
 .ab-tabelle td:first-child { color: var(--fg2); white-space: nowrap; }
 .ab-punktinfo { background: var(--bg2); border-radius: 6px; padding: 4px 8px; }
+/* Raster gegen Baum */
+.nf-svg { max-width: 640px; margin: 0 auto; display: block; cursor: default; }
+.nf-titel { font-family: var(--schrift); font-size: 14px; font-weight: 700; fill: var(--fg); }
+.nf-grad { font-family: var(--schrift); font-size: 10.5px; font-weight: 700; pointer-events: none; }
+.nf-treffer { cursor: pointer; }
+.nf-kante { pointer-events: none; }
+.nf-tabelle { padding: 4px 12px 8px; overflow-x: auto; }
+.nf-tabelle table { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+.nf-tabelle th, .nf-tabelle td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--bg3); vertical-align: top; }
+.nf-tabelle th { color: var(--fg2); font-weight: 600; }
+.nf-tabelle td:nth-child(2), .nf-tabelle td:nth-child(3), .nf-tabelle td:nth-child(4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Vollbild innerhalb des Handbuchs */
 .sb.sb-gross { position: absolute; inset: 0; z-index: 11; margin: 0; border-radius: 0; display: flex; flex-direction: column; box-shadow: var(--schatten); }
 .sb.sb-gross .sb-buehne { flex: 1; max-height: none; aspect-ratio: auto !important; height: auto; }
