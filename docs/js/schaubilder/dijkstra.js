@@ -436,7 +436,7 @@
         teile.push(echteZahlen());
       }
       zeichnen({ netz, kStil, nStil, klickbar: imKreisKante });
-      if (!teile.length) teile = [`Sechs Gemeindezentren ergeben ${zentren.length} × ${zentren.length - 1} = ${zentren.length * (zentren.length - 1)} gerichtete Paare. Relevant sind ${paare.length}, denn bei ${zentren.length * (zentren.length - 1) - paare.length} Paaren liegen beide Endpunkte außerhalb des Landkreises. Eine Kante im Landkreis anklicken sperrt sie und mittelt den Anstieg über alle relevanten Paare.`];
+      if (!teile.length) teile = [`${zentren.length} Gemeindezentren ergeben ${zentren.length} × ${zentren.length - 1} = ${zentren.length * (zentren.length - 1)} gerichtete Paare. Relevant sind ${paare.length}, denn bei ${zentren.length * (zentren.length - 1) - paare.length} Paaren liegen beide Endpunkte außerhalb des Landkreises. Eine Kante im Landkreis anklicken sperrt sie und mittelt den Anstieg über alle relevanten Paare.`];
       if (S.hinweisAussen) teile.push(`<span class="klein">${S.hinweisAussen.replace('-', '–')} liegt außerhalb des Landkreises und wird nicht gesperrt.</span>`);
       infoSetzen(...teile);
     }
