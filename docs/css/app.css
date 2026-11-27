@@ -458,8 +458,8 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .sbx-buehne { min-height: 0; max-height: none; }
 .sbx-svg { cursor: default; height: auto; }
 .sbx-zweite { border-top: none; padding-top: 0; }
-.sbx-regler { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
-.sbx-regler input[type="range"] { width: 120px; }
+.sbx-regler { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; max-width: 100%; min-width: 0; }
+.sbx-regler input[type="range"] { width: 120px; min-width: 50px; flex: 0 1 120px; }
 .sbx-linie { stroke: var(--fg2); }
 .sbx-schwelle { stroke: var(--fg2); }
 .sbx-label { font-family: var(--schrift); font-size: 14px; fill: var(--fg2); }
@@ -554,6 +554,11 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .fs-zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 6px 0; }
 .fs-zwei > div { border-left: 4px solid var(--rand); padding: 2px 8px; background: var(--bg2); border-radius: 0 6px 6px 0; }
 .fs-zwei p { margin: 2px 0 0; font-size: 12.5px; }
+/* Leistungskurve und Compound */
+.lk-svg { max-width: 620px; margin: 0 auto; display: block; }
+.lk-phase { font-family: var(--schrift); font-size: 11px; font-weight: 600; fill: var(--fg); }
+.lk-marke { font-family: var(--schrift); font-size: 13px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; }
+.cp-leinwand { max-width: 560px; }
 /* Vollbild innerhalb des Handbuchs */
 .sb.sb-gross { position: absolute; inset: 0; z-index: 11; margin: 0; border-radius: 0; display: flex; flex-direction: column; box-shadow: var(--schatten); }
 .sb.sb-gross .sb-buehne { flex: 1; max-height: none; aspect-ratio: auto !important; height: auto; }

@@ -198,7 +198,10 @@ Weitere Typen: `trichter` (`schaubilder/trichter.js`) zählt aus den Kartendaten
 Stufe von allen Kanten über die aktiven Kanten und die Bezugsmengen je Gefahr bis zum obersten Dezil und zum
 Belastungsprofil übrig bleiben, mit den Ausschlüssen je Stufe, ein Klick zeigt die Stufe in der Karte.
 `failsafe` (`schaubilder/failsafe.js`) zeigt Fail-Safe und Safe-to-Fail als schematische Kurven der
-verbleibenden Funktion über der Stärke einer Störung. Das Kapitel „Interviews und Reaktion" nutzt zwei
+verbleibenden Funktion über der Stärke einer Störung. `leistungskurve` zeigt die Leistung eines Netzes über die
+Zeit und daran Robustheit, Vulnerabilität, Zuverlässigkeit, Resilienz und den Disaster Life Cycle, mit
+Folgeereignis. `compound` simuliert 1.500 Jahre zweier Treiber mit einstellbarer Abhängigkeit (fester
+Zufallsstrom) und zählt gemeinsame Extreme gegen die Erwartung bei Unabhängigkeit. Das Kapitel „Interviews und Reaktion" nutzt zwei
 Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
 
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
