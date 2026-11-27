@@ -533,6 +533,27 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .rw-leer p { margin: 0 0 6px; }
 .rw-link { padding: 0; border: none; background: none; color: var(--akzent); text-decoration: underline; cursor: pointer; font: inherit; }
 .sbx-gruppe button.rw-ohne:not(.aktiv) { color: var(--fg2); font-style: italic; }
+/* Mengentrichter */
+.tr { padding: 12px 12px 4px; display: flex; flex-direction: column; align-items: stretch; }
+.tr-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.tr-spalte { border-top: 4px solid var(--rand); border-radius: 6px; background: var(--bg2); padding: 4px 6px 6px; }
+.tr-kopf { font-size: 12.5px; font-weight: 700; margin: 2px 2px 4px; }
+.tr-zeile { display: flex; flex-direction: column; }
+.tr-stufe { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text n" "spur spur"; gap: 2px 8px; width: 100%; text-align: left; padding: 4px 6px; border-radius: 6px; background: var(--bg); }
+.tr-stufe.aktiv { outline: 2px solid var(--akzent); outline-offset: -1px; }
+.tr-text { grid-area: text; font-size: 12.5px; }
+.tr-n { grid-area: n; font-variant-numeric: tabular-nums; font-size: 13px; }
+.tr-spur { grid-area: spur; height: 9px; border-radius: 4px; background: var(--bg3); overflow: hidden; }
+.tr-balken { display: block; height: 100%; border-radius: 4px; }
+.tr-minus { font-size: 11.5px; color: var(--fg2); padding: 1px 8px 0; }
+.tr-pfeil { text-align: center; color: var(--fg2); font-size: 14px; line-height: 1.1; margin: 2px 0; }
+.tr-fuss { padding: 0 12px 8px; margin: 0; }
+/* Fail-Safe gegen Safe-to-Fail */
+.fs-svg { max-width: 620px; margin: 0 auto; display: block; }
+.fs-name { font-family: var(--schrift); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.fs-zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 6px 0; }
+.fs-zwei > div { border-left: 4px solid var(--rand); padding: 2px 8px; background: var(--bg2); border-radius: 0 6px 6px 0; }
+.fs-zwei p { margin: 2px 0 0; font-size: 12.5px; }
 /* Vollbild innerhalb des Handbuchs */
 .sb.sb-gross { position: absolute; inset: 0; z-index: 11; margin: 0; border-radius: 0; display: flex; flex-direction: column; box-shadow: var(--schatten); }
 .sb.sb-gross .sb-buehne { flex: 1; max-height: none; aspect-ratio: auto !important; height: auto; }

@@ -194,6 +194,13 @@ Kapitel `rechenweg` bei der Gefahr der gezeigten Variable, das Schaubild folgt j
 (`rechenweg_pruefen` in `webkarte_bau/handbuch.py`, Abschnitt im Prüfbericht) und prüft Kantennummern
 in Kartenangaben und Schaubildern. Eine Folie ohne Kartenangabe lässt die Karte unverändert.
 
+Weitere Typen: `trichter` (`schaubilder/trichter.js`) zählt aus den Kartendaten, wie viele Kanten auf jeder
+Stufe von allen Kanten über die aktiven Kanten und die Bezugsmengen je Gefahr bis zum obersten Dezil und zum
+Belastungsprofil übrig bleiben, mit den Ausschlüssen je Stufe, ein Klick zeigt die Stufe in der Karte.
+`failsafe` (`schaubilder/failsafe.js`) zeigt Fail-Safe und Safe-to-Fail als schematische Kurven der
+verbleibenden Funktion über der Stärke einer Störung. Das Kapitel „Interviews und Reaktion" nutzt zwei
+Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
+
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
 Kanten ein, die alle Bedingungen erfüllen (fehlende Werte zählen als 0), `klassen: [..]` zeigt nur
 diese Klassen einer kategorialen Variable. Beides verschwindet mit der nächsten Folie oder sobald
