@@ -208,7 +208,10 @@ Geschwindigkeit und Produkt am selben Punkt wie in `h_schema_vollnetz_sampling.p
 die höchste geschnittene Tiefenklasse, die überflutete Länge und der Querungspunkt. `netzform` stellt ein
 erfundenes städtisches Raster einem ländlichen Baum gegenüber, berechnet Knotengrad, Sackgassenanteil, Knoten
 ab drei Anschlüssen und cut links live und zeigt die Landkreiswerte aus der Tabelle der Netzkenngrößen. Ein
-Klick sperrt eine Kante und nennt den mittleren Umweg oder die abgetrennten Knoten. Das Kapitel „Interviews und Reaktion" nutzt zwei
+Klick sperrt eine Kante und nennt den mittleren Umweg oder die abgetrennten Knoten. `risikomatrix` zeigt die
+Risikomatrix nach Berdica (2002, S. 118 f.) mit der Diagonale als Frontlinie, Fail-Safe und Safe-Fail als
+Verschiebung nach links oder unten und die konditionale Vulnerabilität, bei der die Matrix auf die
+Konsequenzachse zusammenfällt. Ein Klick in die Matrix setzt ein eigenes Ereignis. Das Kapitel „Interviews und Reaktion" nutzt zwei
 Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
 
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
