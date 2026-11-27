@@ -589,6 +589,21 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .rm-klein { font-family: var(--schrift); font-size: 10.5px; fill: var(--fg2); }
 .rm-formel { font-family: var(--schrift); font-size: 17px; font-weight: 700; fill: var(--fg); }
 .rm-hinweis { font-size: 12px; color: var(--fg2); margin-right: 2px; }
+/* Stufenfolge AR4 bis Simpson */
+.st-svg { max-width: 640px; margin: 0 auto; display: block; }
+.st-bew { transition: transform .8s ease, opacity .6s ease; }
+.st-ruhig .st-bew { transition: none; }
+@media (prefers-reduced-motion: reduce) { .st-bew { transition: none; } }
+.st-name { font-family: var(--schrift); font-size: 12.5px; font-weight: 700; fill: var(--fg); }
+.st-name.st-name-klein { font-size: 11px; font-weight: 600; }
+.st-klein { font-family: var(--schrift); font-size: 10.5px; fill: var(--fg2); }
+.st-titel { font-family: var(--schrift); font-size: 15px; font-weight: 700; fill: var(--fg); }
+.st-formel { font-family: var(--schrift); font-size: 15px; font-weight: 700; fill: var(--fg); }
+.st-text { font-family: var(--schrift); font-size: 12px; fill: var(--fg); }
+.st-marke { font-family: var(--schrift); font-size: 11px; font-weight: 700; fill: #fff; pointer-events: none; }
+.st-fragezeichen { font-family: var(--schrift); font-size: 20px; font-weight: 700; }
+.st-liste { margin: 4px 0 6px; padding-left: 22px; font-size: 13px; }
+.st-liste li { margin: 2px 0; }
 /* Vollbild innerhalb des Handbuchs */
 .sb.sb-gross { position: absolute; inset: 0; z-index: 11; margin: 0; border-radius: 0; display: flex; flex-direction: column; box-shadow: var(--schatten); }
 .sb.sb-gross .sb-buehne { flex: 1; max-height: none; aspect-ratio: auto !important; height: auto; }
