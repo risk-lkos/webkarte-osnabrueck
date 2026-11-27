@@ -133,6 +133,7 @@ WK.panel = (() => {
     const aktionen = U.el('div', { class: 'aktionen' },
       WK.favoriten ? U.el('button', { class: WK.favoriten.ist(id) ? 'aktiv' : '', title: 'Favorit merken / entfernen (S)', onclick: () => { WK.favoriten.toggle(id); zeigen(id, true); } }, WK.favoriten.ist(id) ? '★ Favorit' : '☆ Favorit') : null,
       U.el('button', { onclick: () => WK.karte.fokus(id) }, 'Zoom'),
+      WK.rechenweg && WK.handbuch ? U.el('button', { title: 'Im Handbuch zeigen, wie sich die Indexwerte dieser Kante aus ihren Rängen ergeben', onclick: () => WK.rechenweg.oeffnen(id) }, 'Rechenweg') : null,
       U.el('button', { onclick: () => { const n = WK.daten.nachbarn(id); WK.karte.nachbarnZeigen(n); WK.ui.melden(`${n.length} Nachbarkanten markiert`); } }, 'Nachbarn'),
       ...(p.ref ? String(p.ref).split(/[;,]/).map(r => r.trim()).filter(Boolean).map(r => U.el('button', { class: S.zug && WK.suche && WK.suche.norm(S.zug.ref) === WK.suche.norm(r) ? 'aktiv' : '', title: `Auf alle Kanten der ${r} zoomen und Max/Min der aktuellen Variable entlang des Straßenzugs zeigen`, onclick: () => { if (WK.suche) WK.suche.strassenzug(r); } }, `Straßenzug ${r}`)) : []),
       U.el('button', { onclick: () => { S.zug = null; WK.karte.nachbarnZeigen([]); zeigen(id, true); } }, 'Markierung weg'),

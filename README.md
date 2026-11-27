@@ -181,6 +181,19 @@ Erklärer der Methode (gemeinsame Werkzeuge in `schaubilder/werkzeug.js` als `WK
 - `belastungsprofil`: Schnittmengen der obersten Dezile, gezählt aus `hoch_pluvial`,
   `hoch_fluvial_bf` und `hoch_heat`; ein Klick zeigt genau diese Kanten in der Karte.
 
+Rechenweg je Kante (`schaubilder/rechenweg.js`, Typ `rechenweg`, Modi `pluvial`, `fluvial`, `hitze`):
+zeigt für die gewählte Kante Verbindungsbedeutung und Gefahrengröße in der Verteilung ihrer
+Bezugsmenge, den aufsteigenden Rang (gespeicherter Perzentilrang mal n, bei Gleichstand halbzahlig),
+das Produkt der beiden Ränge mit Abgleich gegen den gespeicherten Index, den Rang von oben, das oberste
+Dezil (aus `hoch_*`) und das Belastungsprofil. Dazu je Gefahr die unnormierte Fassung (`vi_roh`), den
+Index mit Querbauwerken (`vi_pct_fluvial_voll`) oder die Bewertungsvarianten (`vi_pct_heat_v2` bis `_v4`,
+`robust_n`). Ohne Index nennt er den Grund (nicht aktiv, Querbauwerk, nicht überflutet, Querungspunkt,
+Prüffall, keine Komposittemperatur). Der Knopf „Rechenweg" im Kantenpanel und im Kärtchen öffnet das
+Kapitel `rechenweg` bei der Gefahr der gezeigten Variable, das Schaubild folgt jeder weiteren Auswahl.
+`build_webkarte.py --handbuch` rechnet dasselbe Produkt für alle Kanten aus den `attr_*.json` nach
+(`rechenweg_pruefen` in `webkarte_bau/handbuch.py`, Abschnitt im Prüfbericht) und prüft Kantennummern
+in Kartenangaben und Schaubildern. Eine Folie ohne Kartenangabe lässt die Karte unverändert.
+
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
 Kanten ein, die alle Bedingungen erfüllen (fehlende Werte zählen als 0), `klassen: [..]` zeigt nur
 diese Klassen einer kategorialen Variable. Beides verschwindet mit der nächsten Folie oder sobald

@@ -61,11 +61,18 @@ SCHAUBILD_ZIEL = ZIEL / "schaubilder"
 # Schaubild-Typen und die Datendatei in schaubilder/, die sie brauchen (None = rechnet mit den Kartendaten)
 SCHAUBILD_TYPEN = {"canvas": None, "balltal": None, "simpson": "simpson", "dijkstra": "beispielnetz",
                    "perzentil": None, "verschneidung": None, "hschema": "hschema", "komposit": "komposit",
-                   "belastungsprofil": None}
+                   "belastungsprofil": None, "rechenweg": None}
 SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "mittel"},
                   "hschema": {"pluvial", "fluvial"}, "komposit": {"stapel", "puffer"},
                   "verschneidung": {"pluvial", "fluvial", "hitze", "compound_hitze"},
-                  "perzentil": {"importance", "pluvial", "hitze"}}
+                  "perzentil": {"importance", "pluvial", "hitze"},
+                  "rechenweg": {"pluvial", "fluvial", "hitze"}}
+# Rechenweg je Kante: Index = Perzentilrang Verbindungsbedeutung x Perzentilrang Gefahr (Datei, Spalten)
+RECHENWEG = {
+    "Starkregen": ("attr_pluvial.json", "imp_pct_pluvial", "attr_pluvial.json", "dv_pct", "vi_pct"),
+    "Flusshochwasser": ("attr_fluvial.json", "imp_pct_nb", "attr_fluvial.json", "haz_pct_nb", "vi_pct_fluvial"),
+    "Hitze": ("attr_importance.json", "imp_pct", "attr_heat.json", "heat_pct", "vi_pct_heat"),
+}
 SEITEN = {"top", "bottom", "left", "right"}
 
 
@@ -278,7 +285,65 @@ def karte_pruefen(k: dict | None, kontext: dict) -> list[str]:
             for w in k["klassen"]:
                 if str(w) not in werte:
                     aus.append(f"Klasse unbekannt für {var}: {w}")
+    if "kante" in k:
+        aus += _kante_pruefen(k.get("kante"), kontext)
     return aus
+
+
+def _spalten_laden(datei: str, spalten: list[str]) -> dict[str, dict]:
+    """Kompakte Attributtabelle der Karte -> {spalte: {kanten_id: wert}} (nur belegte Werte)."""
+    t = json.loads((DOCS / "data" / datei).read_text(encoding="utf-8"))
+    ids, aus = t["id"], {}
+    for sp in spalten:
+        roh = t["spalten"].get(sp)
+        if roh is None:
+            aus[sp] = {}
+        elif isinstance(roh, list):
+            aus[sp] = {ids[i]: v for i, v in enumerate(roh) if v is not None}
+        else:
+            w = roh["w"]
+            aus[sp] = {ids[i]: (w[k] if isinstance(w, list) else w) for k, i in enumerate(roh["i"])}
+    return aus
+
+
+def rechenweg_pruefen() -> tuple[list[str], list[str]]:
+    """Prueft je Gefahr, dass Rang x Rang den gespeicherten Index ergibt und jeder Rang ganz- oder halbzahlig ist.
+    Das Schaubild rechnet dasselbe Produkt im Browser nach."""
+    zeilen, warnungen = [], []
+    for gefahr, (f_imp, c_imp, f_haz, c_haz, c_idx) in RECHENWEG.items():
+        a = _spalten_laden(f_imp, [c_imp])[c_imp]
+        b = _spalten_laden(f_haz, [c_haz, c_idx])
+        h, idx = b[c_haz], b[c_idx]
+        n = len(idx)
+        fehlt = [k for k in idx if k not in a or k not in h]
+        abw = max((abs(a[k] * h[k] - v) for k, v in idx.items() if k in a and k in h), default=0.0)
+        schief = 0
+        for werte in (a, h):
+            for k in idx:
+                if k in werte:
+                    r = werte[k] * n
+                    if abs(r - round(r * 2) / 2) > 0.02:
+                        schief += 1
+        zeilen.append(f"{gefahr}: {n} Kanten, größte Abweichung Rang × Rang zum Index {abw:.1e}, "
+                      f"{len(fehlt)} ohne Faktor, {schief} Ränge nicht ganz- oder halbzahlig")
+        if fehlt or abw > 5e-6 or schief:
+            warnungen.append(f"Rechenweg {gefahr}: Index lässt sich nicht aus den Rängen nachrechnen "
+                             f"(Abweichung {abw:.1e}, {len(fehlt)} ohne Faktor, {schief} schiefe Ränge)")
+    return zeilen, warnungen
+
+
+def _kante_pruefen(spec, kontext: dict) -> list[str]:
+    """Kante als Nummer oder max:/min:<spalte>."""
+    if spec is None or spec == "":
+        return []
+    m = re.fullmatch(r"(max|min):(\w+)", str(spec))
+    if m:
+        return [] if m.group(2) in kontext["spalten"] else [f"Spalte unbekannt in kante: {spec}"]
+    try:
+        nr = int(spec)
+    except (TypeError, ValueError):
+        return [f"Kante unbekannt: {spec}"]
+    return [] if nr in kontext["kanten_ids"] else [f"Kante gibt es nicht: {spec}"]
 
 
 def _kontext() -> dict:
@@ -293,6 +358,7 @@ def _kontext() -> dict:
             "spalten": set(meta.get("spalten", {})),
             "basemaps": {b["id"] for b in meta["basemaps"]}, "ebenen": ebenen,
             "begriffe": set(glossar.get("begriffe", {})), "bedienung": set(glossar.get("bedienung", {})),
+            "kanten_ids": set(json.loads((DOCS / "data" / "kanten.json").read_text(encoding="utf-8"))["id"]),
             "kapitel": set()}
 
 
@@ -633,6 +699,10 @@ def bauen() -> dict:
             modi = SCHAUBILD_MODI.get(typ)
             if modi and sb.get("modus") and sb["modus"] not in modi:
                 warnungen.append(f"{ort}: Modus unbekannt für {typ}: {sb['modus']} (möglich: {', '.join(sorted(modi))})")
+            if sb.get("kante") is not None:
+                warnungen += [f"{ort}: Schaubild: {w}" for w in _kante_pruefen(sb["kante"], kontext)]
+    rechenweg_zeilen, rechenweg_warn = rechenweg_pruefen()
+    warnungen += rechenweg_warn
 
     teile, gesehen = [], set()
     for k in aus_kapitel:
@@ -659,7 +729,8 @@ def bauen() -> dict:
     info.update({"kapitel": len(aus_kapitel), "folien": sum(len(k["folien"]) for k in aus_kapitel),
                  "schaubilder": len(schaubilder),
                  "belege": len(zitiert), "warnungen": len(warnungen) + len(anonym_treffer),
-                 "begriffe": len(begriff_treffer), "stil": len(stil), "anonym": len(anonym_treffer)})
+                 "begriffe": len(begriff_treffer), "stil": len(stil), "anonym": len(anonym_treffer),
+                 "rechenweg": rechenweg_zeilen})
     info["bericht"] = str(_bericht(info, warnungen, begriff_treffer, anonym_treffer, stil, anonym, abgleich))
     return info
 
@@ -678,6 +749,7 @@ def _bericht(info, warnungen, begriffe, anonym, stil, anonym_liste, abgleich) ->
         block("Begriffe der Arbeit", begriffe,
               "Keine Treffer." if abgleich else "Liste `_Begriffsabgleich.md` fehlt, Prüfung nicht gelaufen."),
         block("Schreibregeln (Gedankenstriche, Semikolons)", stil, "Keine Treffer."),
+        block("Rechenweg je Kante (Rang × Rang gegen den gespeicherten Index)", info.get("rechenweg") or [], "Nicht geprüft."),
     ]
     pfad = HB_MD / "_Pruefbericht.md"
     pfad.write_text("\n".join(teile), encoding="utf-8", newline="\n")

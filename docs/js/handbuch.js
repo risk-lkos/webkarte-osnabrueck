@@ -442,7 +442,8 @@ WK.handbuch = (() => {
   }
   function karteAnwenden(spec, erzwingen) {
     const K = WK.karte;
-    if (!K.bereit || !spec) return;
+    // Folie ohne Kartenangabe (etwa der Rechenweg): die Karte bleibt, wie sie ist, samt Filtern und Auswahl
+    if (!K.bereit || !spec || !Object.keys(spec).length) return;
     if (!S.vorher && WK.url) S.vorher = WK.url.bauen();
     const alt = S.angewendet || {};
     const gleich = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
@@ -530,8 +531,12 @@ WK.handbuch = (() => {
       const r = typeof w === 'number' ? WK.daten.rang(v, id, m.gt0) : null;
       c.appendChild(U.el('div', {}, `${m.label}: `, U.el('strong', {}, w === undefined || w === null ? 'kein Wert' : (WK.panel ? WK.panel.wertText(v, w) : String(w))), r ? U.el('span', { class: 'klein' }, ` · Rang ${U.formatZahl(r.rang, 0)} von ${U.formatZahl(r.n, 0)}`) : null));
     }
-    c.appendChild(U.el('div', { class: 'klein' }, `Kante ${id}${p.gemeinde ? ' · ' + p.gemeinde : ''}${p.baulast ? ' · ' + p.baulast : ''}`));
-    c.appendChild(U.el('button', { type: 'button', class: 'aktiv', onclick: () => { schliessen(); WK.panel && WK.panel.zeigen(id, true); } }, 'Alle Kennwerte ›'));
+    const ebene = (WK.config.baulastEbenen || []).find(e => e.id === p.baulast);
+    c.appendChild(U.el('div', { class: 'klein' }, `Kante ${id}${p.gemeinde ? ' · ' + p.gemeinde : ''}${ebene ? ' · ' + ebene.label : ''}`));
+    const knoepfe = U.el('div', { class: 'hb-k-knoepfe' },
+      U.el('button', { type: 'button', class: 'aktiv', onclick: () => { schliessen(); WK.panel && WK.panel.zeigen(id, true); } }, 'Alle Kennwerte ›'));
+    if (WK.rechenweg && S.aktiv !== 'rechenweg' && kapitel('rechenweg')) knoepfe.appendChild(U.el('button', { type: 'button', title: 'Zeigen, wie sich die Indexwerte dieser Kante ergeben', onclick: () => WK.rechenweg.oeffnen(id) }, 'Rechenweg ›'));
+    c.appendChild(knoepfe);
   }
   function kaertchenWeg() { if (S.kaertchen && S.kaertchen.parentNode) S.kaertchen.parentNode.removeChild(S.kaertchen); S.kaertchen = null; }
 
