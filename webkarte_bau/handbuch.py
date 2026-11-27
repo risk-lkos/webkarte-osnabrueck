@@ -62,14 +62,15 @@ SCHAUBILD_ZIEL = ZIEL / "schaubilder"
 SCHAUBILD_TYPEN = {"canvas": None, "balltal": None, "simpson": "simpson", "dijkstra": "beispielnetz",
                    "perzentil": None, "verschneidung": None, "hschema": "hschema", "komposit": "komposit",
                    "belastungsprofil": None, "rechenweg": None, "trichter": None, "failsafe": None,
-                   "leistungskurve": None, "compound": None}
+                   "leistungskurve": None, "compound": None, "abtastung": None}
 SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "mittel"},
                   "hschema": {"pluvial", "fluvial"}, "komposit": {"stapel", "puffer"},
                   "verschneidung": {"pluvial", "fluvial", "hitze", "compound_hitze"},
                   "perzentil": {"importance", "pluvial", "hitze"},
                   "rechenweg": {"pluvial", "fluvial", "hitze"},
                   "leistungskurve": {"robustheit", "vulnerabilitaet", "zuverlaessigkeit", "resilienz", "zyklus"},
-                  "compound": {"allgemein", "hitze", "aggregation"}}
+                  "compound": {"allgemein", "hitze", "aggregation"},
+                  "abtastung": {"pluvial", "fluvial"}}
 # Rechenweg je Kante: Index = Perzentilrang Verbindungsbedeutung x Perzentilrang Gefahr (Datei, Spalten)
 RECHENWEG = {
     "Starkregen": ("attr_pluvial.json", "imp_pct_pluvial", "attr_pluvial.json", "dv_pct", "vi_pct"),

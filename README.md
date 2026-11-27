@@ -201,7 +201,11 @@ Belastungsprofil übrig bleiben, mit den Ausschlüssen je Stufe, ein Klick zeigt
 verbleibenden Funktion über der Stärke einer Störung. `leistungskurve` zeigt die Leistung eines Netzes über die
 Zeit und daran Robustheit, Vulnerabilität, Zuverlässigkeit, Resilienz und den Disaster Life Cycle, mit
 Folgeereignis. `compound` simuliert 1.500 Jahre zweier Treiber mit einstellbarer Abhängigkeit (fester
-Zufallsstrom) und zählt gemeinsame Extreme gegen die Erwartung bei Unabhängigkeit. Das Kapitel „Interviews und Reaktion" nutzt zwei
+Zufallsstrom) und zählt gemeinsame Extreme gegen die Erwartung bei Unabhängigkeit. `abtastung` zeigt an
+erfundenem Gelände, wie die Wassergefahren auf die Kante kommen: Stützpunkte im Meterabstand mit Tiefe,
+Geschwindigkeit und Produkt am selben Punkt wie in `h_schema_vollnetz_sampling.py` und
+`flut_sampling_parallel.py` (fehlender Rasterwert zählt als fehlend, nicht als trocken), beim Flusshochwasser
+die höchste geschnittene Tiefenklasse, die überflutete Länge und der Querungspunkt. Das Kapitel „Interviews und Reaktion" nutzt zwei
 Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
 
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
