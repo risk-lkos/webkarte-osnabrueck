@@ -214,7 +214,12 @@ Verschiebung nach links oder unten und die konditionale Vulnerabilität, bei der
 Konsequenzachse zusammenfällt. Ein Klick in die Matrix setzt ein eigenes Ereignis. `stufenfolge` führt in fünf
 Stufen vom Vulnerabilitätsbegriff des IPCC AR4 über den SREX und die Risikotriade des AR5 und ihre Lücken zu den
 vier Determinanten nach Simpson et al. (2021). Die Formen wandern zwischen den Stufen, Farben und Namen der
-Determinanten kommen aus `schaubilder/simpson.json` wie in der Simpson-Blüte. Das Kapitel „Interviews und Reaktion" nutzt zwei
+Determinanten kommen aus `schaubilder/simpson.json` wie in der Simpson-Blüte. Die Simpson-Blüte hat einen
+zweiten Modus `wechsel` (`simpson_wechsel.js`), die interaktive Fassung der Abbildung zur Interaktion der
+Determinanten mit Positionen und Pfeilwegen aus dem Block `wechselwirkungen` in `simpson.json`. `rundgang`
+liefert die kleinen Diagramme der Ergebnisrundgänge (Modi `achsen`, `versiegelung`, `gewaesser`), die ersten
+beiden live aus den Kartendaten, die Werte je Gewässer aus `schaubilder/rundgang.json` mit Summenprüfung gegen
+die Karte. Das Kapitel „Interviews und Reaktion" nutzt zwei
 Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
 
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur

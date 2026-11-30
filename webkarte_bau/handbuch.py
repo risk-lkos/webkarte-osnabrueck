@@ -63,7 +63,7 @@ SCHAUBILD_TYPEN = {"canvas": None, "balltal": None, "simpson": "simpson", "dijks
                    "perzentil": None, "verschneidung": None, "hschema": "hschema", "komposit": "komposit",
                    "belastungsprofil": None, "rechenweg": None, "trichter": None, "failsafe": None,
                    "leistungskurve": None, "compound": None, "abtastung": None, "netzform": None,
-                   "risikomatrix": None, "stufenfolge": "simpson"}
+                   "risikomatrix": None, "stufenfolge": "simpson", "rundgang": "rundgang"}
 SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "mittel"},
                   "hschema": {"pluvial", "fluvial"}, "komposit": {"stapel", "puffer"},
                   "verschneidung": {"pluvial", "fluvial", "hitze", "compound_hitze"},
@@ -75,7 +75,8 @@ SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "m
                   "netzform": {"vergleich", "graph"},
                   "risikomatrix": {"matrix", "strategien", "konditional"},
                   "stufenfolge": {"ar4", "srex", "ar5", "luecken", "simpson"},
-                  "simpson": {"bluete", "wechsel"}}
+                  "simpson": {"bluete", "wechsel"},
+                  "rundgang": {"achsen", "versiegelung", "gewaesser"}}
 # Rechenweg je Kante: Index = Perzentilrang Verbindungsbedeutung x Perzentilrang Gefahr (Datei, Spalten)
 RECHENWEG = {
     "Starkregen": ("attr_pluvial.json", "imp_pct_pluvial", "attr_pluvial.json", "dv_pct", "vi_pct"),

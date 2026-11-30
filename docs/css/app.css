@@ -604,6 +604,16 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .sw-liste li { margin: 2px 0; }
 .sw-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0; font-size: 12.5px; }
 .sw-leg { display: inline-flex; align-items: center; gap: 6px; }
+/* Kleine Diagramme in den Rundgaengen */
+.rg-svg { max-width: 640px; margin: 0 auto; display: block; }
+.rg-balken { cursor: pointer; }
+.rg-balken:focus { outline: none; }
+.rg-balken:hover .rg-flaeche, .rg-balken:focus .rg-flaeche, .rg-aktiv .rg-flaeche, .rg-flaeche.rg-gewaehlt { stroke: var(--fg); stroke-width: 2; }
+.rg-name { font-family: var(--schrift); font-size: 12.5px; font-weight: 700; fill: var(--fg); }
+.rg-zahl { font-family: var(--schrift); font-size: 12px; fill: var(--fg); font-variant-numeric: tabular-nums; }
+.rg-titel { font-family: var(--schrift); font-size: 12px; font-weight: 600; fill: var(--fg2); }
+.rg-segment { font-family: var(--schrift); font-size: 11.5px; font-weight: 700; fill: #fff; pointer-events: none; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 2px; }
+.rg-segment.rg-segment-dunkel { fill: #1a1a1a; stroke: none; }
 /* Stufenfolge AR4 bis Simpson */
 .st-svg { max-width: 640px; margin: 0 auto; display: block; }
 .st-bew { transition: transform .8s ease, opacity .6s ease; }
