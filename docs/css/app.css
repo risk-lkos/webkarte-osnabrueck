@@ -589,6 +589,21 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .rm-klein { font-family: var(--schrift); font-size: 10.5px; fill: var(--fg2); }
 .rm-formel { font-family: var(--schrift); font-size: 17px; font-weight: 700; fill: var(--fg); }
 .rm-hinweis { font-size: 12px; color: var(--fg2); margin-right: 2px; }
+/* Simpson-Bluete, Modus Wechselwirkungen */
+.sw-svg { cursor: default; }
+.sw-blatt, .sw-pfeil, .sw-plus { cursor: pointer; }
+.sw-blatt:focus, .sw-pfeil:focus, .sw-plus:focus { outline: none; }
+.sw-pfeil:hover .sw-strich, .sw-pfeil:focus .sw-strich { stroke-width: 3.4; }
+.sw-treffer { pointer-events: stroke; }
+.sw-kuerzel { font-size: 13px; font-weight: 700; }
+.sw-mitte { font-family: var(--schrift); font-size: 13px; font-weight: 700; fill: var(--fg); pointer-events: none; }
+.sw-plus-zeichen { font-family: var(--schrift); font-size: 24px; font-weight: 700; pointer-events: none; }
+.sb-fokus .sw-blatt, .sb-fokus .sw-pfeil, .sb-fokus .sw-plus, .sb-fokus .sw-gruppe { opacity: .22; transition: opacity .2s ease; }
+.sb-fokus .sw-blatt.sb-teil, .sb-fokus .sw-pfeil.sb-teil, .sb-fokus .sw-plus.sb-teil, .sb-fokus .sw-gruppe.sb-teil { opacity: 1; }
+.sw-liste { margin: 4px 0 6px; padding-left: 18px; font-size: 13px; }
+.sw-liste li { margin: 2px 0; }
+.sw-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0; font-size: 12.5px; }
+.sw-leg { display: inline-flex; align-items: center; gap: 6px; }
 /* Stufenfolge AR4 bis Simpson */
 .st-svg { max-width: 640px; margin: 0 auto; display: block; }
 .st-bew { transition: transform .8s ease, opacity .6s ease; }

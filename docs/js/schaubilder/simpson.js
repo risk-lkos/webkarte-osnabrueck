@@ -10,11 +10,11 @@
   WK.schaubild.typ('simpson', (spec, ctx) => {
     const wrap = U.el('div', { class: 'sb sbx simpson' });
     wrap.appendChild(U.el('p', { class: 'hinweis' }, 'Lade Schaubild …'));
-    WK.schaubild.laden(spec.quelle || 'simpson').then(d => aufbauen(wrap, d, ctx)).catch(e => { wrap.innerHTML = ''; wrap.appendChild(U.el('p', { class: 'hinweis' }, 'Schaubild nicht verfügbar: ' + (e && e.message ? e.message : e))); });
+    WK.schaubild.laden(spec.quelle || 'simpson').then(d => aufbauen(wrap, d, ctx, spec || {})).catch(e => { wrap.innerHTML = ''; wrap.appendChild(U.el('p', { class: 'hinweis' }, 'Schaubild nicht verfügbar: ' + (e && e.message ? e.message : e))); });
     return wrap;
   });
 
-  function aufbauen(wrap, d, ctx) {
+  function aufbauen(wrap, d, ctx, spec) {
     const F = WK.stil.schaubild ? WK.stil.schaubild() : {};
     const farbe = c => (F.farben || {})[c] || (U.istHex(c) ? c : F.rand || '#8a8f98');
     const hb = ctx && ctx.handbuch;
@@ -70,7 +70,26 @@
     svg.addEventListener('click', () => waehlen(null, null));
 
     const info = U.el('div', { class: 'sb-info' });
-    wrap.appendChild(U.el('div', { class: 'sb-buehne sbx-buehne simpson-buehne' }, svg));
+    const buehneBluete = U.el('div', { class: 'sb-buehne sbx-buehne simpson-buehne' }, svg);
+    // Zweiter Modus: Wechselwirkungen wie in der Abbildung der Arbeit (simpson_wechsel.js)
+    let wechsel = null, buehneWechsel = null, modus = null;
+    if (d.wechselwirkungen && WK.simpsonWechsel && WK.sbx) {
+      const gruppe = WK.sbx.gruppe([['bluete', 'Blüte', 'Die vier Determinanten mit den Treibern der Arbeit'],
+                                    ['wechsel', 'Wechselwirkungen', 'Wie die Treiber innerhalb und zwischen den Determinanten interagieren']], id => modus(id));
+      wrap.appendChild(U.el('div', { class: 'sb-leiste' }, gruppe.el));
+      modus = id => {
+        gruppe.setzen(id);
+        if (id === 'wechsel' && !wechsel) {
+          wechsel = WK.simpsonWechsel.bauen(d, ctx, info, farbe);
+          buehneWechsel = U.el('div', { class: 'sb-buehne sbx-buehne simpson-buehne' }, wechsel.svg);
+          buehneBluete.after(buehneWechsel);
+        }
+        buehneBluete.hidden = id === 'wechsel';
+        if (buehneWechsel) buehneWechsel.hidden = id !== 'wechsel';
+        if (id === 'wechsel') wechsel.zuruecksetzen(); else waehlen(null, null);
+      };
+    }
+    wrap.appendChild(buehneBluete);
     wrap.appendChild(info);
 
     function waehlen(detId, treiberId) {
@@ -99,6 +118,7 @@
       for (const tt of det.treiber) liste.appendChild(U.el('button', { type: 'button', title: tt.text || '', onclick: () => waehlen(detId, tt.id) }, `${tt.id} ${tt.name}${tt.karte ? ' ◉' : ''}`));
       info.appendChild(liste);
     }
-    waehlen(null, null);
+    if (modus) modus(spec.modus === 'wechsel' ? 'wechsel' : 'bluete');
+    else waehlen(null, null);
   }
 })();

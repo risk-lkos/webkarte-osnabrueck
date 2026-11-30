@@ -74,7 +74,8 @@ SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "m
                   "abtastung": {"pluvial", "fluvial"},
                   "netzform": {"vergleich", "graph"},
                   "risikomatrix": {"matrix", "strategien", "konditional"},
-                  "stufenfolge": {"ar4", "srex", "ar5", "luecken", "simpson"}}
+                  "stufenfolge": {"ar4", "srex", "ar5", "luecken", "simpson"},
+                  "simpson": {"bluete", "wechsel"}}
 # Rechenweg je Kante: Index = Perzentilrang Verbindungsbedeutung x Perzentilrang Gefahr (Datei, Spalten)
 RECHENWEG = {
     "Starkregen": ("attr_pluvial.json", "imp_pct_pluvial", "attr_pluvial.json", "dv_pct", "vi_pct"),
