@@ -220,7 +220,8 @@ WK.handbuch = (() => {
     const el = U.el('div', { class: 'hb-kachel', 'data-kapitel': k.id, tabindex: '0', role: 'button', 'aria-label': `Kapitel ${k.titel} öffnen` },
       U.el('strong', {}, k.titel), U.el('p', {}, k.kurz || ''), U.el('div', { class: 'hb-kachel-fuss' }, aus), liste);
     el.addEventListener('click', () => zeigeKapitel(k.id, S.folie[k.id] || 0, { von: el }));
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeigeKapitel(k.id, S.folie[k.id] || 0, { von: el }); } });
+    // nur die Kachel selbst: Enter auf dem Ausklappknopf oder einer Folie der Liste gehoert diesen Knoepfen
+    el.addEventListener('keydown', e => { if (e.target !== el) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeigeKapitel(k.id, S.folie[k.id] || 0, { von: el }); } });
     return el;
   }
 

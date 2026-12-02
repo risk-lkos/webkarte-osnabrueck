@@ -47,8 +47,11 @@
       const ws = pkt.map(q => q.w).sort((a, b) => a - b);
       const schwelle = U.quantil(ws, 0.9);
       const viS = U.quantil(pkt.map(q => q.vi).sort((a, b) => a - b), 0.9);
-      const multOben = new Set(pkt.filter(q => q.x * q.y >= U.quantil(pkt.map(r => r.x * r.y).sort((a, b) => a - b), 0.9)).map(q => q.id));
-      const addOben = new Set(pkt.filter(q => (q.x + q.y) / 2 >= U.quantil(pkt.map(r => (r.x + r.y) / 2).sort((a, b) => a - b), 0.9)).map(q => q.id));
+      // Schwellen einmal rechnen, nicht je Punkt (sonst quadratisch in der Zahl der Kanten)
+      const qMult = U.quantil(pkt.map(r => r.x * r.y).sort((a, b) => a - b), 0.9);
+      const qAdd = U.quantil(pkt.map(r => (r.x + r.y) / 2).sort((a, b) => a - b), 0.9);
+      const multOben = new Set(pkt.filter(q => q.x * q.y >= qMult).map(q => q.id));
+      const addOben = new Set(pkt.filter(q => (q.x + q.y) / 2 >= qAdd).map(q => q.id));
       D = { m, pkt, schwelle, viS, multOben, addOben, max: ws[ws.length - 1] };
     }
     function zeichnen() {

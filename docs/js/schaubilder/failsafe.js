@@ -84,7 +84,7 @@
       else if (s <= b) satz = 'Eine kleine Störung: Beide Systeme behalten ihre Funktion.';
       else satz = 'Die Störung übersteigt die Bemessung. Das Fail-Safe-System bricht abrupt ein, das Safe-to-Fail-System verliert seine Funktion nur schrittweise.';
       R.info.appendChild(U.el('p', {}, U.el('strong', {}, `Fail-Safe ${pz(a)}, Safe-to-Fail ${pz(c)}. `), satz,
-        S.veraltet ? ' Beruht die Bemessung auf stationären Klimadaten, wird sie bei wachsender Belastung früher überschritten. Die Wiederkehrperiode des Bemessungshochwassers der I-80-Brücke in Iowa verschob sich von 60 auf 10 Jahre.' : ''));
+        S.veraltet ? ' Beruht die Bemessung auf stationären Klimadaten, wird sie bei wachsender Belastung früher überschritten. Für die I-80-Brücke über den Cedar River erwartet das Iowa DOT, dass ein bisher 60-jährliches Hochwasser im Lauf ihrer Lebensdauer zu einem 10-jährlichen wird (Markolf et al. 2019).' : ''));
       const hb = ctx && ctx.handbuch, kap = hb && hb.daten && hb.daten.kapitel.find(k => k.id === 'interviews');
       R.info.appendChild(U.el('div', { class: 'fs-zwei' },
         U.el('div', { style: { borderLeftColor: farbeFS } }, U.el('strong', {}, 'Fail-Safe'), U.el('p', {}, 'Störungen verhindern und die Wahrscheinlichkeit des Versagens senken. Robustheit durch Kontrolle, Verstärkung und Panzerung. Das Streben nach Konstanz kann die Resilienz langfristig untergraben.')),
