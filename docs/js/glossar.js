@@ -36,6 +36,42 @@ WK.glossar = (() => {
     return null;
   }
 
+  // Begriffe im Text verlinken (wie Wikipedia): erste Nennung jedes anderen Begriffs, Wortformen aus begriffe[k].formen
+  // (dieselben nutzt der Handbuch-Build). onKlick(key, link) entscheidet, was ein Klick tut.
+  let RX = null, RX_KEYS = [];
+  function muster() {
+    if (RX) return RX;
+    const b = D().begriffe || {}, teile = [];
+    for (const [k, e] of Object.entries(b)) for (const f of e.formen || []) teile.push({ k, f });
+    if (!teile.length) return null;                                   // Glossar noch nicht geladen: spaeter erneut
+    teile.sort((a, c) => c.f.length - a.f.length);
+    RX_KEYS = teile.map(t => t.k);
+    try { RX = new RegExp('(?<![\\p{L}\\p{N}_-])(?:' + teile.map(t => `(${t.f})`).join('|') + ')(?![\\p{L}\\p{N}_])', 'giu'); }
+    catch (e) { console.warn('Glossar: Wortformen', e); RX = null; }
+    return RX;
+  }
+  function verlinken(text, eigener, onKlick) {
+    const frag = document.createDocumentFragment();
+    if (!text) return frag;
+    const rx = muster();
+    if (!rx) { frag.append(text); return frag; }
+    const gesehen = new Set(eigener ? [eigener] : []);
+    let pos = 0, m;
+    rx.lastIndex = 0;
+    while ((m = rx.exec(text))) {
+      const k = RX_KEYS[m.slice(1).findIndex(x => x !== undefined)];
+      if (!k || gesehen.has(k)) continue;
+      gesehen.add(k);
+      frag.append(text.slice(pos, m.index));
+      const a = U.el('a', { href: 'begriff:' + k, class: 'gl-link', title: ((D().begriffe || {})[k] || {}).titel || '' }, m[0]);
+      a.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); onKlick(k, a); });
+      frag.append(a);
+      pos = m.index + m[0].length;
+    }
+    frag.append(text.slice(pos));
+    return frag;
+  }
+
   function popAnlegen() {
     if (S.pop) return;
     S.pop = U.el('div', { class: 'glossar-pop', role: 'dialog', 'aria-label': 'Erklärung', hidden: true });
@@ -58,10 +94,12 @@ WK.glossar = (() => {
     p.appendChild(U.el('div', { class: 'gp-kopf' },
       S.verlauf.length ? U.el('button', { class: 'gp-zurueck', title: 'zurück', onclick: () => { const s = S.verlauf.pop(); zeigen(anker, s, true); } }, '‹') : null,
       U.el('strong', {}, e.titel), U.el('button', { class: 'gp-zu', title: 'Schließen (Esc)', onclick: schliessen }, '✕')));
-    if (e.kurz) p.appendChild(U.el('p', {}, e.kurz));
+    // Begriffe in den Texten fuehren zur jeweiligen Erklaerung, "‹" kehrt zurueck
+    const weiter = k => zeigen(anker, { begriff: k });
+    if (e.kurz) p.appendChild(U.el('p', {}, verlinken(e.kurz, spec.begriff, weiter)));
     if (e.fakten && e.fakten.length) p.appendChild(U.el('p', { class: 'klein' }, e.fakten.join(' · ')));
-    if (e.detail) p.appendChild(U.el('details', {}, U.el('summary', {}, e.detailTitel || 'Mehr'), U.el('p', {}, e.detail)));
-    if (e.lang) p.appendChild(U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, e.lang)));
+    if (e.detail) p.appendChild(U.el('details', {}, U.el('summary', {}, e.detailTitel || 'Mehr'), U.el('p', {}, verlinken(e.detail, spec.begriff, weiter))));
+    if (e.lang) p.appendChild(U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, verlinken(e.lang, spec.begriff, weiter))));
     const chips = (e.begriffe || []).filter(k => (D().begriffe || {})[k]);
     if (chips.length) p.appendChild(U.el('div', { class: 'gp-chips' }, U.el('span', { class: 'klein' }, 'Begriffe:'), ...chips.map(k => U.el('button', { onclick: () => zeigen(anker, { begriff: k }) }, D().begriffe[k].titel))));
     const imHandbuch = spec.begriff && WK.handbuch;
@@ -106,14 +144,22 @@ WK.glossar = (() => {
     const zeichnen = () => {
       const qy = norm(inp.value.trim()); liste.innerHTML = '';
       const treffer = alle.filter(x => !qy || norm(x.b.titel).includes(qy) || norm(x.b.kurz || '').includes(qy) || norm(x.b.lang || '').includes(qy));
-      for (const { b } of treffer) liste.appendChild(U.el('div', { class: 'gl-eintrag' }, U.el('strong', {}, b.titel), U.el('p', {}, b.kurz || ''), b.lang ? U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, b.lang)) : null));
+      for (const { k, b } of treffer) liste.appendChild(U.el('div', { class: 'gl-eintrag', id: 'gl-' + k }, U.el('strong', {}, b.titel), U.el('p', {}, verlinken(b.kurz || '', k, springen)),
+        b.lang ? U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, verlinken(b.lang, k, springen))) : null));
       if (!treffer.length) liste.appendChild(U.el('p', { class: 'hinweis' }, 'Kein Begriff gefunden.'));
     };
+    // Klick auf einen Begriff im Text: Filter leeren, zum Eintrag scrollen und ihn kurz hervorheben
+    function springen(k) {
+      if (inp.value) { inp.value = ''; zeichnen(); }
+      const el = liste.querySelector('#gl-' + CSS.escape(k)); if (!el) return;
+      el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      el.classList.add('gl-blink'); setTimeout(() => el.classList.remove('gl-blink'), 1600);
+    }
     inp.addEventListener('input', zeichnen);
     box.appendChild(U.el('p', { class: 'hinweis', style: { marginTop: 0 } }, 'Kurzerklärungen zu den Begriffen der Karte. Wo vorhanden, steht darunter der Wortlaut aus dem Glossar der Masterarbeit. Dieselben Texte erscheinen über die ?-Knöpfe in Menü, Legende und Kantendetails.'));
     box.appendChild(inp); box.appendChild(liste); zeichnen();
     WK.ui.dialog('Glossar', box);
     setTimeout(() => inp.focus(), 50);
   }
-  return { knopf, zeigen, schliessen, dialog, eintrag, get offen() { return !!(S.pop && !S.pop.hidden); } };
+  return { knopf, zeigen, schliessen, dialog, eintrag, verlinken, get offen() { return !!(S.pop && !S.pop.hidden); } };
 })();

@@ -334,8 +334,10 @@ WK.handbuch = (() => {
         n++;
         const art = U.el('article', { class: 'hb-begriff', id: 'hb-g-' + slug(e.key) });
         art.appendChild(U.el('h3', {}, e.titel));
-        if (e.kurz) art.appendChild(U.el('p', {}, e.kurz));
-        if (e.lang) art.appendChild(e.kurz ? U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, e.lang)) : U.el('p', {}, e.lang, ' ', U.el('span', { class: 'klein' }, '· Glossar der Arbeit')));
+        // Begriffe in den Texten springen zum jeweiligen Eintrag der Liste
+        const text = t => WK.glossar.verlinken ? WK.glossar.verlinken(t, e.key, k => { if (inp.value) { inp.value = ''; zeichnen(); } begriffAnspringen(wrap, k); }) : t;
+        if (e.kurz) art.appendChild(U.el('p', {}, text(e.kurz)));
+        if (e.lang) art.appendChild(e.kurz ? U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, text(e.lang))) : U.el('p', {}, text(e.lang), ' ', U.el('span', { class: 'klein' }, '· Glossar der Arbeit')));
         const chips = e.siehe.filter(s => (WK.daten.glossar.begriffe || {})[s]);
         if (chips.length) art.appendChild(U.el('div', { class: 'hb-chips' }, U.el('span', { class: 'klein' }, 'siehe:'), ...chips.map(s => U.el('button', { type: 'button', onclick: () => begriffAnspringen(wrap, s) }, WK.daten.glossar.begriffe[s].titel))));
         liste.appendChild(art);
@@ -403,8 +405,10 @@ WK.handbuch = (() => {
     clearTimeout(S.popTimer);
     const p = S.pop; p.innerHTML = ''; p.dataset.art = 'begriff';
     p.appendChild(U.el('div', { class: 'hb-pop-kopf' }, U.el('strong', {}, e.titel), U.el('button', { type: 'button', class: 'hb-pop-zu', title: 'Schließen', onclick: popZu }, '✕')));
-    if (e.kurz) p.appendChild(U.el('p', {}, e.kurz));
-    if (e.lang) p.appendChild(U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, e.lang)));
+    // Begriffe im Erklaertext fuehren weiter, das Popup bleibt am urspruenglichen Anker
+    const weiter = k => begriffZeigen(anker, k), text = t => WK.glossar.verlinken ? WK.glossar.verlinken(t, key, weiter) : t;
+    if (e.kurz) p.appendChild(U.el('p', {}, text(e.kurz)));
+    if (e.lang) p.appendChild(U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, text(e.lang))));
     p.appendChild(U.el('div', { class: 'hb-pop-fuss' }, U.el('button', { type: 'button', onclick: () => { popZu(); zeigeKapitel('glossar', 0, { begriff: key }); } }, 'Im Glossar zeigen ›')));
     p.hidden = false; S.popAnker = anker;
     platzieren(anker);

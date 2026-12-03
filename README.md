@@ -119,7 +119,11 @@ Blättern die Karte ein; „Karte zurücksetzen" holt den Zustand von vor dem er
 und schaltet „Karte folgt" aus. Ohne Variable zeichnet das Handbuch das ganze Netz dunkel
 (Kontextnetz „gesamtes Netz (dunkel)", Farbe `netz_dunkel` des Schemas), mit Variable bleibt es
 graues Kontextnetz. Kartenlinks im Text (◉) stellen die Karte ebenfalls ein, Begriffe (gepunktet
-unterstrichen) öffnen ihre Erklärung, Belege zeigen beim Überfahren die Vollangabe (Klick heftet
+unterstrichen) öffnen ihre Erklärung. Die erste Nennung jedes Begriffs auf einer Folie verlinkt der
+Build selbst (`_begriffe_verlinken` in `handbuch.py`, Wortformen in `glossar.json` unter
+`begriffe.<key>.formen`), dieselben Formen verlinken in Popups, Glossar-Dialog und Glossar-Kapitel
+die Begriffe innerhalb der Erklärtexte (`WK.glossar.verlinken`), wie Querverweise bei Wikipedia.
+Allgemeine Wörter wie Kante, Gefahr oder Exposition haben keine Formen und bleiben unverlinkt. Belege zeigen beim Überfahren die Vollangabe (Klick heftet
 sie an). Solange das Handbuch angedockt ist, zeigt ein Kärtchen unten links Wert und Rang der
 gewählten Kante, „Alle Kennwerte" blendet das Handbuch aus und öffnet die Kantendetails.
 
@@ -256,7 +260,9 @@ verwandten Begriffen; das ganze Glossar steht unter „Hilfe". Alle Texte liegen
 `docs/data/glossar.json`:
 
 - `begriffe`: `kurz` (Erklärtext, von Hand gepflegt), `glossar` (fett gesetzter Begriff in
-  `Glossar.md` der Arbeit), `lang` (dessen Wortlaut), `siehe` (verwandte Begriffe);
+  `Glossar.md` der Arbeit), `lang` (dessen Wortlaut), `siehe` (verwandte Begriffe), `formen`
+  (Wortformen für die automatische Verlinkung, reguläre Ausdrücke mit nur `(?:…)`-Gruppen, gültig in
+  Python und JavaScript);
 - `gruppen`, `variablen` (Variablen und Panel-Spalten; ohne eigenes `kurz` gilt die Beschreibung
   aus `meta.json`), `bedienung` (Abschnitte und Bedienelemente; auch die Texte der Tour).
 

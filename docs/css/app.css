@@ -374,6 +374,10 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .hb-text a[href^="karte:"].hb-besucht { border-bottom-style: solid; }
 .hb-text a[href^="begriff:"] { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--akzent2); cursor: help; }
 .hb-text a[href^="begriff:"]:hover { color: var(--akzent2); }
+/* Automatisch verlinkte Begriffe (Handbuch-Build, auch in Schaubild-Erklaerungen) und Begriffslinks in Glossartexten */
+a.hb-auto, a.gl-link { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--akzent2); cursor: pointer; }
+a.hb-auto:hover, a.gl-link:hover, a.hb-auto:focus-visible, a.gl-link:focus-visible { color: var(--akzent2); }
+.glossar-liste .gl-eintrag.gl-blink { animation: hb-blink 1.6s ease; }
 .hb-text a[href^="kapitel:"] { color: var(--akzent2); }
 .hb-text .citation { color: var(--akzent2); cursor: help; border-bottom: 1px dotted transparent; }
 .hb-text .citation:hover { border-bottom-color: var(--akzent2); }

@@ -40,7 +40,7 @@ from datetime import datetime
 from pathlib import Path
 
 import yaml
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 from . import quellen_themen
 
@@ -243,6 +243,52 @@ def _bilder(html: str, warnungen: list[str], ort: str) -> str:
     return str(soup)
 
 
+# Begriffe automatisch verlinken (wie Wikipedia): erste Nennung je Folie bzw. je Erklaerung eines Canvas-Knotens.
+# Die Wortformen stehen in glossar.json unter begriffe[k].formen, dieselben nutzt glossar.js fuer die Glossartexte.
+AUTO_AUSLASSEN = {"a", "code", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "script", "style", "button", "sup", "math"}
+
+
+def _begriff_muster() -> tuple[re.Pattern | None, list[str]]:
+    b = json.loads((DOCS / "data" / "glossar.json").read_text(encoding="utf-8")).get("begriffe", {})
+    teile = sorted(((f, k) for k, e in b.items() for f in e.get("formen", [])), key=lambda x: -len(x[0]))
+    if not teile:
+        return None, []
+    rx = re.compile(r"(?<![\w-])(?:" + "|".join(f"({f})" for f, _ in teile) + r")(?![\w])", re.I)
+    return rx, [k for _, k in teile]
+
+
+def _begriffe_verlinken(html: str, muster: tuple) -> tuple[str, int]:
+    """Setzt <a href="begriff:k" class="hb-auto"> um die erste Nennung jedes Begriffs. Von Hand gesetzte
+    Begriffslinks zaehlen als Nennung. Ausgelassen werden Links, Ueberschriften, Code, Formeln und Belege."""
+    rx, keys = muster
+    if not rx or not html:
+        return html, 0
+    soup = BeautifulSoup(html, "html.parser")
+    gesehen = {a["href"].split(":", 1)[1] for a in soup.find_all("a", href=True) if a["href"].startswith("begriff:")}
+    n = 0
+    for knoten in list(soup.find_all(string=True)):
+        if type(knoten) is not NavigableString:                              # Kommentare, CDATA usw.
+            continue
+        if any(p.name in AUTO_AUSLASSEN or {"citation", "math"} & set(p.get("class") or []) for p in knoten.parents if p.name):
+            continue
+        text, teile, pos = str(knoten), [], 0
+        for m in rx.finditer(text):
+            k = keys[next(i for i, x in enumerate(m.groups()) if x is not None)]
+            if k in gesehen:
+                continue
+            gesehen.add(k)
+            a = soup.new_tag("a", href=f"begriff:{k}")
+            a["class"] = "hb-auto"
+            a.string = m.group(0)
+            teile += [NavigableString(text[pos:m.start()]), a]
+            pos = m.end()
+            n += 1
+        if teile:
+            teile.append(NavigableString(text[pos:]))
+            knoten.replace_with(*teile)
+    return str(soup), n
+
+
 def _links_pruefen(html: str, kontext: dict, warnungen: list[str], ort: str) -> None:
     soup = BeautifulSoup(html, "html.parser")
     for a in soup.find_all("a"):
@@ -376,7 +422,7 @@ def _kontext() -> dict:
             "basemaps": {b["id"] for b in meta["basemaps"]}, "ebenen": ebenen,
             "begriffe": set(glossar.get("begriffe", {})), "bedienung": set(glossar.get("bedienung", {})),
             "kanten_ids": set(json.loads((DOCS / "data" / "kanten.json").read_text(encoding="utf-8"))["id"]),
-            "kapitel": set()}
+            "kapitel": set(), "begriff_muster": _begriff_muster(), "autolinks": 0}
 
 
 def _stil_pruefen(md: str) -> list[str]:
@@ -536,7 +582,8 @@ def schaubilder_bauen(kontext: dict, warnungen: list[str], stil: list[str], begr
                 k["html"] = f"<p>{n.get('file') or n.get('url') or ''}</p>"
             e = erkl.get(n["id"])
             if e:
-                h = teile.get((name, "e", n["id"]), "")
+                h, n_auto = _begriffe_verlinken(teile.get((name, "e", n["id"]), ""), kontext["begriff_muster"])
+                kontext["autolinks"] += n_auto
                 _links_pruefen(h, kontext, warnungen, f"schaubilder/{name} › {n['id']}")
                 k["erkl"] = h
                 for schl in ("karte", "notiz"):
@@ -680,6 +727,8 @@ def bauen() -> dict:
         for f in k["folien"]:
             ort = f"{k['datei']} › {f['titel']}"
             h = _bilder(folien_html.get((k["id"], f["id"]), ""), warnungen, ort)
+            h, n_auto = _begriffe_verlinken(h, kontext["begriff_muster"])
+            kontext["autolinks"] += n_auto
             _links_pruefen(h, kontext, warnungen, ort)
             for c in re.findall(r'data-cites="([^"]+)"', h):
                 zitiert.update(c.split())
@@ -760,7 +809,7 @@ def bauen() -> dict:
                  "schaubilder": len(schaubilder),
                  "belege": len(zitiert), "warnungen": len(warnungen) + len(anonym_treffer),
                  "begriffe": len(begriff_treffer), "stil": len(stil), "anonym": len(anonym_treffer),
-                 "rechenweg": rechenweg_zeilen})
+                 "rechenweg": rechenweg_zeilen, "autolinks": kontext["autolinks"]})
     info["bericht"] = str(_bericht(info, warnungen, begriff_treffer, anonym_treffer, stil, anonym, abgleich))
     return info
 
@@ -772,7 +821,8 @@ def _bericht(info, warnungen, begriffe, anonym, stil, anonym_liste, abgleich) ->
         "# Prüfbericht Handbuch der Web-Karte\n",
         f"Erzeugt am {datetime.now():%d.%m.%Y %H:%M} durch `build_webkarte.py --handbuch`. "
         f"{info['kapitel']} Kapitel, {info['folien']} Folien, {info.get('schaubilder', 0)} Schaubilder, "
-        f"{info['belege']} verschiedene Belege in den Kapiteln.\n",
+        f"{info['belege']} verschiedene Belege in den Kapiteln, {info.get('autolinks', 0)} automatisch gesetzte "
+        f"Begriffslinks (erste Nennung je Folie, Wortformen in glossar.json).\n",
         block("Fehler und Warnungen", warnungen, "Keine."),
         block("Anonymisierung", anonym,
               "Keine Treffer." if anonym_liste else "Suchliste `_Anonymisierung.md` fehlt, Prüfung nicht gelaufen."),

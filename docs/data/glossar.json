@@ -17,7 +17,10 @@
     "demand_nodes"
    ],
    "glossar": "Topologisch aktive Kante",
-   "lang": "Kante mit einer Verbindungsbedeutung größer null. Die aktiven Kanten bilden in allen drei Gefahrenbetrachtungen die Bezugsmenge der Perzentilränge; im Untersuchungsraum sind es 4.212 von 72.238 Kanten."
+   "lang": "Kante mit einer Verbindungsbedeutung größer null. Die aktiven Kanten bilden in allen drei Gefahrenbetrachtungen die Bezugsmenge der Perzentilränge; im Untersuchungsraum sind es 4.212 von 72.238 Kanten.",
+   "formen": [
+    "(?:topologisch )?aktive[nr]? Kanten?"
+   ]
   },
   "link_importance": {
    "titel": "Verbindungsbedeutung (Link Importance)",
@@ -28,28 +31,54 @@
     "aktive_kante",
     "cut_link",
     "redundanz",
-    "site_exposure"
+    "site_exposure",
+    "ausweichraum"
    ],
-   "lang": "Netzwerktopologisches Vulnerabilitätsmaß nach Jenelius et al. (2006): der durchschnittliche Reisezeitanstieg je Quell-Ziel-Paar in Sekunden, der entsteht, wenn eine Kante gesperrt und die kürzesten Wege mit dem Dijkstra-Algorithmus neu berechnet werden. Bündelt die nicht getrennt messbaren Treiber fehlende Redundanz und Umwegkosten (V1) sowie Bündelung kürzester Wege auf Engpasskanten (V3). Vgl. Standortbetroffenheit."
+   "lang": "Netzwerktopologisches Vulnerabilitätsmaß nach Jenelius et al. (2006): der durchschnittliche Reisezeitanstieg je Quell-Ziel-Paar in Sekunden, der entsteht, wenn eine Kante gesperrt und die kürzesten Wege mit dem Dijkstra-Algorithmus neu berechnet werden. Bündelt die nicht getrennt messbaren Treiber fehlende Redundanz und Umwegkosten (V1) sowie Bündelung kürzester Wege auf Engpasskanten (V3). Vgl. Standortbetroffenheit.",
+   "formen": [
+    "Verbindungsbedeutung(?:en)?",
+    "Link Importance"
+   ]
   },
   "demand_nodes": {
    "titel": "Demand Nodes (Gemeindezentren)",
    "glossar": "Demand Nodes",
    "kurz": "Die 129 Gemeindezentren im Landkreis und in den Nachbarkreisen, die als Start- und Zielpunkte der Netzwerkanalyse dienen. Über alle Verbindungen zwischen ihnen wird die Verbindungsbedeutung gemittelt.",
    "siehe": [
-    "link_importance"
+    "link_importance",
+    "ausweichraum"
    ],
-   "lang": "Die 129 geokodierten Gemeindezentren im Landkreis und den Nachbarkreisen, die als Quell- und Zielpunkte der Netzwerkanalyse dienen. Ausgewählt über die Pendlerverflechtungen des Pendleratlas der Bundesagentur für Arbeit; aus ihnen ergeben sich 16.512 gerichtete Quell-Ziel-Paare (129 × 128), über die die Verbindungsbedeutung gleichgewichtet gemittelt wird."
+   "lang": "Die 129 geokodierten Gemeindezentren im Landkreis und den Nachbarkreisen, die als Quell- und Zielpunkte der Netzwerkanalyse dienen. Ausgewählt über die Pendlerverflechtungen des Pendleratlas der Bundesagentur für Arbeit; aus ihnen ergeben sich 16.512 gerichtete Quell-Ziel-Paare (129 × 128), über die die Verbindungsbedeutung gleichgewichtet gemittelt wird.",
+   "formen": [
+    "Demand Nodes?"
+   ]
+  },
+  "ausweichraum": {
+   "titel": "Ausweichraum und Saum",
+   "kurz": "Damit die Verbindungsbedeutung nicht an der Kreisgrenze abbricht, rechnet die Arbeit mit einem Netz, das über den Landkreis hinausreicht. Es umfasst alle angrenzenden Landkreise als Ausweichraum, in dem Umwege tatsächlich gefahren werden können. Innerhalb des Landkreises und eines Saums von fünf Kilometern um ihn sind alle Straßenklassen enthalten, darüber hinaus nur Bundesstraßen und Autobahnen. Der Saum bildet grenznahe Ausweichrouten über Nachbargemeinden vollständig ab, ohne das ganze feingliedrige Netz der Nachbarkreise mitzurechnen. Start- und Zielpunkte sind die 129 Gemeindezentren im Landkreis und in den Nachbarkreisen. Ein Paar zählt, wenn mindestens ein Ende im Landkreis liegt. Gesperrt werden nur Kanten im Landkreis, ihre Umwege dürfen aber durch den Ausweichraum führen. Im Handbuch zeigt die Folie „Das Netz und sein Ausweichraum“ (Kapitel Verbindungsbedeutung) den Saum an einem Beispielnetz, auch im Vergleich ohne Saum.",
+   "siehe": [
+    "demand_nodes",
+    "link_importance",
+    "cut_link"
+   ],
+   "formen": [
+    "Ausweichraum(?:e?s)?",
+    "Fünf-Kilometer-Saums?"
+   ]
   },
   "cut_link": {
    "titel": "Cut Link",
    "glossar": "Cut Link",
-   "kurz": "Kante, deren Ausfall mindestens eine Verbindung vollständig trennt, weil es keine Ausweichroute gibt.",
+   "kurz": "Ein cut link ist eine Kante, deren Sperrung einen Teil des Netzes vollständig vom Rest abtrennt, weil es keinen anderen Weg gibt. Graphentheoretisch ist er eine Brücke im Netz. Jede Stichstraße zu einer Sackgasse ist ein cut link, wichtig sind aber die, hinter denen ganze Ortsteile oder Höfe liegen. Fällt so eine Kante aus, verlängert sich keine Fahrt, sie wird unmöglich. In ländlichen, baumartig verzweigten Netzen sind cut links häufig, im städtischen Raster selten. Die Arbeit übernimmt den Begriff von Jenelius und Mattsson (2015). Im Interview berichtet die Gefahrenabwehr, dass ländliche Gebiete für schwere Fahrzeuge oft nur über einzelne cut links erreichbar sind. Die Analyse quantifiziert sie nicht eigens. Im Handbuch zeigt die Folie „Eigenschaften ländlicher Straßennetze“ (Kapitel Straßennetze) sie an zwei erfundenen Netzen, ein Klick sperrt dort eine Kante.",
    "siehe": [
     "link_importance",
-    "redundanz"
+    "redundanz",
+    "ausweichraum"
    ],
-   "lang": "Verbindung, deren Sperrung Teile des Netzes vollständig vom Rest trennt, sodass keine Ausweichroute mehr besteht (Jenelius und Mattsson 2015)."
+   "lang": "Verbindung, deren Sperrung Teile des Netzes vollständig vom Rest trennt, sodass keine Ausweichroute mehr besteht (Jenelius und Mattsson 2015).",
+   "formen": [
+    "cut links?"
+   ]
   },
   "redundanz": {
    "titel": "Redundanz",
@@ -68,7 +97,11 @@
    "siehe": [
     "link_importance"
    ],
-   "lang": "Nachfrageseitiges Gegenstück zur Verbindungsbedeutung nach Jenelius et al. (2006): Sie misst, welche Orte oder Gemeinden am stärksten von Verbindungsausfällen betroffen wären. Kommt in dieser Arbeit nicht zum Einsatz, da die Gefahr ebenfalls kantenbezogen vorliegt."
+   "lang": "Nachfrageseitiges Gegenstück zur Verbindungsbedeutung nach Jenelius et al. (2006): Sie misst, welche Orte oder Gemeinden am stärksten von Verbindungsausfällen betroffen wären. Kommt in dieser Arbeit nicht zum Einsatz, da die Gefahr ebenfalls kantenbezogen vorliegt.",
+   "formen": [
+    "Standortbetroffenheit",
+    "Site Exposure"
+   ]
   },
   "perzentilnormierung": {
    "titel": "Perzentilrang (Perzentilnormierung)",
@@ -79,13 +112,21 @@
     "verschneidungsindex",
     "oberstes_dezil"
    ],
-   "lang": "Ersetzung eines Messwerts durch seinen Perzentilrang innerhalb einer Bezugsmenge, ausgedrückt als Anteil zwischen 0 und 1. Macht Gefahren mit unterschiedlichen Einheiten vergleichbar und hängt — anders als die Min-Max-Normierung — nicht an den Extremwerten des Datensatzes. Grundlage des Verschneidungsindex."
+   "lang": "Ersetzung eines Messwerts durch seinen Perzentilrang innerhalb einer Bezugsmenge, ausgedrückt als Anteil zwischen 0 und 1. Macht Gefahren mit unterschiedlichen Einheiten vergleichbar und hängt — anders als die Min-Max-Normierung — nicht an den Extremwerten des Datensatzes. Grundlage des Verschneidungsindex.",
+   "formen": [
+    "Perzentilnormierung",
+    "Perzentilrang(?:e?s)?",
+    "Perzentilränge[n]?"
+   ]
   },
   "bezugsmenge": {
    "titel": "Bezugsmenge",
    "kurz": "Die Kanten, innerhalb derer ein Perzentilrang gebildet wird, zum Beispiel die 4.212 aktiven Kanten oder die 3.455 vom Starkregen betroffenen aktiven Kanten. Ränge aus verschiedenen Bezugsmengen sind nicht direkt vergleichbar; deshalb hat die Karte zum Beispiel zwei Importance-Perzentile.",
    "siehe": [
     "perzentilnormierung"
+   ],
+   "formen": [
+    "Bezugsmengen?"
    ]
   },
   "verschneidungsindex": {
@@ -98,39 +139,85 @@
     "oberstes_dezil",
     "rohindex"
    ],
-   "lang": "Kantenbezogener multiplikativer Kompositindikator aus den Perzentilrängen von Gefahrengröße und Verbindungsbedeutung innerhalb der betroffenen und zugleich aktiven Kanten (vi_pct). Die multiplikative Form hebt Kanten hervor, die in beiden Dimensionen zugleich weit oben liegen; ein kleiner Faktor hält den Index klein. Gebildet für Starkregen, Flusshochwasser und Hitze nach derselben Rechenvorschrift; der Begriff bezeichnet den GIS-Overlay, aus dem er hervorgeht (OECD 2008)."
+   "lang": "Kantenbezogener multiplikativer Kompositindikator aus den Perzentilrängen von Gefahrengröße und Verbindungsbedeutung innerhalb der betroffenen und zugleich aktiven Kanten (vi_pct). Die multiplikative Form hebt Kanten hervor, die in beiden Dimensionen zugleich weit oben liegen; ein kleiner Faktor hält den Index klein. Gebildet für Starkregen, Flusshochwasser und Hitze nach derselben Rechenvorschrift; der Begriff bezeichnet den GIS-Overlay, aus dem er hervorgeht (OECD 2008).",
+   "formen": [
+    "Verschneidungsindex(?:es)?",
+    "Verschneidungsindizes"
+   ]
   },
   "rohindex": {
    "titel": "Unnormierte Fassung eines Index",
    "kurz": "Produkt aus Verbindungsbedeutung in Sekunden und der Gefahrengröße, ohne Perzentilnormierung. Die Arbeit stellt es je Wassergefahr der normierten Fassung gegenüber, um zu zeigen, wie sich die Perzentilnormierung auf die Rangfolge auswirkt.",
    "siehe": [
     "verschneidungsindex"
+   ],
+   "formen": [
+    "unnormierte[n]? Fassung(?:en)?"
    ]
   },
   "oberstes_dezil": {
    "titel": "Oberstes Dezil (Spitzengruppe)",
-   "kurz": "Die 10 % der Kanten mit den höchsten Werten eines Index, also alles ab dem 90. Perzentil. In der Arbeit ist das je Gefahr die Spitzengruppe.",
+   "kurz": "Das oberste Dezil ist das Zehntel der Kanten mit den höchsten Werten eines Verschneidungsindex, also alle Kanten ab dem 90. Perzentil ihrer Bezugsmenge. Die Arbeit nennt es die Spitzengruppe einer Gefahr. Weil die Bezugsmengen verschieden groß sind, sind es auch die Spitzengruppen: 346 der 3.455 betroffenen aktiven Kanten beim Starkregen, 14 der 138 Kanten des brückenfreien fluvialen Index und 422 der 4.211 Kanten mit Komposittemperatur bei der Hitze. Die Schwelle ist relativ und hängt nicht von der schiefen Werteverteilung ab. Eine Kante im obersten Dezil gilt als hoch belastet. Das Belastungsprofil zählt, bei wie vielen Gefahren eine Kante dazugehört: 106 Kanten sind mehrfach belastet, eine bei allen drei Gefahren. In der Karte stehen die Spitzengruppen in den Spalten hoch_pluvial, hoch_fluvial_bf und hoch_heat.",
    "siehe": [
     "belastungsprofil",
-    "top25"
+    "top25",
+    "kritische_kante"
+   ],
+   "formen": [
+    "oberste[nms]? Dezils?",
+    "Spitzengruppen?"
+   ]
+  },
+  "kritische_kante": {
+   "titel": "Kritische Kante",
+   "kurz": "Eine kritische Kante verbindet hohe Verbindungsbedeutung mit einer Überflutung, die Fahrzeuge nicht mehr passieren lässt. Die Arbeit setzt dafür zwei Schwellen. Die Überflutungstiefe liegt bei mindestens 0,5 m, weil das Befahren für Pkw ab etwa 0,3 m kritisch wird und ab 0,5 m in der Regel nicht mehr möglich ist (Smith et al. 2014, Pregnolato et al. 2017). Die Verbindungsbedeutung liegt mindestens beim 90. Perzentil der aktiven Kanten, in der Karte rund 1,4 Sekunden. Diese zweite Schwelle folgt derselben Dezil-Logik wie die Spitzengruppen. Im Landkreis erreicht der Korridor der B 68 bei Alfhausen die Schwelle beim Flusshochwasser mit Stufe H5. Er steht deshalb an erster Stelle der Priorisierung. Nicht zu verwechseln ist die kritische Kante mit der Klasse „kritisch“ der Verbindungsbedeutung, die Kanten ab 10 Sekunden Reisezeitanstieg bezeichnet.",
+   "siehe": [
+    "oberstes_dezil",
+    "gefaehrdungsstufe",
+    "link_importance"
+   ],
+   "formen": [
+    "kritische[n]? Kanten?"
    ]
   },
   "top25": {
    "titel": "Top 25",
-   "kurz": "Die 25 Kanten mit den höchsten Werten eines Index. In diesem Format führt die Arbeit ihre Ergebnislisten, für Hitze zusätzlich je Baulastebene.",
+   "kurz": "Die Top 25 sind die 25 Kanten mit den höchsten Werten eines Index. In diesem Format nennt die Arbeit ihre Ergebnisse je Gefahr, etwa die neun Straßenzüge, auf die sich die thermischen Top 25 verteilen. Die Top 25 sind enger gefasst als das oberste Dezil, das je nach Gefahr 14 bis 422 Kanten umfasst. Bei der Hitze sind sie zugleich ein Prüfmaß. Wie viele der 25 Spitzenkanten bei geänderten Setzungen erhalten bleiben, zeigt die Überschneidung der Top 25. Die 23 Kanten, die in allen vier Bewertungsvarianten darin bleiben, bilden den Robustheitskern. In der Karte zeigt „Top 25“ neben jeder Gefahrengruppe diese Kanten. Die Knöpfe A, B, L, K und Gem. zeigen die Top 25 je Baulastebene, gereiht nach dem Index über alle Kanten.",
    "siehe": [
     "baulastebene",
-    "robustheit"
+    "robustheit",
+    "absicherung"
+   ],
+   "formen": [
+    "Top[- ]25"
    ]
   },
   "robustheit": {
    "titel": "Robustheitskern und Bewertungsvarianten",
    "kurz": "Der Robustheitskern umfasst die Kanten, deren Spitzenplatz im thermischen Verschneidungsindex nicht an einer einzelnen methodischen Entscheidung hängt. Dafür rechnet die Arbeit den Index in vier Bewertungsvarianten: der Basisvariante und drei Varianten, in denen Kanten mit Betondecke, unbeschattete Kanten oder beide Gruppen einen Aufschlag von 25 % auf den Gefahrenrang erhalten. Zum Kern gehört jede Kante, die in allen vier Varianten unter den Top 25 bleibt. Das trifft auf 23 Kanten zu. Heraus fallen nur die beiden Abschnitte der B 402 an der Haselünner Straße, sobald die Beschattung gewichtet wird. Alle Kanten des Kerns sind asphaltiert und unbeschattet, die meisten liegen an der B 214, der L 74, der B 51 und der L 85. Die Variable „Variantenrobustheit“ zählt je Kante, in wie vielen Varianten sie unter den Top 25 liegt. Der Kern sind die Kanten mit dem Wert 4. Den Wert 2 haben die beiden Abschnitte der B 402 und zwei Kanten, die erst mit gewichteter Beschattung in die Top 25 aufrücken (B 218 Hauptstraße, B 214 Lingener Straße). In der Literatur heißt dieses Prinzip ranking robustness (Foster et al. 2013).",
    "siehe": [
-    "top25"
+    "top25",
+    "absicherung"
    ],
    "glossar": "Robustheitskern",
-   "lang": "Die Kanten, die über alle geprüften Bewertungsvarianten des thermischen Index hinweg zu den höchstrangigen zählen (ranking robustness). Im Untersuchungsraum 23 Kanten, ausnahmslos unbeschattet und asphaltiert (Foster et al. 2013; OECD 2008)."
+   "lang": "Die Kanten, die über alle geprüften Bewertungsvarianten des thermischen Index hinweg zu den höchstrangigen zählen (ranking robustness). Im Untersuchungsraum 23 Kanten, ausnahmslos unbeschattet und asphaltiert (Foster et al. 2013; OECD 2008).",
+   "formen": [
+    "Robustheitskerns?",
+    "Bewertungsvarianten?"
+   ]
+  },
+  "absicherung": {
+   "titel": "Absicherung der Hitzeergebnisse (Rangkorrelation, Top-25-Überschneidung, Split-Half)",
+   "kurz": "Die thermische Gefahrengröße hat die Arbeit selbst aus Satellitendaten abgeleitet. Deshalb prüft sie, ob die Rangfolge der Kanten an einzelnen Setzungen hängt. Jeweils eine Setzung wird geändert, alles andere bleibt: die Pufferweite um die Kante, das Kompositperzentil, die Auswahl der Aufnahmetermine, die Abtastgeometrie und die Auflösung der Zonenstatistik. Verglichen wird mit zwei Maßen. Die Rangkorrelation nach Spearman sagt, wie ähnlich die gesamte Rangfolge bleibt, 1 heißt identisch. Die Überschneidung der Top 25 sagt, wie viele der 25 Spitzenkanten erhalten bleiben. Beim Split-Half-Test wird der Terminbestand in zwei Hälften geteilt und jede Hälfte für sich gerechnet. Ergebnis: Eine Pufferweite zwischen 30 und 200 m ändert die Rangfolge des Index kaum (Rangkorrelation mindestens 0,974), der Wechsel vom 90. Perzentil zum Median etwas mehr (0,961), die geteilten Termine ergeben 0,943. Die Priorisierung beruht also auf der Oberfläche und nicht auf der zufälligen Auswahl der Aufnahmen. Davon getrennt prüfen die Bewertungsvarianten die Gewichtung von Betondecke und Beschattung, daraus ergibt sich der Robustheitskern.",
+   "siehe": [
+    "robustheit",
+    "top25",
+    "komposit"
+   ],
+   "formen": [
+    "Split-Half(?:-Prüfung|-Test)?",
+    "Rangkorrelation(?:en)?"
+   ]
   },
   "gefaehrdungsstufe": {
    "titel": "Gefährdungsstufe (H1 bis H6)",
@@ -139,15 +226,24 @@
    "siehe": [
     "ortsgekoppelt",
     "querbauwerk",
-    "hqextrem"
+    "hqextrem",
+    "kritische_kante"
    ],
-   "lang": "Sechsstufige Einordnung der Überflutungsgefahr (H1 bis H6) nach dem Produkt aus Wassertiefe und Fließgeschwindigkeit, das die Passierbarkeit für Fahrzeuge und Personen sowie die Gebäudegefährdung abbildet (Smith et al.). Beim Flusshochwasser fehlen Geschwindigkeitsdaten, sodass sich das Schema auf Tiefenschwellen bei annähernd stehendem Wasser reduziert und effektiv bei H2 beginnt."
+   "lang": "Sechsstufige Einordnung der Überflutungsgefahr (H1 bis H6) nach dem Produkt aus Wassertiefe und Fließgeschwindigkeit, das die Passierbarkeit für Fahrzeuge und Personen sowie die Gebäudegefährdung abbildet (Smith et al.). Beim Flusshochwasser fehlen Geschwindigkeitsdaten, sodass sich das Schema auf Tiefenschwellen bei annähernd stehendem Wasser reduziert und effektiv bei H2 beginnt.",
+   "formen": [
+    "Gefährdungsstufen?",
+    "H-Schemas?",
+    "H-Stufen?"
+   ]
   },
   "ortsgekoppelt": {
    "titel": "Verknüpfung am selben Stützpunkt",
-   "kurz": "Überflutungstiefe und Fließgeschwindigkeit werden am selben Punkt der Kante verknüpft, weil die tiefste und die schnellste Stelle nicht zusammenfallen müssen.",
+   "kurz": "Beim Starkregen liegen für jeden Quadratmeter eine Überflutungstiefe und eine Fließgeschwindigkeit vor. Die Arbeit tastet beide entlang der Kante im Meterabstand ab und verknüpft sie am selben Stützpunkt. An jedem Punkt wird das Produkt aus Tiefe und Geschwindigkeit gebildet und daraus die Gefährdungsstufe nach dem H-Schema bestimmt. Für die Kante zählt dann der höchste Wert. Die tiefste und die schnellste Stelle getrennt zu nehmen, wäre falsch, weil beide an verschiedenen Punkten liegen können. Das Produkt der beiden Maxima ergäbe eine Gefahr, die an keinem Punkt der Kante tatsächlich auftritt. Fehlt an einem Stützpunkt ein Rasterwert, zählt er als fehlend und nicht als trocken. Beim Flusshochwasser gibt es keine Geschwindigkeiten, dort zählt nur die Tiefe. Im Handbuch zeigt die Folie „Zwei Wassergefahren, eine Logik“ (Kapitel Wassergefahren) die Abtastung an erfundenem Gelände.",
    "siehe": [
     "gefaehrdungsstufe"
+   ],
+   "formen": [
+    "am selben Stützpunkt"
    ]
   },
   "querbauwerk": {
@@ -158,7 +254,11 @@
     "gefaehrdungsstufe",
     "betroffenheit"
    ],
-   "lang": "Brücken-, Tunnel-, Über- oder Unterführungskante. Da sich bei übereinanderliegenden Straßen nicht sauber unterscheiden lässt, wo das Wasser steht, und Tunnel und Unterführungen baulich anders geschützt sind, werden Querbauwerke bei beiden Wassergefahren vollständig ausgeschlossen. Die Identifikation erfolgt über die bridge- und tunnel-Markierungen der OpenStreetMap-Rohdaten."
+   "lang": "Brücken-, Tunnel-, Über- oder Unterführungskante. Da sich bei übereinanderliegenden Straßen nicht sauber unterscheiden lässt, wo das Wasser steht, und Tunnel und Unterführungen baulich anders geschützt sind, werden Querbauwerke bei beiden Wassergefahren vollständig ausgeschlossen. Die Identifikation erfolgt über die bridge- und tunnel-Markierungen der OpenStreetMap-Rohdaten.",
+   "formen": [
+    "Querbauwerke?n?",
+    "Querungspunkte?n?"
+   ]
   },
   "betroffenheit": {
    "titel": "Betroffenheit",
@@ -167,7 +267,10 @@
    "siehe": [
     "exposition"
    ],
-   "lang": "Expositionstreiber E1: Jede Berührung einer Kante mit dem Gefahrenraum gilt als Betroffenheit, unabhängig von Mindestlänge oder -fläche. Der Umfang der Berührung — überfluteter Anteil bzw. überflutete Länge, bei Hitze die Pufferabdeckung — bildet den Umfang der Exposition (E2). Bei Hitze gilt die Betroffenheit universell, da jede Kante eine Temperatur trägt."
+   "lang": "Expositionstreiber E1: Jede Berührung einer Kante mit dem Gefahrenraum gilt als Betroffenheit, unabhängig von Mindestlänge oder -fläche. Der Umfang der Berührung — überfluteter Anteil bzw. überflutete Länge, bei Hitze die Pufferabdeckung — bildet den Umfang der Exposition (E2). Bei Hitze gilt die Betroffenheit universell, da jede Kante eine Temperatur trägt.",
+   "formen": [
+    "Betroffenheit"
+   ]
   },
   "hqextrem": {
    "titel": "HQextrem",
@@ -177,7 +280,10 @@
     "uesg",
     "gefaehrdungsstufe"
    ],
-   "lang": "Extremszenario der Hochwassergefahrenkarten nach der EG-HWRM-Richtlinie: ein seltenes Extremhochwasser, dessen Eintrittswahrscheinlichkeit deutlich unter der des hundertjährlichen Hochwassers (HQ100) liegt. Datengrundlage der fluvialen Gefahr in dieser Arbeit (NLWKN)."
+   "lang": "Extremszenario der Hochwassergefahrenkarten nach der EG-HWRM-Richtlinie: ein seltenes Extremhochwasser, dessen Eintrittswahrscheinlichkeit deutlich unter der des hundertjährlichen Hochwassers (HQ100) liegt. Datengrundlage der fluvialen Gefahr in dieser Arbeit (NLWKN).",
+   "formen": [
+    "HQextrem"
+   ]
   },
   "uesg": {
    "titel": "Überschwemmungsgebiet und Prüffall",
@@ -186,7 +292,11 @@
     "hqextrem"
    ],
    "glossar": "Prüffall",
-   "lang": "Kante, die allein in einer fluvialen Ausdehnungsebene ohne Tiefenangabe liegt (wasserrechtliche Überschwemmungsgebiete, §78b-Risikogebiete, HQextrem-Ausdehnung; G-f2). Da für sie keine Gefährdungsstufe bestimmbar ist, wird sie gekennzeichnet, geht aber nicht in die Indexbildung ein."
+   "lang": "Kante, die allein in einer fluvialen Ausdehnungsebene ohne Tiefenangabe liegt (wasserrechtliche Überschwemmungsgebiete, §78b-Risikogebiete, HQextrem-Ausdehnung; G-f2). Da für sie keine Gefährdungsstufe bestimmbar ist, wird sie gekennzeichnet, geht aber nicht in die Indexbildung ein.",
+   "formen": [
+    "Prüffall",
+    "Prüffällen?"
+   ]
   },
   "lst": {
    "titel": "Landoberflächentemperatur (LST)",
@@ -207,7 +317,10 @@
     "lst",
     "komposit"
    ],
-   "lang": "Thermische Gefahrengröße G-h1: das 90. Perzentil aller gültigen Terminwerte der Landoberflächentemperatur je Pixel, gebildet als pixelbasiertes Perzentilkomposit. Bildet die schädigungsrelevanten Lastspitzen ab, da die Materialschädigung überproportional mit der Temperatur wächst. Über die Zonenstatistik wird sie als mittlerer Wert im 50-m-Puffer auf die Kante übertragen; die geordneten Kantenwerte einer Bewertungsvariante bilden deren Temperaturserie (White et al. 2014)."
+   "lang": "Thermische Gefahrengröße G-h1: das 90. Perzentil aller gültigen Terminwerte der Landoberflächentemperatur je Pixel, gebildet als pixelbasiertes Perzentilkomposit. Bildet die schädigungsrelevanten Lastspitzen ab, da die Materialschädigung überproportional mit der Temperatur wächst. Über die Zonenstatistik wird sie als mittlerer Wert im 50-m-Puffer auf die Kante übertragen; die geordneten Kantenwerte einer Bewertungsvariante bilden deren Temperaturserie (White et al. 2014).",
+   "formen": [
+    "Komposittemperatur(?:en)?"
+   ]
   },
   "komposit": {
    "titel": "Komposit",
@@ -217,7 +330,11 @@
     "lst",
     "hitzewellenlage"
    ],
-   "lang": "Aus einer Zeitreihe einzelner Satellitenaufnahmen pixelweise abgeleitetes, zusammengesetztes Rasterbild. Für die Hitzeanalyse werden die Tagesschichten der Aufnahmetermine zu zwei Kompositen verdichtet: der Komposittemperatur (90. Perzentil) als Hauptgröße und dem Median als Vergleichsvariante (White et al. 2014)."
+   "lang": "Aus einer Zeitreihe einzelner Satellitenaufnahmen pixelweise abgeleitetes, zusammengesetztes Rasterbild. Für die Hitzeanalyse werden die Tagesschichten der Aufnahmetermine zu zwei Kompositen verdichtet: der Komposittemperatur (90. Perzentil) als Hauptgröße und dem Median als Vergleichsvariante (White et al. 2014).",
+   "formen": [
+    "Komposite?n?",
+    "Kompositbildung"
+   ]
   },
   "beschattung_tcd": {
    "titel": "Baumbedeckung und Versiegelung",
@@ -229,10 +346,14 @@
   },
   "compound_index": {
    "titel": "Compound-Index",
-   "kurz": "Produkt der Perzentilränge zweier Gefahren auf derselben Kante. Bei Starkregen und Flusshochwasser steht dahinter ein gemeinsamer Auslöser, der Niederschlag: Zwei für sich nicht extreme Größen können zusammen eine extreme Belastung ergeben.",
+   "kurz": "Ein Compound-Index verknüpft zwei Gefahren auf derselben Kante zu einem Wert: dem Produkt zweier Perzentilränge, von 0 bis 1. Hoch ist er nur, wenn eine Kante bei beiden Gefahren weit oben liegt. Die Karte bietet zwei solche Indizes als Zusatz an. Der Index der Wassergefahren verknüpft den Rang im Starkregen-Index mit dem Rang der fluvialen Gefährdungsstufe und gilt für die 119 Kanten, die von beiden betroffen sind. Hinter beiden Gefahren steht mit dem Niederschlag ein gemeinsamer Auslöser. Der Index aus Starkregen und Hitze umfasst 3.454 Kanten, zwischen diesen Gefahren besteht kein ursächlicher Zusammenhang. Die Arbeit selbst wertet die Mehrfachbelastung nicht über einen Compound-Index aus, sondern über das Belastungsprofil, also als Aggregation im Sinne von Simpson et al. (2021). Ein Compound-Event im engeren Sinn verlangt statistisch abhängige Treiber (Leonard et al. 2014). Das zeigen beide Indizes nicht. Sie zeigen nur, wo zwei Gefahren auf derselben Kante zusammentreffen.",
    "siehe": [
     "compound_events",
     "belastungsprofil"
+   ],
+   "formen": [
+    "Compound-Index(?:es)?",
+    "Compound-Indizes"
    ]
   },
   "compound_events": {
@@ -242,7 +363,10 @@
    "siehe": [
     "compound_index"
    ],
-   "lang": "Extreme Auswirkungen, die von mehreren statistisch abhängigen Variablen oder Ereignissen abhängen; auch eine Kombination für sich genommen nicht extremer Variablen kann zu einer extremen Auswirkung führen (Leonard et al. 2014). Im Simpson-Framework der Gefahrendeterminante zugeordnet und von der Aggregation abgegrenzt (Simpson et al. 2021). Ein Compound-Index beschreibt entsprechend die kausal gekoppelte Gleichzeitigkeit; er wird in dieser Arbeit nicht gebildet. Vgl. Aggregation, Belastungsprofil."
+   "lang": "Extreme Auswirkungen, die von mehreren statistisch abhängigen Variablen oder Ereignissen abhängen; auch eine Kombination für sich genommen nicht extremer Variablen kann zu einer extremen Auswirkung führen (Leonard et al. 2014). Im Simpson-Framework der Gefahrendeterminante zugeordnet und von der Aggregation abgegrenzt (Simpson et al. 2021). Ein Compound-Index beschreibt entsprechend die kausal gekoppelte Gleichzeitigkeit; er wird in dieser Arbeit nicht gebildet. Vgl. Aggregation, Belastungsprofil.",
+   "formen": [
+    "Compound[- ]Events?"
+   ]
   },
   "belastungsprofil": {
    "titel": "Belastungsprofil",
@@ -253,7 +377,10 @@
     "compound_index",
     "querbauwerk"
    ],
-   "lang": "Zweite Ebene der Determinanten-Interaktion: die Überlagerung der drei gefahrenspezifischen Verschneidungsindizes (pluvial, fluvial, thermisch) auf demselben Netz. Eine Kante gilt als hoch belastet, sobald sie das oberste Dezil ihres jeweiligen Index erreicht; die Schwelle ist relativ definiert, da die Bezugsmengen der Gefahren erheblich voneinander abweichen. Das Profil ist als Zusammenschau der je Gefahr höchstbewerteten Kanten zu lesen, nicht als gemeinsame Eintrittswahrscheinlichkeit, und bildet eine Aggregation, keine Compound-Betrachtung ab (Simpson et al. 2021). Vgl. Aggregation, Compound Events."
+   "lang": "Zweite Ebene der Determinanten-Interaktion: die Überlagerung der drei gefahrenspezifischen Verschneidungsindizes (pluvial, fluvial, thermisch) auf demselben Netz. Eine Kante gilt als hoch belastet, sobald sie das oberste Dezil ihres jeweiligen Index erreicht; die Schwelle ist relativ definiert, da die Bezugsmengen der Gefahren erheblich voneinander abweichen. Das Profil ist als Zusammenschau der je Gefahr höchstbewerteten Kanten zu lesen, nicht als gemeinsame Eintrittswahrscheinlichkeit, und bildet eine Aggregation, keine Compound-Betrachtung ab (Simpson et al. 2021). Vgl. Aggregation, Compound Events.",
+   "formen": [
+    "Belastungsprofils?"
+   ]
   },
   "baulastebene": {
    "titel": "Baulastebene (Baulastträger)",
@@ -262,7 +389,12 @@
    "siehe": [
     "top25"
    ],
-   "lang": "Verwaltungsrechtliche Zuständigkeitsstufe für Bau und Unterhalt einer Straße (Autobahn, Bundes-, Landes-, Kreis- und Gemeindestraße). Gliedert in dieser Arbeit die Hitzeanalyse, da Querschnittsbreite und Fahrbahnanteil innerhalb einer Ebene weitgehend konstant sind."
+   "lang": "Verwaltungsrechtliche Zuständigkeitsstufe für Bau und Unterhalt einer Straße (Autobahn, Bundes-, Landes-, Kreis- und Gemeindestraße). Gliedert in dieser Arbeit die Hitzeanalyse, da Querschnittsbreite und Fahrbahnanteil innerhalb einer Ebene weitgehend konstant sind.",
+   "formen": [
+    "Baulastebenen?",
+    "Baulastträgers?",
+    "Baulastträgern"
+   ]
   },
   "gefahr": {
    "titel": "Gefahr (Hazard)",
@@ -302,6 +434,9 @@
    "siehe": [
     "gefaehrdungsstufe",
     "ortsgekoppelt"
+   ],
+   "formen": [
+    "Starkregen-Szenari(?:o|os|en)"
    ]
   },
   "hq_szenarien": {
@@ -310,6 +445,10 @@
    "siehe": [
     "hqextrem",
     "uesg"
+   ],
+   "formen": [
+    "HQhäufig",
+    "HQ100"
    ]
   },
   "materielle_anfaelligkeit": {
@@ -321,7 +460,10 @@
     "lst"
    ],
    "glossar": "Materielle Anfälligkeit",
-   "lang": "Empfindlichkeit des Fahrbahnbelags, die die netzwerktopologische Vulnerabilität bei Hitze ergänzt: Sie beschreibt, wie stark dieselbe Temperatur einen Abschnitt je nach Belag schädigt. Wirkt anders als die Verbindungsbedeutung nur bei Hitze und geht als Aufschlag der Bewertungsvarianten ein. Datengrundlage sind die Belagsangaben aus OpenStreetMap."
+   "lang": "Empfindlichkeit des Fahrbahnbelags, die die netzwerktopologische Vulnerabilität bei Hitze ergänzt: Sie beschreibt, wie stark dieselbe Temperatur einen Abschnitt je nach Belag schädigt. Wirkt anders als die Verbindungsbedeutung nur bei Hitze und geht als Aufschlag der Bewertungsvarianten ein. Datengrundlage sind die Belagsangaben aus OpenStreetMap.",
+   "formen": [
+    "materielle[n]? Anfälligkeit"
+   ]
   }
  },
  "gruppen": {
@@ -402,7 +544,8 @@
    "begriffe": [
     "link_importance",
     "demand_nodes",
-    "aktive_kante"
+    "aktive_kante",
+    "ausweichraum"
    ]
   },
   "imp_pct": {
@@ -440,7 +583,8 @@
    "kurz": "Starkregen-Gefährdungsstufe der Kante von H1 (niedrigste) bis H6 (höchste), nach dem H-Schema aus Überflutungstiefe mal Fließgeschwindigkeit. Brücken und Tunnel bilden eine eigene Klasse; Kanten ohne Stufe liegen außerhalb der Abtastung.",
    "begriffe": [
     "gefaehrdungsstufe",
-    "querbauwerk"
+    "querbauwerk",
+    "kritische_kante"
    ]
   },
   "vi_pct": {
@@ -448,7 +592,8 @@
    "begriffe": [
     "verschneidungsindex",
     "bezugsmenge",
-    "oberstes_dezil"
+    "oberstes_dezil",
+    "kritische_kante"
    ]
   },
   "vi_roh": {
@@ -506,7 +651,8 @@
   "h_klasse_fl": {
    "begriffe": [
     "gefaehrdungsstufe",
-    "hqextrem"
+    "hqextrem",
+    "kritische_kante"
    ]
   },
   "h_num_fl": {
@@ -527,7 +673,8 @@
    "begriffe": [
     "verschneidungsindex",
     "hqextrem",
-    "querbauwerk"
+    "querbauwerk",
+    "kritische_kante"
    ]
   },
   "vi_pct_fluvial_voll": {
@@ -593,7 +740,8 @@
    "begriffe": [
     "lst",
     "hitzewellenlage",
-    "komposit"
+    "komposit",
+    "absicherung"
    ]
   },
   "heat_pct": {
@@ -608,34 +756,39 @@
    "begriffe": [
     "verschneidungsindex",
     "lst",
-    "oberstes_dezil"
+    "oberstes_dezil",
+    "absicherung"
    ]
   },
   "vi_pct_heat_v2": {
    "begriffe": [
     "robustheit",
     "materielle_anfaelligkeit",
-    "verschneidungsindex"
+    "verschneidungsindex",
+    "absicherung"
    ]
   },
   "vi_pct_heat_v3": {
    "begriffe": [
     "robustheit",
     "materielle_anfaelligkeit",
-    "verschneidungsindex"
+    "verschneidungsindex",
+    "absicherung"
    ]
   },
   "vi_pct_heat_v4": {
    "begriffe": [
     "robustheit",
     "materielle_anfaelligkeit",
-    "verschneidungsindex"
+    "verschneidungsindex",
+    "absicherung"
    ]
   },
   "robust_n": {
    "begriffe": [
     "robustheit",
-    "top25"
+    "top25",
+    "absicherung"
    ]
   },
   "tcd_mean": {
