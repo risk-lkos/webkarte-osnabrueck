@@ -685,3 +685,51 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
   .hb-kacheln { grid-template-columns: 1fr; }
   .hb-kaertchen { bottom: calc(62vh + 8px); }
 }
+
+/* Schaubild "quellen" (Quellen und Themen). Beim Einbau an docs/css/app.css anhaengen. */
+.qt .qt-flaeche { width: 100%; }
+.qt .qt-svg { display: block; width: 100%; height: auto; cursor: default; touch-action: manipulation; }
+.qt .qt-label { font-family: var(--schrift); font-size: 14px; fill: var(--fg); }
+.qt .qt-zahl { fill: var(--fg2); font-size: 12.5px; }
+.qt .qt-label.qt-klein { font-size: 13px; }
+.qt .qt-label.qt-klein .qt-zahl { font-size: 11.5px; }
+.qt .qt-fett { font-weight: 700; }
+.qt .qt-spalte { font-size: 12.5px; fill: var(--fg2); }
+.qt .qt-zelle { font-family: var(--schrift); font-size: 12px; font-variant-numeric: tabular-nums; }
+.qt .qt-zelle.qt-eng { font-size: 10px; }
+.qt .qt-klick { cursor: pointer; outline: none; }
+.qt .qt-thema:focus .qt-knoten, .qt .qt-thema:hover .qt-knoten { stroke: var(--fg); stroke-width: 2.5; }
+.qt .qt-thema.qt-gewaehlt .qt-knoten { stroke: var(--akzent); stroke-width: 3.5; }
+.qt .qt-quelle:hover circle:last-child { stroke: var(--fg); stroke-width: 2; }
+.qt circle.qt-gewaehlt { stroke: var(--akzent) !important; stroke-width: 3 !important; }
+.qt g.qt-klick:focus text { text-decoration: underline; }
+.qt .qt-schwebt .qt-band { fill-opacity: .08; }
+.qt .qt-schwebt .qt-band.qt-an { fill-opacity: .85; }
+.qt .qt-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 6px 12px 8px; border-top: 1px solid var(--bg3); }
+.qt .qt-gruppen { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.qt .qt-gruppe { display: inline-flex; align-items: center; gap: 5px; }
+.qt .qt-punkt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.qt .qt-punkt.qt-ring { background: var(--bg); border: 1.6px solid var(--fg2); box-sizing: border-box; }
+.qt .qt-q .citation.qt-ungenutzt { color: var(--fg2); font-style: italic; }
+.qt .qt-verlauf { display: inline-block; width: 90px; height: 9px; border-radius: 3px; }
+.qt .qt-tip { position: absolute; z-index: 5; max-width: 280px; pointer-events: none; background: var(--bg); color: var(--fg); border: 1px solid var(--rand);
+  border-radius: 8px; box-shadow: var(--schatten); padding: 6px 9px; font-size: 12.5px; line-height: 1.4; }
+.qt .qt-suche { width: 170px; max-width: 100%; padding: 3px 8px; font-size: 12.5px; }
+.qt .qt-extra { display: inline-flex; align-items: center; gap: 6px; }
+.qt .sbx-zweite { gap: 6px 14px; }
+.qt .qt-unter { margin: 8px 0 2px; font-weight: 600; font-size: 12.5px; color: var(--fg2); }
+.qt .qt-liste { list-style: none; margin: 4px 0 0; padding: 0; max-height: 340px; overflow: auto; columns: 2 260px; column-gap: 14px; }
+.qt .qt-liste li { break-inside: avoid; margin: 0 0 2px; }
+.qt .qt-q { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; background: none; border: 1px solid transparent; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+.qt .qt-q:hover, .qt .qt-q:focus-visible { background: var(--bg2); border-color: var(--rand); }
+.qt .qt-q .citation { flex: 1 1 auto; min-width: 0; color: var(--akzent2); cursor: help; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qt .qt-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+.qt .qt-chip { display: inline-flex; align-items: center; gap: 4px; }
+.qt .qt-chipknopf { padding: 1px 7px; font-size: 12.5px; }
+.qt .qt-abschnitte { margin: 2px 0 0; padding-left: 18px; font-size: 13px; }
+.qt .qt-abschnitte li { margin: 1px 0; }
+.qt .qt-blass { opacity: .45; }
+@media (max-width: 600px) {
+  .qt .qt-liste { columns: 1; }
+  .qt .qt-suche { width: 100%; }
+}

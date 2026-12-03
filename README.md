@@ -222,6 +222,18 @@ beiden live aus den Kartendaten, die Werte je Gewässer aus `schaubilder/rundgan
 die Karte. Das Kapitel „Interviews und Reaktion" nutzt zwei
 Canvas aus dem Vault, `inhaltsanalyse` und `wirkgefuege`.
 
+`quellen` (`schaubilder/quellen.js`, Kapitel „Quellen und Themen" unter „Nachschlagen") zeigt, wie sich die
+Themen der Arbeit über gemeinsam zitierte Quellen überschneiden: Netz (Themen auf dem Kreis, Quellen am
+Schwerpunkt ihrer Themen), Matrix (Anzahl oder Jaccard), Schnittmengen (UpSet) und Sehnendiagramm, mit gemeinsamer
+Auswahl und Filtern (mindestens k Themen, Teil der Arbeit, Suche). Die Daten baut `webkarte_bau/quellen_themen.py`
+im Handbuch-Build: Belege je `{#sec:…}`-Abschnitt aus v10, Themen je Abschnitt aus dem YAML-Block in
+`Webkarte_Handbuch/_Themenzuordnung.md`, Vollangaben per citeproc (sie gehen auch in `literatur.json`, damit das
+Beleg-Popup jede Quelle kennt). Dazu kommen im Masterarbeits-Ordner abgelegte, aber nicht zitierte Paper mit klar
+lesbarem Datei- oder Ordnernamen. Ihr Thema ergibt sich aus dem Ablageordner (`vault.ablage`), aus dem Kapitel
+eines früheren Stands (`Literaturverweise.md`) oder aus `zusatz`. Sie erscheinen als Ringe, „Quellen" blendet
+sie ein und aus (Angabe `bestand`). Kennzahlen, nicht zugeordnete Abschnitte und ausgelassene Dateien stehen in
+`_Pruefbericht_Quellen.md` im Vault. Eine eigenständige Vorschau liegt in `../webkarte_module/quellen_themen`.
+
 Kartenangaben im Handbuch kennen dafür zwei weitere Schlüssel: `menge: {spalte: wert}` blendet nur
 Kanten ein, die alle Bedingungen erfüllen (fehlende Werte zählen als 0), `klassen: [..]` zeigt nur
 diese Klassen einer kategorialen Variable. Beides verschwindet mit der nächsten Folie oder sobald

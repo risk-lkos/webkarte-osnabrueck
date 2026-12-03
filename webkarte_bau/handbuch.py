@@ -42,6 +42,8 @@ from pathlib import Path
 import yaml
 from bs4 import BeautifulSoup
 
+from . import quellen_themen
+
 HIER = Path(__file__).resolve().parents[1]
 DOCS = HIER / "docs"
 ZIEL = DOCS / "data" / "handbuch"
@@ -63,7 +65,8 @@ SCHAUBILD_TYPEN = {"canvas": None, "balltal": None, "simpson": "simpson", "dijks
                    "perzentil": None, "verschneidung": None, "hschema": "hschema", "komposit": "komposit",
                    "belastungsprofil": None, "rechenweg": None, "trichter": None, "failsafe": None,
                    "leistungskurve": None, "compound": None, "abtastung": None, "netzform": None,
-                   "risikomatrix": None, "stufenfolge": "simpson", "rundgang": "rundgang"}
+                   "risikomatrix": None, "stufenfolge": "simpson", "rundgang": "rundgang",
+                   "quellen": "quellen_themen"}
 SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "mittel"},
                   "hschema": {"pluvial", "fluvial"}, "komposit": {"stapel", "puffer"},
                   "verschneidung": {"pluvial", "fluvial", "hitze", "compound_hitze"},
@@ -76,7 +79,11 @@ SCHAUBILD_MODI = {"dijkstra": {"saum", "vereinfachen", "dijkstra", "sperren", "m
                   "risikomatrix": {"matrix", "strategien", "konditional"},
                   "stufenfolge": {"ar4", "srex", "ar5", "luecken", "simpson"},
                   "simpson": {"bluete", "wechsel"},
-                  "rundgang": {"achsen", "versiegelung", "gewaesser"}}
+                  "rundgang": {"achsen", "versiegelung", "gewaesser"},
+                  "quellen": {"netz", "matrix", "upset", "sehnen"}}
+# Quellen und Themen: Zuordnung (YAML-Block) und eigener Pruefbericht im Vault, siehe quellen_themen.py
+THEMENZUORDNUNG = HB_MD / "_Themenzuordnung.md"
+QUELLEN_BERICHT = HB_MD / "_Pruefbericht_Quellen.md"
 # Rechenweg je Kante: Index = Perzentilrang Verbindungsbedeutung x Perzentilrang Gefahr (Datei, Spalten)
 RECHENWEG = {
     "Starkregen": ("attr_pluvial.json", "imp_pct_pluvial", "attr_pluvial.json", "dv_pct", "vi_pct"),
@@ -692,6 +699,19 @@ def bauen() -> dict:
     schaubilder, sb_literatur = schaubilder_bauen(kontext, warnungen, stil, begriff_treffer, anonym_treffer, abgleich, anonym)
     for key, eintrag in sb_literatur.items():
         literatur.setdefault(key, eintrag)
+    # Quellen und Themen: erst nach schaubilder_bauen schreiben, dessen Aufraeumen loescht sonst die JSON-Datei
+    try:
+        qt = quellen_themen.bauen(THEMENZUORDNUNG, SCHAUBILD_ZIEL, QUELLEN_BERICHT)
+    except Exception as e:                                                   # Zuordnung kaputt: melden, weiterbauen
+        qt = None
+        warnungen.append(f"Quellen und Themen: nicht gebaut ({e})")
+    if qt:
+        schaubilder["quellen_themen"] = {"titel": "Quellen und Themen", "daten": True}
+        for key, eintrag in qt["literatur"].items():
+            literatur.setdefault(key, eintrag)
+        warnungen += [f"Quellen und Themen: {w}" for w in qt["warnungen"]]
+        qt_text = (SCHAUBILD_ZIEL / "quellen_themen.json").read_text(encoding="utf-8").lower()
+        anonym_treffer += [f"schaubilder/quellen_themen.json: „{t}“" for t in anonym if t.lower() in qt_text]
     for k in aus_kapitel:
         for f in k["folien"]:
             sb = f.get("schaubild")
