@@ -32,7 +32,8 @@
     "cut_link",
     "redundanz",
     "site_exposure",
-    "ausweichraum"
+    "ausweichraum",
+    "dijkstra"
    ],
    "lang": "Netzwerktopologisches Vulnerabilitätsmaß nach Jenelius et al. (2006): der durchschnittliche Reisezeitanstieg je Quell-Ziel-Paar in Sekunden, der entsteht, wenn eine Kante gesperrt und die kürzesten Wege mit dem Dijkstra-Algorithmus neu berechnet werden. Bündelt die nicht getrennt messbaren Treiber fehlende Redundanz und Umwegkosten (V1) sowie Bündelung kürzester Wege auf Engpasskanten (V3). Vgl. Standortbetroffenheit.",
    "formen": [
@@ -73,7 +74,8 @@
    "siehe": [
     "link_importance",
     "redundanz",
-    "ausweichraum"
+    "ausweichraum",
+    "kritische_infrastruktur"
    ],
    "lang": "Verbindung, deren Sperrung Teile des Netzes vollständig vom Rest trennt, sodass keine Ausweichroute mehr besteht (Jenelius und Mattsson 2015).",
    "formen": [
@@ -86,7 +88,8 @@
    "kurz": "Verfügbarkeit von mehr als einer Route zwischen zwei Orten. Fehlt sie, steigt die Verbindungsbedeutung der verbleibenden Kante.",
    "siehe": [
     "link_importance",
-    "cut_link"
+    "cut_link",
+    "konnektivitaet"
    ],
    "lang": "Verfügbarkeit von mehr als einem Weg zwischen zwei Netzwerkknoten. Aktive Redundanz verteilt den Verkehr bereits im Alltagsbetrieb auf mehrere Routen, passive Redundanz wird erst im Störungsfall aktiviert (Snelder et al. 2012; Rivera-Royero et al. 2022). In dieser Arbeit gemeinsam mit den Umwegkosten als Verwundbarkeitstreiber V1 erfasst."
   },
@@ -464,6 +467,135 @@
    "formen": [
     "materielle[n]? Anfälligkeit"
    ]
+  },
+  "konnektivitaet": {
+   "titel": "Konnektivität (Connectivity)",
+   "kurz": "Konnektivität beschreibt, wie dicht und vielfältig die Knoten eines Netzes miteinander verbunden sind. In der Ordnung der Road Network Performance nach Rivera-Royero et al. (2022) gehört sie zu den topologischen Konzepten, die allein aus der Struktur des Netzes bewertet werden, ohne Verkehr oder Gefahr. Hohe Konnektivität heißt viele Kreuzungen mit mehreren Anschlüssen und wenige Sackgassen, wie im städtischen Raster. Sie schafft Alternativrouten und damit Redundanz. Das Netz im Landkreis ist schwächer verknüpft: Innerhalb der Kreisgrenze sind 22,7 % der Knoten Sackgassen, mehr als der US-Median von 21 %, der mittlere Knotengrad liegt bei 2,59. Die Arbeit misst Konnektivität nicht als eigene Größe. Ihre Folgen zeigen sich in der Verbindungsbedeutung, die dort hoch ist, wo Alternativrouten fehlen.",
+   "siehe": [
+    "redundanz",
+    "link_importance",
+    "umwegigkeit"
+   ],
+   "glossar": "Konnektivität (Connectivity)",
+   "formen": [
+    "Konnektivität"
+   ],
+   "lang": "RNP-Konzept der topologischen Menge, dessen Bewertung ausschließlich auf der Netzwerkstruktur basiert (Rivera-Royero et al. 2022)."
+  },
+  "stoerungsregime": {
+   "titel": "Störungsregime",
+   "kurz": "Ein Störungsregime ist das typische Muster, in dem Störungen ein System treffen: wie oft, wie stark und wie lange. Ein System ist an sein Regime angepasst, ein Auwald etwa an regelmäßige Überflutung (Folke et al. 2004). Ändert sich das Regime, weil Störungen unterdrückt werden oder neue hinzukommen, kann die Resilienz sinken. Folke et al. zeigen, dass gerade das Unterdrücken von Schwankungen und kleinen Störungen Systeme langfristig anfälliger macht. Die Arbeit leitet daraus eine Begründung für das Safe-to-Fail-Prinzip ab, das begrenztes, beherrschbares Versagen zulässt, statt jedes Versagen ausschließen zu wollen. Für Straßen verschiebt der Klimawandel das Störungsregime, wenn Starkregen, Hochwasser und Hitze häufiger und stärker auftreten als in der Zeit, für die sie gebaut wurden.",
+   "siehe": [
+    "inhaerente_resilienz"
+   ],
+   "glossar": "Störungsregime",
+   "formen": [
+    "Störungsregime[ns]?"
+   ],
+   "lang": "Die charakteristischen Muster von Häufigkeit, Intensität und Dauer natürlicher Störungsereignisse, an die ein System angepasst ist (Folke et al. 2004)."
+  },
+  "umwegigkeit": {
+   "titel": "Umwegigkeit (Circuity)",
+   "kurz": "Die Umwegigkeit ist das Verhältnis der tatsächlichen Streckenlänge zur Luftlinie zwischen zwei Punkten. Ein Wert von 1 hieße, dass jede Straße schnurgerade verläuft, höhere Werte bedeuten krummere Wege. Boeing (2020) ermittelt für US-amerikanische Metropolregionen im Median 1,076. Im Landkreis Osnabrück liegt sie innerhalb der Kreisgrenze bei 1,0607, im gesamten Analysebestand mit Ausweichraum bei 1,0457. Das Netz ist also nicht besonders umwegig. Sein ländlicher Charakter zeigt sich eher im fehlenden Raster und im hohen Anteil an Sackgassen. Die Umwegigkeit beschreibt das Netz im Normalbetrieb. Wie groß ein Umweg bei einer Sperrung wird, misst dagegen die Verbindungsbedeutung.",
+   "siehe": [
+    "konnektivitaet",
+    "link_importance"
+   ],
+   "glossar": "Umwegigkeit (Circuity)",
+   "formen": [
+    "Umwegigkeit"
+   ],
+   "lang": "Verhältnis der Streckenlänge zur Luftlinie; Kenngröße zur Beschreibung von Straßennetzen, für US-amerikanische Metropolregionen im Median 1,076 (Boeing 2020)."
+  },
+  "inhaerente_resilienz": {
+   "titel": "Inhärente Resilienz",
+   "kurz": "Inhärente Resilienz ist die Widerstandsfähigkeit, die ein System schon im Normalzustand besitzt, weil es so gebaut ist, wie es ist (Zhou et al. 2010). Bei einem Straßennetz gehören dazu vor allem seine Struktur, also Ausweichrouten, Maschenweite und Ausbau der Straßen. Ihr Gegenstück ist die adaptive Resilienz, die erst während und nach einem Ereignis aus den eingesetzten Ressourcen und Maßnahmen entsteht, etwa aus Umleitungen, Einsatzplänen und dem, was Behörden aus früheren Ereignissen gelernt haben. Adaptive Resilienz kann wachsen, aber auch wieder verloren gehen, wenn das institutionelle Gedächtnis verblasst. In der Arbeit entspricht die GIS-Analyse mit der Verbindungsbedeutung eher der inhärenten Seite, die Interviews zur Reaktion der Institutionen eher der adaptiven.",
+   "siehe": [
+    "hazard_affected_bodies",
+    "stoerungsregime"
+   ],
+   "glossar": "Inhärente Resilienz",
+   "formen": [
+    "inhärente[nr]? Resilienz"
+   ],
+   "lang": "Die unter normalen Umständen vorliegende Widerstandsfähigkeit eines Systems, die sich aus seinen strukturellen Eigenschaften ergibt. Vgl. Adaptive Resilienz (Zhou et al. 2010)."
+  },
+  "hazard_affected_bodies": {
+   "titel": "Hazard-Affected Bodies",
+   "kurz": "Hazard-affected bodies sind die von einer Gefahr betroffenen Einheiten, also Menschen, Gebäude, Infrastrukturen, Betriebe oder Ökosysteme. Im DRLRL-Modell von Zhou et al. (2010) bilden ihre ökonomischen, institutionellen, sozialen und ökologischen Eigenschaften eine von drei Dimensionen der Katastrophenresilienz. Die beiden anderen sind die Zeit vor, während und nach einem Ereignis und der Raum mit seinen Maßstabsebenen von der Gemeinde bis zum Staat. Zhou et al. folgern daraus, dass Resilienz geographischer Natur ist und von den Gegebenheiten eines Ortes abhängt. In der Arbeit ist die betroffene Einheit die einzelne Kante des Straßennetzes, deren Lage, Bedeutung und Bauweise zusammen bestimmen, wie stark eine Gefahr auf sie wirkt.",
+   "siehe": [
+    "inhaerente_resilienz",
+    "betroffenheit"
+   ],
+   "glossar": "Hazard-Affected Bodies",
+   "formen": [
+    "hazard-affected bodies"
+   ],
+   "lang": "Von Gefahren betroffene Einheiten, deren ökonomische, institutionelle, soziale und ökologische Attribute im DRLRL-Modell eine der drei Dimensionen der Katastrophenresilienz bilden (Zhou et al. 2010)."
+  },
+  "verbindungszuverlaessigkeit": {
+   "titel": "Verbindungszuverlässigkeit (Connectivity Reliability)",
+   "kurz": "Verbindungszuverlässigkeit ist die Wahrscheinlichkeit, ein gewähltes Ziel überhaupt zu erreichen (Berdica 2002, Rivera-Royero et al. 2022). Sie ist einer von drei Zuverlässigkeitsbegriffen der Road Network Performance, neben der Reisezeit- und der Kapazitätszuverlässigkeit. Für diese Arbeit ist sie der maßgebliche Rahmen. Aus ihr folgt die binäre Zustandsannahme: Eine Verbindung ist entweder befahrbar oder gesperrt, Zwischenzustände wie langsames Fahren durch flaches Wasser kommen nicht vor. Das passt zu Extremereignissen, bei denen Straßen tatsächlich unpassierbar werden, etwa wenn sie überflutet sind oder eine Brücke einstürzt. Die Verbindungsbedeutung baut darauf auf, indem sie jede Kante einmal vollständig sperrt und den Umweg misst.",
+   "siehe": [
+    "reisezeitzuverlaessigkeit",
+    "link_importance"
+   ],
+   "glossar": "Verbindungszuverlässigkeit (Connectivity Reliability, CR)",
+   "formen": [
+    "Verbindungszuverlässigkeit",
+    "connectivity reliability"
+   ],
+   "lang": "Die Wahrscheinlichkeit, ein gewähltes Ziel überhaupt zu erreichen. Maßgeblicher Zuverlässigkeitsbegriff dieser Arbeit, da aus ihr die binäre Zustandsannahme folgt (Berdica 2002; Rivera-Royero et al. 2022)."
+  },
+  "reisezeitzuverlaessigkeit": {
+   "titel": "Reisezeitzuverlässigkeit (Travel Time Reliability)",
+   "kurz": "Reisezeitzuverlässigkeit ist die Wahrscheinlichkeit, ein Ziel innerhalb einer gegebenen Zeit zu erreichen (Berdica 2002, Rivera-Royero et al. 2022). Sie fragt nicht, ob eine Fahrt möglich ist, sondern ob sie rechtzeitig gelingt, und bildet damit Staus, Baustellen und schwankende Auslastung im Alltag ab. Sie ist einer von drei Zuverlässigkeitsbegriffen der Road Network Performance, neben der Verbindungs- und der Kapazitätszuverlässigkeit. In der Arbeit spielt sie keine Rolle, weil alltägliche Auslastungsschwankungen nicht Gegenstand sind. Untersucht wird der vollständige Ausfall einer Kante durch ein Extremereignis, also die Verbindungszuverlässigkeit.",
+   "siehe": [
+    "verbindungszuverlaessigkeit"
+   ],
+   "glossar": "Reisezeitzuverlässigkeit (Travel Time Reliability, TTR)",
+   "formen": [
+    "Reisezeitzuverlässigkeit",
+    "travel time reliability"
+   ],
+   "lang": "Die Wahrscheinlichkeit, ein Ziel innerhalb einer gegebenen Zeit zu erreichen. Spielt in dieser Arbeit keine Rolle, da alltägliche Auslastungsschwankungen nicht Gegenstand sind (Berdica 2002; Rivera-Royero et al. 2022)."
+  },
+  "lock_in": {
+   "titel": "Lock-in",
+   "kurz": "Ein Lock-in ist eine Festlegung, die spätere Anpassungen erschwert, weil frühere Entscheidungen, Bauwerke oder Verfahren den Weg vorgeben. Ein Wiederaufbau, der nach einem Schaden lediglich den vorherigen Zustand herstellt, kann solche Lock-ins verfestigen (Bottero et al. 2026). Simpson et al. (2025) zählen die Vermeidung von Lock-in und Fehlanpassung zu den fünf Ermöglichern wirksamer Anpassung. Die Interviews der Arbeit zeigen beide Formen. Der Straßenbaulastträger stellt nach Schäden den Ausgangszustand wieder her, und beim bürokratischen Lock-in bleiben vorhandene Fördermittel wegen des Abrechnungsaufwands ohne vorausschauende Wirkung. Die Diskussion folgert, dass von den fünf Ermöglichern dieser am deutlichsten verletzt ist.",
+   "siehe": [],
+   "glossar": "Lock-in",
+   "formen": [
+    "Lock-ins?"
+   ],
+   "lang": "Strukturelle Festlegung, die spätere Anpassungen erschwert. Ein Wiederaufbau, der lediglich den vorherigen Zustand herstellt, kann solche Lock-ins verfestigen (Bottero et al. 2026; Simpson et al. 2025). Vgl. Fehlanpassung."
+  },
+  "dijkstra": {
+   "titel": "Dijkstra-Algorithmus",
+   "kurz": "Der Dijkstra-Algorithmus findet in einem Netz mit gewichteten Kanten die kürzesten Wege von einem Startpunkt zu allen anderen Punkten (Dijkstra 1959). Er arbeitet sich vom Start aus nach außen vor und legt immer den Knoten fest, der gerade am schnellsten erreichbar ist. In der Arbeit sind die Gewichte Reisezeiten. Für die Verbindungsbedeutung wird jede Kante im Landkreis einmal gesperrt, und der Algorithmus berechnet die kürzesten Reisezeiten zwischen den betroffenen Gemeindezentren neu. Der Anstieg der Reisezeit gegenüber dem ungestörten Netz, gemittelt über alle relevanten Paare, ist die Verbindungsbedeutung der Kante. Im Handbuch zeigt die Folie „Kürzeste Wege mit Dijkstra“ (Kapitel Verbindungsbedeutung) den Ablauf Schritt für Schritt.",
+   "siehe": [
+    "link_importance",
+    "demand_nodes",
+    "ausweichraum"
+   ],
+   "glossar": "Dijkstra-Algorithmus",
+   "formen": [
+    "Dijkstra-Algorithmus"
+   ],
+   "lang": "Algorithmus zur Berechnung der kürzesten Wege von einem Startknoten zu allen anderen Knoten eines gewichteten Graphen. Dient in dieser Arbeit der Neuberechnung der kürzesten Reisezeiten nach jeder Kantensperrung (Dijkstra 1959)."
+  },
+  "kritische_infrastruktur": {
+   "titel": "Kritische Infrastruktur",
+   "kurz": "Kritische Infrastrukturen sind Anlagen und Netze, ohne die eine Gesellschaft nicht funktioniert, etwa Energie, Wasser, Kommunikation und Verkehr. Fällt ein Teil aus, reichen die Schäden weit über den betroffenen Bereich hinaus (Liu et al. 2022). Straßennetze sind räumliche Netze: Dicht vernetzte Ortsnetze sind über wenige überörtliche Straßen verbunden. Diese Verbindungen sind für das ganze System besonders wichtig, denn ihr Ausfall kann ganze Teile isolieren und Folgeausfälle auslösen. Im ländlichen Landkreis entsprechen die Gemeinden solchen Modulen und die Bundes- und Landesstraßen ihren Verbindungen. Zudem hängen Infrastrukturen voneinander ab, etwa Rettungsdienst und Versorgung vom Straßennetz. Diese Abhängigkeiten untersucht die Arbeit nicht.",
+   "siehe": [
+    "cut_link",
+    "link_importance"
+   ],
+   "glossar": "Kritische Infrastruktur",
+   "formen": [
+    "kritische[rn]? Infrastruktur(?:en)?"
+   ],
+   "lang": "Infrastrukturen, die das Rückgrat moderner Gesellschaften bilden; ein partieller oder vollständiger Funktionsverlust zieht großflächige Schäden nach sich, die weit über den unmittelbar betroffenen Sektor hinausreichen (Liu et al. 2022)."
   }
  },
  "gruppen": {

@@ -39,7 +39,9 @@
       const mx = CX + Math.cos(w) * blattR, my = CY + Math.sin(w) * blattR;
       const g = s('g', { class: 'sbx-blatt', tabindex: 0, role: 'button', 'aria-label': det.name });
       g.appendChild(s('ellipse', { cx: mx, cy: my, rx: 128, ry: 98, transform: `rotate(${grad} ${mx} ${my})`, fill: c, 'fill-opacity': 0.2, stroke: c, 'stroke-width': 2.5 }));
-      const tx = CX + Math.cos(w) * 72, ty = CY + Math.sin(w) * 72 + 5;
+      // Name auf halbem Weg zwischen Mittelkreis (r 46) und den Treibern (ab r 147): bei 72 lagen die waagerechten
+      // Namen (Exposition, Reaktion) halb unter dem Kreis "Risiko", Verwundbarkeit stiess unten an ihn
+      const tx = CX + Math.cos(w) * 100, ty = CY + Math.sin(w) * 100 + 6;
       g.appendChild(s('text', { x: tx, y: ty, 'text-anchor': 'middle', class: 'sbx-blatt-name' }, det.name));
       g.addEventListener('click', ev => { ev.stopPropagation(); waehlen(det.id, null); });
       g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); waehlen(det.id, null); } });
