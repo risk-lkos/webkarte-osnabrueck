@@ -10,6 +10,8 @@ WK.karte = (() => {
   };
   // 'top_marker' = Punktmarker der Top-N-Kanten (Layer aus filter.js); gleiche ids wie die Kanten, daher klick- und hoverbar
   const LAYER_DATEN = ['top_marker', 'daten', 'kontext_netz'];
+  // Breiten der Auswahl (vor dem Zoomfaktor), deutlich ueber den Datenlinien (bis etwa 3)
+  const AUSWAHL_BREITE = 4.5, AUSWAHL_HALO = 9;
 
   function erzeugen(container) {
     const meta = WK.daten.meta;
@@ -61,10 +63,11 @@ WK.karte = (() => {
       paint: { 'line-color': '#000', 'line-width': 1 } });
     map.addLayer({ id: 'pins', type: 'line', source: 'kanten', layout: rund, filter: ['==', ['id'], -1],
       paint: { 'line-color': '#1b9e77', 'line-width': WK.stil.mitZoom(3.2), 'line-dasharray': [2, 1.5] } });
+    // Gewaehlte Kante: breiter weisser Halo, darauf die Kante breiter in ihrer eigenen Datenfarbe (auswahlFarbe)
     map.addLayer({ id: 'auswahl_halo', type: 'line', source: 'kanten', layout: rund, filter: ['==', ['id'], -1],
-      paint: { 'line-color': WK.stil.kontext('halo'), 'line-width': WK.stil.mitZoom(7), 'line-opacity': 0.9 } });
+      paint: { 'line-color': WK.stil.kontext('halo'), 'line-width': WK.stil.mitZoom(AUSWAHL_HALO), 'line-opacity': 0.95 } });
     map.addLayer({ id: 'auswahl', type: 'line', source: 'kanten', layout: rund, filter: ['==', ['id'], -1],
-      paint: { 'line-color': WK.stil.kontext('auswahl'), 'line-width': WK.stil.mitZoom(3) } });
+      paint: { 'line-color': WK.stil.kontext('auswahl'), 'line-width': WK.stil.mitZoom(AUSWAHL_BREITE) } });
     map.addLayer({ id: 'nachbarn', type: 'line', source: 'kanten', layout: rund, filter: ['==', ['id'], -1],
       paint: { 'line-color': WK.stil.kontext('warm'), 'line-width': WK.stil.mitZoom(2.2), 'line-opacity': 0.7, 'line-dasharray': [1, 1.2] } });
     map.addLayer({ id: 'wert_labels', type: 'symbol', source: 'kanten', minzoom: WK.config.karte.labelsAbZoom, filter: ['==', ['id'], -1],
@@ -96,8 +99,26 @@ WK.karte = (() => {
     map.setLayoutProperty('wert_labels', 'text-field', feld);
     map.setFilter('wert_labels', basisFilter());
     map.setLayoutProperty('wert_labels', 'visibility', S.labels ? 'visible' : 'none');
+    auswahlStil();
     WK.bus.emit('variable', { variable: v, meta: m, skala: S.skala, preset: S.preset, lw: S.lwVorgabe });
     sichtbarZaehlen();
+  }
+  // Farbe der gewaehlten Kante: ihre aktuelle Datenfarbe (Wert der aktiven Variablen im aktiven Schema), wie in der
+  // Detailkarte. So verwechselt man die Auswahl nicht mit einer Datenfarbe, Breite und weisser Halo markieren sie.
+  // Ohne Wert (oder 0 bei ">0"-Variablen) das Kontextgrau, ohne Variable (nur Netz) die Auswahlfarbe des Schemas.
+  function auswahlFarbe() {
+    const grau = WK.stil.kontext('grau');
+    if (!S.variable || !S.skala) return WK.stil.kontext('auswahl');
+    const fe = S.auswahl === null || S.auswahl === undefined ? null : WK.daten.feature(S.auswahl);
+    if (!fe) return grau;
+    const m = S.meta || {}, w = fe.properties[S.variable];
+    if (w === undefined || w === null) return grau;
+    if (m.typ !== 'kategorial' && m.gt0 && !(w > 0)) return grau;
+    return WK.stil.farbe(S.variable, w, S.skala, m) || grau;
+  }
+  function auswahlStil() {
+    if (!S.bereit || !S.map.getLayer('auswahl')) return;
+    S.map.setPaintProperty('auswahl', 'line-color', auswahlFarbe());
   }
   function setVariable(variable, opts) {
     opts = opts || {};
@@ -144,8 +165,10 @@ WK.karte = (() => {
     if (!S.bereit) return;
     const map = S.map;
     map.setPaintProperty('hintergrund', 'background-color', WK.stil.kontext('hintergrund'));
-    map.setPaintProperty('auswahl', 'line-color', WK.stil.kontext('auswahl'));
     map.setPaintProperty('auswahl_halo', 'line-color', WK.stil.kontext('halo'));
+    map.setPaintProperty('auswahl_halo', 'line-width', WK.stil.mitZoom(AUSWAHL_HALO));
+    map.setPaintProperty('auswahl', 'line-width', WK.stil.mitZoom(AUSWAHL_BREITE));
+    auswahlStil();
     if (map.getLayer('lk_grenze')) map.setPaintProperty('lk_grenze', 'line-color', WK.stil.kontext('umriss'));
     setKontext(S.kontext, S.kontextLw, S.kontextLabel, true);
     if (S.variable) skalaNeu();
@@ -268,6 +291,7 @@ WK.karte = (() => {
     S.auswahl = id;
     const f = ['==', ['id'], id === null || id === undefined ? -1 : id];
     S.map.setFilter('auswahl_halo', f); S.map.setFilter('auswahl', f);
+    auswahlStil();
     S.map.setFilter('nachbarn', ['==', ['id'], -1]);
     WK.bus.emit('auswahl', id, opts);
   }
@@ -329,7 +353,7 @@ WK.karte = (() => {
     S, erzeugen, setVariable, setModus, setFilter, setKategorieAus, kategorieAus, setLabels, setKontext, setPreset, setLeer, waehlen,
     nachbarnZeigen, pinsSetzen, fokus, fitLK, zustand, ansicht, bboxAnsicht, praedikat, sichtbareIndizes, skalaNeu, anwenden, basisFilter,
     messen, messLeeren, get messAn() { return S.mess.an; },
-    setArbeitsansicht, get arbeitsansicht() { return S.arbeitsansicht; },
+    setArbeitsansicht, get arbeitsansicht() { return S.arbeitsansicht; }, auswahlFarbe,
     get map() { return S.map; }, get variable() { return S.variable; }, get meta() { return S.meta; }, get skala() { return S.skala; },
     get preset() { return S.preset; }, get auswahl() { return S.auswahl; }, get modus() { return S.modus; }, get kontext() { return S.kontext; },
     get kontextLabel() { return S.kontextLabel; }, get lwVorgabe() { return S.lwVorgabe; }, get bereit() { return S.bereit; }, get labels() { return S.labels; },

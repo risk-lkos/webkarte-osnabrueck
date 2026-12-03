@@ -47,7 +47,7 @@ WK.exportSvg = (() => {
     const lk = WK.daten.S.kontextCache.get('lk_grenze');
     if (lk && lk.then === undefined) teile.push(`<path id="landkreis" d="${lk.features.map(f => polyPfade(f.geometry, proj, tol, nd)).join(' ')}" fill="none" stroke="${WK.stil.kontext('umriss')}" stroke-width="${(1.2 * Math.max(0.8, zf * 0.7)).toFixed(2)}"/>`);
     // Auswahl
-    if (K.auswahl !== null) { const fe = WK.daten.feature(K.auswahl); if (fe) { const d = pfad(fe.geometry.coordinates, proj, 0, nd); teile.push(`<path d="${d}" fill="none" stroke="${WK.stil.kontext('halo')}" stroke-width="${(7 * zf).toFixed(2)}" stroke-linecap="round"/><path id="auswahl" d="${d}" fill="none" stroke="${WK.stil.kontext('auswahl')}" stroke-width="${(3 * zf).toFixed(2)}" stroke-linecap="round"/>`); } }
+    if (K.auswahl !== null) { const fe = WK.daten.feature(K.auswahl); if (fe) { const d = pfad(fe.geometry.coordinates, proj, 0, nd); teile.push(`<path d="${d}" fill="none" stroke="${WK.stil.kontext('halo')}" stroke-width="${(9 * zf).toFixed(2)}" stroke-linecap="round"/><path id="auswahl" d="${d}" fill="none" stroke="${K.auswahlFarbe ? K.auswahlFarbe() : WK.stil.kontext('auswahl')}" stroke-width="${(4.5 * zf).toFixed(2)}" stroke-linecap="round"/>`); } }
     teile.push('</g>');
     // Legende
     if (o.legende !== false) {

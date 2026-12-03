@@ -43,9 +43,10 @@ zeigt sie keinen Kartenhintergrund („weiß"), alles andere funktioniert.
 
 Presets „Karten der Arbeit" stellen die Abbildungen nach; mit gesetztem Häkchen auch weißer
 Hintergrund, Landkreis-Ausschnitt und Farbschema „Arbeit". Regler „Linienstärke" zeichnet alle
-Kanten dicker (wirkt auch in Detailkarte und Exporten). Die Detailkarte zeichnet die gewählte Kante
-breiter mit weißem Rand, aber in ihrer aktuellen Datenfarbe (ohne Wert grau), damit der Farbwert
-ablesbar bleibt. „Top 25" neben jeder Gefahrengruppe zeigt
+Kanten dicker (wirkt auch in Detailkarte und Exporten). Hauptkarte und Detailkarte zeichnen die
+gewählte Kante breiter mit weißem Rand, aber in ihrer aktuellen Datenfarbe (ohne Wert grau, ohne
+Variable in der Auswahlfarbe des Schemas), damit der Farbwert ablesbar bleibt und die Auswahl nicht
+mit einer Datenfarbe verwechselt wird (`auswahlFarbe` in `docs/js/karte.js`, auch im SVG-Export). „Top 25" neben jeder Gefahrengruppe zeigt
 die 25 Kanten mit den höchsten Indexwerten (Filter „nur Top N"). Die Knöpfe A, B, L, K und Gem.
 darunter zeigen die Top 25 innerhalb einer Baulastebene (Autobahn, Bundes-, Landes-, Kreis-,
 Gemeindestraße), gereiht nach dem globalen Index wie im AP7-Vermerk der Arbeit; im Filter lässt
