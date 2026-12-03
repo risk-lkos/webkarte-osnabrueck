@@ -125,7 +125,7 @@
   },
   "robustheit": {
    "titel": "Robustheitskern und Bewertungsvarianten",
-   "kurz": "Robustheit meint die Stabilität der Rangfolge unter alternativen methodischen Setzungen. Für den thermischen Verschneidungsindex gibt es vier Bewertungsvarianten. Die 23 Kanten, die in allen vier unter den Top 25 bleiben, bilden den thermischen Robustheitskern.",
+   "kurz": "Der Robustheitskern umfasst die Kanten, deren Spitzenplatz im thermischen Verschneidungsindex nicht an einer einzelnen methodischen Entscheidung hängt. Dafür rechnet die Arbeit den Index in vier Bewertungsvarianten: der Basisvariante und drei Varianten, in denen Kanten mit Betondecke, unbeschattete Kanten oder beide Gruppen einen Aufschlag von 25 % auf den Gefahrenrang erhalten. Zum Kern gehört jede Kante, die in allen vier Varianten unter den Top 25 bleibt. Das trifft auf 23 Kanten zu. Heraus fallen nur die beiden Abschnitte der B 402 an der Haselünner Straße, sobald die Beschattung gewichtet wird. Alle Kanten des Kerns sind asphaltiert und unbeschattet, die meisten liegen an der B 214, der L 74, der B 51 und der L 85. Die Variable „Variantenrobustheit“ zählt je Kante, in wie vielen Varianten sie unter den Top 25 liegt. Der Kern sind die Kanten mit dem Wert 4. Den Wert 2 haben die beiden Abschnitte der B 402 und zwei Kanten, die erst mit gewichteter Beschattung in die Top 25 aufrücken (B 218 Hauptstraße, B 214 Lingener Straße). In der Literatur heißt dieses Prinzip ranking robustness (Foster et al. 2013).",
    "siehe": [
     "top25"
    ],
