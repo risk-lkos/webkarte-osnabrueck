@@ -142,7 +142,9 @@
     const kanteFinden = (netz, text) => { if (!text) return null; const [a, b] = String(text).split('-'); const e = netz.kanten.find(k => (k.a === a && k.b === b) || (k.a === b && k.b === a)); return e ? e.id : null; };
 
     // ------------------------------------------------------------ Leisten
-    const modi = X.gruppe(MODI, m => { stop(); S.modus = m; S.schritt = 0; S.vSchritt = 0; leisteZwei(); neu(); });
+    const spielKnoepfe = new Set();                          // Abspielknoepfe der zweiten Leiste, siehe spielKnopf()
+    const laeuft = () => !!(S.lauf || S.alleLauf);
+    const modi =X.gruppe(MODI, m => { stop(); S.modus = m; S.schritt = 0; S.vSchritt = 0; leisteZwei(); neu(); });
     R.leiste.appendChild(modi.el);
     modi.setzen(S.modus);
     const nameZentrum = id => `${id}${kn.get(id).imKreis ? '' : ' (Nachbarkreis)'}`;
@@ -155,7 +157,7 @@
         g.setzen(S.variante); R.zweite.appendChild(g.el);
       } else if (S.modus === 'vereinfachen') {
         R.zweite.appendChild(knopf('‹', 'Schritt zurück', () => { stop(); S.vSchritt = Math.max(0, S.vSchritt - 1); neu(); }));
-        R.zweite.appendChild(knopf('▶ Abspielen', 'Alle Schritte nacheinander', () => abspielen(vereinfachSchritte().length, () => S.vSchritt, v => { S.vSchritt = v; })));
+        R.zweite.appendChild(spielKnopf('▶ Abspielen', 'Alle Schritte nacheinander, ein zweiter Klick hält an', () => abspielen(vereinfachSchritte().length, () => S.vSchritt, v => { S.vSchritt = v; })));
         R.zweite.appendChild(knopf('›', 'Nächster Schritt', () => { stop(); S.vSchritt = Math.min(vereinfachSchritte().length - 1, S.vSchritt + 1); neu(); }));
         R.zweite.appendChild(U.el('span', { class: 'sb-zaehler klein', 'data-zaehler': '' }));
       } else {
@@ -164,12 +166,12 @@
         if (S.modus !== 'mittel') { R.zweite.appendChild(st.el); R.zweite.appendChild(zi.el); }
         if (S.modus === 'dijkstra') {
           R.zweite.appendChild(knopf('‹', 'Schritt zurück', () => { stop(); S.schritt = Math.max(0, S.schritt - 1); neu(); }));
-          R.zweite.appendChild(knopf('▶ Abspielen', 'Alle Schritte nacheinander', () => abspielen(dSchritte().length, () => S.schritt, v => { S.schritt = v; })));
+          R.zweite.appendChild(spielKnopf('▶ Abspielen', 'Alle Schritte nacheinander, ein zweiter Klick hält an', () => abspielen(dSchritte().length, () => S.schritt, v => { S.schritt = v; })));
           R.zweite.appendChild(knopf('›', 'Nächster Schritt', () => { stop(); S.schritt = Math.min(dSchritte().length - 1, S.schritt + 1); neu(); }));
           R.zweite.appendChild(X.regler('Tempo', { min: 1, max: 5, wert: 6 - Math.round(S.takt / 450), aria: 'Tempo der Animation', format: v => ['sehr langsam', 'langsam', 'mittel', 'schnell', 'sehr schnell'][v - 1] }, v => { S.takt = (6 - v) * 450; }).el);
         }
         if (S.modus === 'mittel') {
-          R.zweite.appendChild(knopf('▶ Alle Kanten sperren', 'Jede Kante im Landkreis nacheinander sperren und ihre Verbindungsbedeutung berechnen', alleSperren));
+          R.zweite.appendChild(spielKnopf('▶ Alle Kanten sperren', 'Jede Kante im Landkreis nacheinander sperren und ihre Verbindungsbedeutung berechnen, ein zweiter Klick hält an', alleSperren));
           R.zweite.appendChild(knopf('Zurücksetzen', 'Färbung entfernen', () => { stop(); S.alle = null; S.gesperrt = null; neu(); }));
           const kk = X.kartenKnopf(ctx, { preset: 'importance_grau', kante: 'max:importance_s' }, 'Echte Kanten in der Karte');
           if (kk) R.zweite.appendChild(kk);
@@ -262,30 +264,58 @@
     }
 
     // ------------------------------------------------------------ Animation
-    function stop() { if (S.lauf) { clearTimeout(S.lauf); S.lauf = null; } if (S.alleLauf) { clearTimeout(S.alleLauf); S.alleLauf = null; } }
+    // Abspielknoepfe: waehrend des Laufs "Pause", angehalten "Weiter" (setzt an derselben Stelle fort)
+    function spielKnopf(text, titel, starten) {
+      const b = X.knopf(text, titel, () => {
+        if (laeuft()) { stop(); S.pause = true; knoepfeNeu(); }
+        else starten();
+      });
+      b.dataset.ruhe = text; b.setAttribute('aria-pressed', 'false');
+      spielKnoepfe.add(b);
+      return b;
+    }
+    function knoepfeNeu() {
+      const an = laeuft();
+      for (const b of [...spielKnoepfe]) {
+        if (!R.zweite.contains(b)) { spielKnoepfe.delete(b); continue; }
+        b.textContent = an ? '❚❚ Pause' : (S.pause ? '▶ Weiter' : b.dataset.ruhe);
+        b.classList.toggle('aktiv', an);
+        b.setAttribute('aria-pressed', an ? 'true' : 'false');
+      }
+    }
+    function stop() {
+      if (S.lauf) { clearTimeout(S.lauf); S.lauf = null; }
+      if (S.alleLauf) { clearTimeout(S.alleLauf); S.alleLauf = null; }
+      S.pause = false;
+      knoepfeNeu();
+    }
     function abspielen(n, holen, setzen) {
       stop();
       if (holen() >= n - 1) setzen(0);
       const weiter = () => {
         if (!svg.isConnected) { stop(); return; }
-        neu(); if (holen() >= n - 1) { S.lauf = null; return; }
+        neu(); if (holen() >= n - 1) { S.lauf = null; knoepfeNeu(); return; }
         S.lauf = setTimeout(() => { setzen(holen() + 1); weiter(); }, S.takt);
       };
       weiter();
+      knoepfeNeu();
     }
     function alleSperren() {
+      const fortsetzen = S.pause && S.alle && S.alle.i < S.alle.liste.length;
       stop();
-      const netz = netze.mit, liste = netz.kanten.filter(imKreisKante);
-      S.alle = { werte: new Map(), i: 0, liste };
+      const netz = netze.mit;
+      if (!fortsetzen) S.alle = { werte: new Map(), i: 0, liste: netz.kanten.filter(imKreisKante) };
+      const liste = S.alle.liste;
       const schritt = () => {
         if (!svg.isConnected) { stop(); return; }
         const e = liste[S.alle.i];
-        if (!e) { S.gesperrt = null; S.alleLauf = null; neu(); return; }
+        if (!e) { S.gesperrt = null; S.alleLauf = null; neu(); knoepfeNeu(); return; }
         S.gesperrt = e.id; S.alle.werte.set(e.id, bedeutung(netz, e.id).wert); S.alle.i++;
         neu();
         S.alleLauf = setTimeout(schritt, 650);
       };
       schritt();
+      knoepfeNeu();
     }
 
     // ------------------------------------------------------------ Modi
