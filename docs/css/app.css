@@ -487,6 +487,18 @@ a.hb-auto:hover, a.gl-link:hover, a.hb-auto:focus-visible, a.gl-link:focus-visib
 .sbx-achse { font-family: var(--schrift); font-size: 11.5px; fill: var(--fg2); }
 .sbx-leinwand { display: block; max-width: 100%; margin: 0 auto; touch-action: manipulation; }
 .versch-leinwand, .hs-leinwand { max-width: 520px; cursor: crosshair; }
+/* Diagramme der statistischen Absicherung, ausklappbar unter einem Canvas-Schritt */
+.sb-diagramm { clear: both; margin-top: 8px; border: 1px solid var(--bg3); border-radius: 6px; }
+.sb-diagramm > summary { cursor: pointer; padding: 5px 10px; font-weight: 600; font-size: 13.5px; color: var(--akzent); }
+.sb-diagramm[open] > summary { border-bottom: 1px solid var(--bg3); }
+.sb-diagramm > .sb { border: none; margin: 0; }
+.stat-leinwand { max-width: 560px; }
+.stat-klick { cursor: crosshair; }
+.stat-balken { display: grid; gap: 3px; margin: 4px 0 8px; max-width: 420px; }
+.stat-zeile { display: grid; grid-template-columns: 7.5em 1fr 3.6em; align-items: center; gap: 8px; font-size: 12.5px; }
+.stat-spur { height: 10px; background: var(--bg2, var(--bg3)); border-radius: 3px; overflow: hidden; }
+.stat-fuellung { display: block; height: 100%; }
+.stat-zahl { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg2); }
 .profil-leinwand { cursor: pointer; }
 .dj-kante.klickbar, .dj-knoten.zentrum { cursor: pointer; }
 .dj-kante.klickbar:hover path:last-of-type { filter: brightness(1.15); stroke-width: 7; }

@@ -596,6 +596,159 @@
     "kritische[rn]? Infrastruktur(?:en)?"
    ],
    "lang": "Infrastrukturen, die das Rückgrat moderner Gesellschaften bilden; ein partieller oder vollständiger Funktionsverlust zieht großflächige Schäden nach sich, die weit über den unmittelbar betroffenen Sektor hinausreichen (Liu et al. 2022)."
+  },
+  "verteilungsmasse": {
+   "titel": "Median, Interquartilsabstand, Schiefe und Wölbung",
+   "kurz": "Vier Maße beschreiben die Form einer Verteilung. Der Median ist der mittlere Wert der sortierten Liste, je die Hälfte der Kanten liegt darüber und darunter. Einzelne Extremwerte verschieben ihn nicht. Der Interquartilsabstand ist die Breite der mittleren Hälfte, vom 25. bis zum 75. Perzentil. Die Schiefe misst die Asymmetrie. Ist sie positiv, reicht ein langer Ausläufer zu hohen Werten, ab etwa eins gilt sie als stark. Die Wölbung misst, wie häufig extreme Werte sind, null entspricht einer Normalverteilung. Die Verbindungsbedeutung ist mit einer Schiefe von 26,8 extrem schief, die Komposittemperatur mit 0,07 fast symmetrisch. Deshalb verschneidet die Arbeit Perzentilränge und keine Rohwerte. Die Werte stammen aus einer Zusatzauswertung, die nicht Teil der abgegebenen Arbeit ist.",
+   "siehe": [
+    "perzentilnormierung",
+    "korrelation"
+   ],
+   "formen": [
+    "Interquartilsabstands?",
+    "Wölbung",
+    "Schiefe(?= von| der| des)"
+   ]
+  },
+  "korrelation": {
+   "titel": "Korrelation nach Pearson und Spearman",
+   "kurz": "Ein Korrelationskoeffizient fasst zusammen, wie eng zwei Größen gemeinsam steigen oder fallen. Er reicht von minus eins über null bis plus eins. Pearson, abgekürzt r, misst einen geradlinigen Zusammenhang der Messwerte und reagiert auf Ausreißer. Spearman, abgekürzt ρ, rechnet dasselbe mit den Rangplätzen und erfasst jeden gleichsinnigen Zusammenhang, auch einen gekrümmten. Das Quadrat r² ist der Anteil der Streuung, den die eine Größe an der anderen erklärt. Auf den aktiven Kanten hängt die Komposittemperatur mit r = −0,60 an der Baumbedeckung und mit r = +0,77 an der Versiegelung. Eine Korrelation zeigt einen Zusammenhang, aber keine Ursache.",
+   "siehe": [
+    "absicherung",
+    "partielle_korrelation",
+    "konfidenzintervall"
+   ],
+   "formen": [
+    "Pearson",
+    "Spearman",
+    "Korrelationskoeffizienten?"
+   ]
+  },
+  "konfidenzintervall": {
+   "titel": "Konfidenzintervall und Bootstrap",
+   "kurz": "Ein aus Daten geschätzter Wert ist unsicher. Das 95-Prozent-Konfidenzintervall nennt den Bereich, der den wahren Wert bei wiederholter Erhebung in 95 von 100 Fällen einschließen würde. Je mehr Beobachtungen, desto enger wird es. Nach Fisher wird der Korrelationskoeffizient dafür auf eine annähernd normalverteilte Skala umgerechnet. Der Bootstrap kommt ohne solche Annahmen aus. Er zieht viele Male zufällig ebenso viele Kanten mit Zurücklegen, rechnet den Wert jedes Mal neu und nimmt die mittleren 95 Prozent der Ergebnisse. Für Temperatur und Baumbedeckung ergeben beide Wege dasselbe Intervall von −0,616 bis −0,578. Sind benachbarte Beobachtungen einander ähnlich, fällt das Intervall zu eng aus.",
+   "siehe": [
+    "korrelation",
+    "morans_i"
+   ],
+   "formen": [
+    "Konfidenzintervalls?",
+    "Bootstrap"
+   ]
+  },
+  "partielle_korrelation": {
+   "titel": "Partielle Korrelation und Regressionsmodell",
+   "kurz": "Hängen zwei erklärende Größen selbst zusammen, lässt sich ihre Wirkung nicht an den einfachen Korrelationen ablesen. Baumbedeckung und Versiegelung korrelieren mit r = −0,47. Die partielle Korrelation rechnet die jeweils andere Größe heraus und misst den Zusammenhang, der danach übrig bleibt. Für die Baumbedeckung bei gleicher Versiegelung sind es −0,42, für die Versiegelung bei gleicher Baumbedeckung +0,69. Ein lineares Regressionsmodell schätzt beide Wirkungen zugleich. Standardisierte Gewichte machen Größen mit verschiedenen Einheiten vergleichbar, hier +0,63 für die Versiegelung und −0,30 für die Baumbedeckung. Zusammen erklären beide 67 Prozent der Streuung der Kantentemperatur. Der Varianzinflationsfaktor von 1,28 zeigt, dass sich beide Größen trennen lassen, ab etwa fünf würden die Gewichte unzuverlässig.",
+   "siehe": [
+    "korrelation",
+    "raeumliche_regression"
+   ],
+   "formen": [
+    "partiellen? Korrelation(?:en)?",
+    "Regressionsmodells?",
+    "lineares? Modell",
+    "Varianzinflationsfaktors?",
+    "standardisierten? Gewichte"
+   ]
+  },
+  "effektstaerke": {
+   "titel": "Kruskal-Wallis-Test, Effektstärke und Cliff's δ",
+   "kurz": "Der Kruskal-Wallis-Test prüft, ob sich mehrere Gruppen in ihren Werten unterscheiden. Er rechnet nur mit Rangplätzen und verträgt deshalb schiefe Daten. Bei Tausenden Kanten wird fast jeder noch so kleine Unterschied signifikant, der p-Wert sagt dann wenig. Die Effektstärke beschreibt stattdessen, wie groß der Unterschied ist. ε² ist der Anteil der Rangunterschiede, der auf die Gruppe zurückgeht, ab 0,14 gilt er als groß. Cliff's δ vergleicht zwei Gruppen paarweise. Es ist der Anteil der Paare, in denen die erste Gruppe höher liegt, abzüglich des Anteils, in dem sie niedriger liegt. Für die vier Beschattungsklassen ergibt sich ε² = 0,28, zwischen unbeschatteten und hoch beschatteten Kanten δ = 0,996. Die Mediane der Komposittemperatur sinken dabei um 6,4 K.",
+   "siehe": [
+    "beschattung_tcd",
+    "permutationstest"
+   ],
+   "formen": [
+    "Kruskal-Wallis-Tests?",
+    "Effektstärken?",
+    "ε²",
+    "Cliff[’']s δ"
+   ]
+  },
+  "morans_i": {
+   "titel": "Räumliche Autokorrelation, Moran's I und effektive Stichprobengröße",
+   "kurz": "Benachbarte Orte ähneln sich, eine Kante in einem warmen Ortskern hat meist warme Nachbarn. Moran's I misst diese räumliche Autokorrelation. Null bedeutet eine zufällige Verteilung, Werte nahe eins eine starke Klumpung ähnlicher Werte. Auf dem Temperaturraster liegt es bei 0,98, auf den aktiven Kanten bei 0,69. Viele statistische Verfahren setzen unabhängige Beobachtungen voraus. Sind sie es nicht, enthält die Stichprobe weniger Information, als ihre Größe verspricht. Die effektive Stichprobengröße schätzt die Zahl wirklich unabhängiger Beobachtungen, für die 2,36 Millionen Pixel rund 199.000. p-Werte und Intervalle aus der Pixelanalyse fallen deshalb zu optimistisch aus, die Absicherung stützt sich auf Effektstärken.",
+   "siehe": [
+    "raeumliche_regression",
+    "konfidenzintervall",
+    "effektstaerke"
+   ],
+   "formen": [
+    "Moran[’']s I",
+    "räumliche[nr]? Autokorrelation",
+    "effektive[nr]? Stichprobengröße",
+    "räumliche[nr]? Abhängigkeit"
+   ]
+  },
+  "raeumliche_regression": {
+   "titel": "Geographisch gewichtete Regression und räumliche Regressionsmodelle",
+   "kurz": "Ein gewöhnliches Regressionsmodell nimmt an, dass ein Zusammenhang überall gleich stark ist. Die geographisch gewichtete Regression rechnet das Modell dagegen für jeden Ort neu, jeweils mit seinen nächsten Nachbarn. Für die Kantentemperatur aus Baumbedeckung und Versiegelung mit je 47 Nachbarn erklärt sie örtlich im Median 80 Prozent der Streuung, mit einer Spanne von 11 bis 98 Prozent. Die Wirkung der Umfeldgrößen ist also nicht überall gleich. Räumliche Regressionsmodelle nehmen die Ähnlichkeit der Nachbarn direkt in die Rechnung auf. Das Lag-Modell schätzt, wie stark der Wert einer Kante von ihren Nachbarn mitgezogen wird, hier ρ = 0,61. Das Fehlermodell schätzt die Klumpung im unerklärten Rest, hier λ = 0,84. Beide bestätigen die starke räumliche Struktur.",
+   "siehe": [
+    "morans_i",
+    "partielle_korrelation"
+   ],
+   "formen": [
+    "geographisch gewichtete[nr]? Regression",
+    "Lag-Modells?",
+    "Fehlermodells?"
+   ]
+  },
+  "permutationstest": {
+   "titel": "Permutationstest, Zufallserwartung und p-Wert",
+   "kurz": "Ein Permutationstest prüft, ob ein beobachtetes Muster auch durch Zufall entstehen könnte. Er mischt die Daten viele Male neu, sodass jeder echte Zusammenhang zerstört wird, die Häufigkeiten aber erhalten bleiben. Die Ergebnisse aller Durchläufe bilden die Zufallserwartung. Der p-Wert ist der Anteil der Durchläufe, die mindestens so extrem ausfallen wie die Beobachtung. Ein kleiner p-Wert heißt, dass der Zufall das Ergebnis kaum erklärt. Er sagt nicht, wie groß oder wichtig ein Effekt ist. Für das Belastungsprofil stehen 104 mehrfach belastete Kanten einer Erwartung von 37,8 im aktiven Netz gegenüber, kein Durchlauf von 10.000 kam so hoch. Wie viel man erwartet, hängt davon ab, worüber gemischt wird. Über alle Kanten gemischt, also auch über Kanten ohne Index, wären es nur 2,2.",
+   "siehe": [
+    "belastungsprofil",
+    "oberstes_dezil",
+    "effektstaerke"
+   ],
+   "formen": [
+    "Permutationstests?",
+    "Zufallserwartung",
+    "p-Werte?"
+   ]
+  },
+  "kendalls_w": {
+   "titel": "Kendall's W, Intraklassen-Korrelation und Jaccard-Index",
+   "kurz": "Diese Maße prüfen, ob verschiedene Fassungen einer Rangliste übereinstimmen. Kendall's W misst die Einigkeit mehrerer Ranglisten über dieselben Kanten, eins heißt identische Reihenfolge. Die Intraklassen-Korrelation misst, welcher Anteil der Unterschiede auf die Kanten selbst zurückgeht und nicht auf die Fassung. Der Jaccard-Index vergleicht zwei Mengen ohne Reihenfolge: die gemeinsamen Elemente geteilt durch alle Elemente beider Mengen. Die vier Bewertungsvarianten des thermischen Index erreichen W = 0,998 und eine Intraklassen-Korrelation von 0,996. Ihre Top 25 überschneiden sich mit einem Jaccard-Index von 0,85 bis 1. Bei 0,85 sind es 23 gemeinsame von zusammen 27 Kanten. Über sechs Pufferweiten von 30 bis 200 m beträgt W für die Komposittemperatur 0,986.",
+   "siehe": [
+    "robustheit",
+    "absicherung",
+    "top25"
+   ],
+   "formen": [
+    "Kendall[’']s W",
+    "Intraklassen-Korrelation",
+    "Jaccard-Index(?:es)?"
+   ]
+  },
+  "fehlermasse": {
+   "titel": "Fehlermaße: Versatz, RMSE, MAE und Konkordanz nach Lin",
+   "kurz": "Vergleicht man zwei Messungen derselben Größe, beschreiben verschiedene Maße verschiedene Seiten der Abweichung. Der mittlere Versatz ist die durchschnittliche Differenz mit Vorzeichen und zeigt, ob eine Messung systematisch höher liegt. Die Wurzel der mittleren quadratischen Abweichung, kurz RMSE, gibt die typische Abweichung an und gewichtet große Abweichungen stärker. Der mittlere absolute Fehler, kurz MAE, zählt alle Abweichungen gleich. Die Konkordanz nach Lin misst wie eine Korrelation den Gleichlauf, bestraft aber zusätzlich jeden Versatz. Das Komposit aller ECOSTRESS-Aufnahmen liegt im Mittel 2,6 K über der Komposittemperatur, RMSE 3,3 K, MAE 2,8 K, Korrelation 0,57, Konkordanz 0,35. Der Versatz folgt der Uhrzeit der Aufnahmen. Die Komposittemperatur ist deshalb als Maß für die Rangfolge zu lesen und nicht als absolute Temperatur.",
+   "siehe": [
+    "lst",
+    "komposit",
+    "absicherung"
+   ],
+   "formen": [
+    "mittlere[nr]? Versatz",
+    "Wurzel der mittleren quadratischen Abweichung",
+    "mittlere[nr]? absolute[nr]? Fehler",
+    "Konkordanz nach Lin",
+    "Fehlermaße?n?"
+   ]
+  },
+  "monte_carlo": {
+   "titel": "Monte-Carlo-Simulation",
+   "kurz": "Eine Monte-Carlo-Simulation trägt die Unsicherheit einer Eingangsgröße durch eine ganze Rechnung, ohne sie mathematisch herzuleiten. Sie verändert die Eingangswerte viele Male zufällig im Rahmen der angenommenen Unsicherheit, rechnet das Ergebnis jedes Mal neu und betrachtet, wie stark es schwankt. Für den thermischen Index erhielt die Komposittemperatur jeder Kante ein normalverteiltes Rauschen der Stärke σ, danach wurden Rang und Index neu gebildet. Bei σ = 1 K bleiben im Mittel 65 Prozent der 50 höchstbewerteten Kanten an der Spitze, bei 0,5 K sind es 81 Prozent. Unsicher ist vor allem die genaue Grenze der Liste. Deshalb berichtet die Arbeit die Spitze als oberstes Dezil und als Robustheitskern.",
+   "siehe": [
+    "robustheit",
+    "oberstes_dezil",
+    "fehlermasse"
+   ],
+   "formen": [
+    "Monte-Carlo-Simulation(?:en)?",
+    "Messunsicherheit"
+   ]
   }
  },
  "gruppen": {

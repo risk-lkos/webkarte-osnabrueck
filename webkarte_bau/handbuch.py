@@ -586,7 +586,7 @@ def schaubilder_bauen(kontext: dict, warnungen: list[str], stil: list[str], begr
                 kontext["autolinks"] += n_auto
                 _links_pruefen(h, kontext, warnungen, f"schaubilder/{name} › {n['id']}")
                 k["erkl"] = h
-                for schl in ("karte", "notiz"):
+                for schl in ("karte", "notiz", "schaubild"):
                     if e["meta"].get(schl) is not None:
                         k[schl] = e["meta"][schl]
             knoten.append(k)

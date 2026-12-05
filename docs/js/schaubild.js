@@ -206,6 +206,14 @@ WK.schaubild = (() => {
       info.appendChild(kopf);
       info.appendChild(U.el('div', { class: 'sb-knotentext', html: k.html || '' }));
       if (k.erkl) info.appendChild(U.el('div', { class: 'sb-erkl hb-text', html: k.erkl }));
+      // Diagramm zum Schritt als Ausklappfeld, wird erst beim Oeffnen gebaut; offen bleibt es beim naechsten Schritt
+      if (k.schaubild) {
+        const det = U.el('details', { class: 'sb-diagramm' }, U.el('summary', {}, k.schaubild.titel || 'Diagramm zu diesem Schritt'));
+        const bauen = () => { if (!det.dataset.gebaut) { det.dataset.gebaut = '1'; det.appendChild(erzeugen(k.schaubild, ctx)); } };
+        det.addEventListener('toggle', () => { S.diagrammOffen = det.open; if (det.open) bauen(); });
+        if (S.diagrammOffen) { det.open = true; bauen(); }
+        info.appendChild(det);
+      }
     }
     function zaehlerNeu() { zaehler.textContent = S.schritt >= 0 ? `Schritt ${S.schritt + 1} von ${d.abspielen.length}` : `${d.abspielen.length} Schritte`; }
     function schritt(dd) {
