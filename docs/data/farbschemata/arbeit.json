@@ -334,6 +334,10 @@
  },
  "schaubild": {
   "aktuell": "#e6ab02",
+  "bewertung_gut": "#1b9e77",
+  "bewertung_kritisch": "#d7191c",
+  "bewertung_mittel": "#e6ab02",
+  "bewertung_neutral": "#9aa3ad",
   "farben": {
    "1": "#fb464c",
    "2": "#e9973f",

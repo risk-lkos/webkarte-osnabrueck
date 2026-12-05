@@ -157,6 +157,47 @@
     const k = kw.kennwerte[schl]; if (!k) return '';
     return `${text || 'Notebook'}: ${z(k.wert, d)}`;
   }
+  // Einordnung eines Kennwerts auf einer Skala mit Richtwerten. Jede Zone ist gleich breit, der Wert sitzt anteilig
+  // in seiner Zone. s = { name, min, max, betrag, d, prozent, zonen: [{ bis, text, ton }] }, ton: gut, mittel,
+  // kritisch, neutral (Farben aus dem Schema: bewertung_*). urteil: Text oder Funktion (zone, index) -> Text.
+  function einordnung(R, s, wert, urteil) {
+    const F = X.farben(), farbe = t => F['bewertung_' + t] || F.rand || '#8a8f98';
+    const v = s.betrag ? Math.abs(wert) : wert, zn = s.zonen, n = zn.length;
+    let i = zn.findIndex(q => v < q.bis); if (i < 0) i = n - 1;
+    const unten = i ? zn[i - 1].bis : (s.min || 0), oben = Number.isFinite(zn[i].bis) ? zn[i].bis : s.max;
+    const anteil = Math.max(0.02, Math.min(0.98, (v - unten) / ((oben - unten) || 1)));
+    const fmt = (x, d = s.d) => (s.prozent ? z(x * 100, d) + ' %' : z(x, d) + (s.einheit || ''));
+    const skala = U.el('div', { class: 'stat-skala' });
+    zn.forEach((q, j) => skala.appendChild(U.el('span', { class: 'stat-zone' + (j === i ? ' aktiv' : ''), style: { background: farbe(q.ton) }, title: q.text }, q.text)));
+    skala.appendChild(U.el('span', { class: 'stat-zeiger', style: { left: ((i + anteil) / n * 100) + '%' } }));
+    const grenzen = U.el('div', { class: 'stat-grenzen' });
+    zn.slice(0, -1).forEach((q, j) => grenzen.appendChild(U.el('span', { style: { left: ((j + 1) / n * 100) + '%' } }, fmt(q.zeige !== undefined ? q.zeige : q.bis, s.dg))));
+    const text = typeof urteil === 'function' ? urteil(zn[i], i) : urteil;
+    R.info.appendChild(U.el('div', { class: 'stat-einordnung' },
+      U.el('div', { class: 'stat-ein-kopf' }, `Einordnung nach Faustregel: ${s.name}`),
+      skala, grenzen,
+      U.el('p', { html: `<strong style="color:${farbe(zn[i].ton)}">${zn[i].text.charAt(0).toUpperCase() + zn[i].text.slice(1)}</strong>: ${s.wertText || ''}${fmt(wert)}. ${text || ''}` })));
+  }
+  // Richtwerte (Konventionen, in der Arbeit nicht belegt), siehe Glossar "Richtwerte"
+  const INF = Infinity;
+  const SKALA = {
+    staerke: { name: 'Stärke des Zusammenhangs', betrag: true, max: 1, d: 2, dg: 1, zonen: [{ bis: 0.1, text: 'kein', ton: 'neutral' }, { bis: 0.3, text: 'schwach', ton: 'neutral' }, { bis: 0.5, text: 'mittel', ton: 'mittel' }, { bis: 0.7, text: 'deutlich', ton: 'gut' }, { bis: INF, text: 'stark', ton: 'gut' }] },
+    schiefe: { name: 'Schiefe, gelesen als Eignung der Rohwerte für ein Produkt', betrag: true, max: 30, d: 2, dg: 1, zonen: [{ bis: 0.5, text: 'symmetrisch', ton: 'gut' }, { bis: 1, text: 'mäßig schief', ton: 'mittel' }, { bis: 3, text: 'stark schief', ton: 'kritisch' }, { bis: INF, text: 'extrem schief', ton: 'kritisch' }] },
+    intervall: { name: 'Breite des 95-Prozent-Intervalls', max: 0.4, d: 3, dg: 2, zonen: [{ bis: 0.05, text: 'sehr eng', ton: 'gut' }, { bis: 0.1, text: 'eng', ton: 'gut' }, { bis: 0.2, text: 'mäßig', ton: 'mittel' }, { bis: INF, text: 'weit', ton: 'kritisch' }] },
+    r2: { name: 'Bestimmtheitsmaß R²', max: 1, d: 2, dg: 1, zonen: [{ bis: 0.1, text: 'gering', ton: 'neutral' }, { bis: 0.3, text: 'mäßig', ton: 'mittel' }, { bis: 0.5, text: 'deutlich', ton: 'gut' }, { bis: INF, text: 'hoch', ton: 'gut' }] },
+    vif: { name: 'Varianzinflationsfaktor', min: 1, max: 20, d: 2, dg: 1, zonen: [{ bis: 2.5, text: 'unkritisch', ton: 'gut' }, { bis: 5, text: 'erhöht', ton: 'mittel' }, { bis: 10, text: 'kritisch', ton: 'kritisch' }, { bis: INF, text: 'stark kritisch', ton: 'kritisch' }] },
+    eps2: { name: 'Effektstärke ε²', max: 0.5, d: 3, dg: 2, zonen: [{ bis: 0.01, text: 'vernachlässigbar', ton: 'neutral' }, { bis: 0.06, text: 'klein', ton: 'neutral' }, { bis: 0.14, text: 'mittel', ton: 'mittel' }, { bis: INF, text: 'groß', ton: 'gut' }] },
+    delta: { name: 'Cliff’s δ', betrag: true, max: 1, d: 3, dg: 2, zonen: [{ bis: 0.147, text: 'vernachlässigbar', ton: 'neutral' }, { bis: 0.33, text: 'klein', ton: 'neutral' }, { bis: 0.474, text: 'mittel', ton: 'mittel' }, { bis: INF, text: 'groß', ton: 'gut' }] },
+    moran: { name: 'Moran’s I, gelesen als Einschränkung für Tests', betrag: true, max: 1, d: 2, dg: 1, zonen: [{ bis: 0.1, text: 'zufällig verteilt', ton: 'gut' }, { bis: 0.3, text: 'schwach geklumpt', ton: 'mittel' }, { bis: 0.6, text: 'deutlich geklumpt', ton: 'kritisch' }, { bis: INF, text: 'stark geklumpt', ton: 'kritisch' }] },
+    abstand: { name: 'Abstand zur Zufallserwartung in Standardabweichungen', max: 20, d: 1, dg: 0, zonen: [{ bis: 2, text: 'im Zufallsbereich', ton: 'kritisch' }, { bis: 3, text: 'auffällig', ton: 'mittel' }, { bis: 5, text: 'deutlich überzufällig', ton: 'gut' }, { bis: INF, text: 'weit überzufällig', ton: 'gut' }] },
+    jaccard: { name: 'Überschneidung der Top 25, Jaccard-Index', max: 1, d: 3, dg: 1, zonen: [{ bis: 0.5, text: 'gering', ton: 'kritisch' }, { bis: 0.7, text: 'mäßig', ton: 'mittel' }, { bis: 0.9, text: 'hoch', ton: 'gut' }, { bis: INF, text: 'nahezu gleich', ton: 'gut' }] },
+    konkordanzW: { name: 'Einigkeit der Ranglisten, Kendall’s W', max: 1, d: 3, dg: 1, zonen: [{ bis: 0.3, text: 'schwach', ton: 'kritisch' }, { bis: 0.5, text: 'mäßig', ton: 'mittel' }, { bis: 0.7, text: 'deutlich', ton: 'gut' }, { bis: 0.9, text: 'hoch', ton: 'gut' }, { bis: INF, text: 'nahezu identisch', ton: 'gut' }] },
+    kelvin: { name: 'Abweichung in Kelvin', einheit: ' K', betrag: true, max: 10, d: 2, dg: 0, zonen: [{ bis: 1, text: 'gering', ton: 'gut' }, { bis: 2, text: 'mäßig', ton: 'mittel' }, { bis: 4, text: 'groß', ton: 'kritisch' }, { bis: INF, text: 'sehr groß', ton: 'kritisch' }] },
+    ccc: { name: 'Konkordanz nach Lin', max: 1, d: 2, dg: 2, zonen: [{ bis: 0.9, text: 'zu gering für einen Ersatz', ton: 'kritisch' }, { bis: 0.95, text: 'mäßig', ton: 'mittel' }, { bis: 0.99, text: 'hoch', ton: 'gut' }, { bis: INF, text: 'nahezu perfekt', ton: 'gut' }] },
+    ueberlappung: { name: 'Anteil der Top 50, der bleibt', max: 1, d: 0, dg: 0, prozent: true, zonen: [{ bis: 0.4, text: 'instabil', ton: 'kritisch' }, { bis: 0.6, text: 'wackelig', ton: 'mittel' }, { bis: 0.8, text: 'weitgehend stabil', ton: 'gut' }, { bis: INF, text: 'stabil', ton: 'gut' }] },
+    sigma: { name: 'Angenommene Unsicherheit σ', einheit: ' K', max: 5, d: 2, dg: 1, zonen: [{ bis: 1.0001, zeige: 1, text: 'plausibel', ton: 'gut' }, { bis: 2.0001, zeige: 2, text: 'groß', ton: 'mittel' }, { bis: 3.3, text: 'sehr groß', ton: 'kritisch' }, { bis: INF, text: 'über dem IQR', ton: 'kritisch' }] },
+    anteilAktiv: { name: 'Anteil an den aktiven Kanten', max: 0.2, d: 1, dg: 0, prozent: true, zonen: [{ bis: 0.01, text: 'sehr klein', ton: 'gut' }, { bis: 0.05, text: 'klein', ton: 'gut' }, { bis: 0.1, text: 'mittel', ton: 'mittel' }, { bis: INF, text: 'groß', ton: 'kritisch' }] },
+  };
   function balken(liste, max, farbe, d) {
     // kleines Balkendiagramm in HTML: [{ text, wert }]
     const el = U.el('div', { class: 'stat-balken' });
@@ -224,6 +265,14 @@
         R.info.innerHTML = '';
         const e = D.v.einheit ? ' ' + D.v.einheit : '';
         absatz(R, `<strong>${D.v.titel}</strong>, ${z(D.n, 0)} Kanten: Median ${z(D.medRoh, 3)}${e}, Interquartilsabstand ${z(D.iqrRoh, 3)}${D.v.einheit ? ' K' : ''}, Schiefe <strong>${z(D.mom.schiefe, 2)}</strong>, Wölbung ${z(D.mom.woelbung, 1)}. ${abgleich(kw, nbk + ': Schiefe', 3, 'Notebook, Schiefe')}.`);
+        const urteil = S.skala === 'rang'
+          ? (q => (q.ton === 'gut' ? 'Als Perzentilränge verteilen sich die Kanten fast gleichmäßig. Ausreißer haben kein Übergewicht mehr.' : 'Auch als Ränge bleibt eine Asymmetrie, weil viele Kanten denselben Wert teilen und deshalb denselben Rang erhalten. Die Extremwerte haben trotzdem kein Übergewicht mehr.'))
+          : {
+            importance_s: 'Ein Produkt aus Rohwerten würde fast allein von wenigen Kanten der Hauptachsen bestimmt. Genau deshalb verschneidet die Arbeit Perzentilränge.',
+            lst_p90_mean: 'Die Temperatur verteilt sich gleichmäßig um ihren Median. Für die Rangbildung ist das unproblematisch.',
+            vi_pct_heat: 'Als Produkt zweier Ränge ist der Index erwartbar leicht rechtsschief. Das folgt aus der Rechenvorschrift und zeigt keine Ausreißer an.',
+          }[S.v];
+        einordnung(R, { ...SKALA.schiefe, wertText: 'Schiefe ' }, D.mom.schiefe, urteil);
         const lesart = {
           importance_s: 'Die Säule ganz links sind die Kanten ohne Verbindungsbedeutung, mehr als die Hälfte des Netzes. Wenige Kanten der Hauptachsen liegen weit rechts. Mit linearer Achse verschwinden sie neben der ersten Säule.',
           lst_p90_mean: 'Die Komposittemperatur ist fast symmetrisch um den Median verteilt. Ausreißer gibt es kaum.',
@@ -290,10 +339,15 @@
         R.info.innerHTML = '';
         if (p.art === 'pearson') {
           absatz(R, `<strong>${p.titel}</strong>, ${z(D.n, 0)} Kanten: r = <strong>${z(D.r, 3)}</strong>, r² = ${z(D.r * D.r, 2)}. 95-Prozent-Intervall nach Fisher von ${z(D.ci[0], 3)} bis ${z(D.ci[1], 3)}${S.boot ? `, per Bootstrap von ${z(S.boot[0], 3)} bis ${z(S.boot[1], 3)}` : ''}. ${abgleich(kw, p.nb(mt), 3)}.`);
+          einordnung(R, { ...SKALA.staerke, wertText: 'r = ' }, D.r, q => (p.x === 'tcd_mean' ? 'Mehr Baumbedeckung geht mit einer kühleren Fahrbahn einher. ' : 'Mehr Versiegelung geht mit einer wärmeren Fahrbahn einher. ')
+            + (q.ton === 'gut' ? 'Das Muster ist physikalisch erwartbar und stützt die Komposittemperatur als Maß für die Hitze der Fahrbahn.' : 'Über diese Menge ist der Zusammenhang schwächer als auf den aktiven Kanten, weil viele Kanten ohne Netzbedeutung in Wald und Feld liegen.'));
+          const ci = S.boot || D.ci;
+          einordnung(R, { ...SKALA.intervall, wertText: 'Breite ' }, ci[1] - ci[0], q => (q.ton === 'gut' ? 'Der Wert ist sehr genau geschätzt. ' : 'Der Wert ist weniger genau geschätzt. ') + 'Weil benachbarte Kanten einander ähneln, fällt jedes Intervall etwas zu eng aus, wie Schritt 37 zeigt.');
           absatz(R, 'Jeder Punkt ist eine Kante. Die Linie ist die Ausgleichsgerade der kleinsten Quadrate. r misst, wie eng die Punkte an einer Geraden liegen, r² den Anteil der Temperaturunterschiede, den die Größe auf der waagerechten Achse erklärt. Der Bootstrap zieht 1.000 Mal so viele Kanten mit Zurücklegen und rechnet r jedes Mal neu. Bei so vielen Kanten liefern beide Wege dasselbe enge Intervall.', 'klein');
         } else {
           absatz(R, `<strong>${p.titel}</strong>, ${z(D.n, 0)} Kanten mit beiden Indizes: Spearman ρ = <strong>${z(D.r, 3)}</strong>, Intervall nach Fisher von ${z(D.ci[0], 2)} bis ${z(D.ci[1], 2)}. ${abgleich(kw, p.nb(), 3)}.`);
-          absatz(R, 'Spearman vergleicht nur die Reihenfolge. Der Zusammenhang ist mäßig, auch weil beide Indizes die Verbindungsbedeutung als Faktor enthalten. Er besagt deshalb nicht, dass dieselbe Kante beiden Gefahren stark ausgesetzt ist.', 'klein');
+          einordnung(R, { ...SKALA.staerke, wertText: 'ρ = ' }, D.r, 'Die beiden Gefahren treffen zum Teil dieselben Kanten. Ein Teil davon geht auf die Verbindungsbedeutung zurück, die in beiden Indizes als Faktor steckt. Eine Kopplung der Gefahren belegt der Wert deshalb nicht.');
+          absatz(R, 'Spearman vergleicht nur die Reihenfolge. Der Wert besagt deshalb nicht, dass dieselbe Kante beiden Gefahren stark ausgesetzt ist.', 'klein');
         }
         if (S.wahl) { const q = D.pkt.find(x => x.id === S.wahl); if (q) absatz(R, `<strong>${X.kanteName(q.id)}</strong>: ${z(q.x, 2)} und ${z(q.y, 2)}.`); }
         else absatz(R, 'Einen Punkt anklicken zeigt die Kante in der Karte.', 'klein');
@@ -335,9 +389,14 @@
         const tcd = S.wer === 'tcd';
         R.info.innerHTML = '';
         absatz(R, `<strong>Partielle Korrelation</strong> ${tcd ? 'Temperatur und Baumbedeckung bei gleicher Versiegelung' : 'Temperatur und Versiegelung bei gleicher Baumbedeckung'}: <strong>${z(D.pr.r, 3)}</strong> über ${z(zz.length, 0)} aktive Kanten. ${abgleich(kw, tcd ? 'partiell Temp~TCD | IMD' : 'partiell Temp~IMD | TCD', 3)}.`);
+        einordnung(R, { ...SKALA.staerke, wertText: 'partiell r = ' }, D.pr.r, tcd
+          ? 'Auch bei gleicher Versiegelung bleibt ein Zusammenhang. Die Baumbedeckung wirkt also eigenständig und ist kein bloßes Spiegelbild der Versiegelung.'
+          : 'Die Versiegelung bleibt auch bei gleicher Baumbedeckung der stärkere Einzelbeitrag.');
         absatz(R, `Beide Achsen zeigen, was nach Abzug der ${tcd ? 'Versiegelung' : 'Baumbedeckung'} übrig bleibt. Liegen die Punkte weiter entlang einer Linie, wirkt die Größe auch für sich allein.`, 'klein');
         absatz(R, `<strong>Lineares Modell</strong> Temperatur aus beiden Größen, standardisierte Gewichte. Es erklärt ${z(R2 * 100, 0)} Prozent der Streuung. Der Varianzinflationsfaktor beträgt ${z(VIF, 2)}, kritisch wäre ein Wert über fünf.`);
         R.info.appendChild(balken([{ text: 'Versiegelung', wert: bM, plus: true }, { text: 'Baumbedeckung', wert: bC, plus: true, farbe: X.farben().fest }], 1, F.hervorhebung, 2));
+        einordnung(R, { ...SKALA.r2, wertText: 'R² = ' }, R2, 'Zwei Umfeldgrößen erklären rund zwei Drittel der Temperaturunterschiede zwischen den Kanten. Der Rest geht auf Einflüsse zurück, die das Modell nicht enthält.');
+        einordnung(R, { ...SKALA.vif, wertText: 'VIF = ' }, VIF, 'Die beiden Größen überlappen sich wenig. Ihre Gewichte lassen sich deshalb getrennt lesen.');
         absatz(R, `${abgleich(kw, 'OLS beta IMD (std)', 2, 'Notebook, Versiegelung')}, ${abgleich(kw, 'OLS beta TCD (std)', 2, 'Baumbedeckung')}, ${abgleich(kw, 'OLS R2 (Temp~TCD+IMD)', 2, 'R²')}, ${abgleich(kw, 'VIF TCD/IMD', 2, 'VIF')}.`, 'klein');
       }
       lw.c.addEventListener('click', ev => { const q = treffer(lw, ev, D.pkt, SK.sx, SK.sy); if (!q) return; S.wahl = q.id; zeichnen(); kanteWaehlen(ctx, q.id, { variable: S.wer === 'tcd' ? 'tcd_mean' : 'imd_mean' }); });
@@ -387,7 +446,10 @@
         R.info.innerHTML = '';
         const md = so.map(s => quantil(s, 0.5)), d = delta(so[0], so[KLASSEN.indexOf(S.gegen)]);
         absatz(R, `<strong>Kruskal-Wallis</strong> über ${z(N, 0)} aktive Kanten: H = ${z(Hs, 1)}, Effektstärke ε² = <strong>${z(eps2, 3)}</strong>. Mediane von ${z(md[0], 2)} °C ohne Beschattung bis ${z(md[3], 2)} °C bei hoher Beschattung, eine Spanne von ${z(md[0] - md[3], 1)} K. ${abgleich(kw, 'epsilon^2 (Effektstaerke)', 3, 'Notebook, ε²')}.`);
+        einordnung(R, { ...SKALA.eps2, wertText: 'ε² = ' }, eps2, 'Die Beschattungsklasse erklärt einen großen Teil der Temperaturunterschiede. Der Befund hängt also nicht an der Signifikanz, die bei so vielen Kanten fast immer gegeben ist.');
         absatz(R, `<strong>Cliff’s δ</strong> unbeschattet gegen ${S.gegen}: <strong>${z(d, 3)}</strong>. Zieht man je eine Kante aus beiden Klassen, ist die unbeschattete in ${z((1 + d) / 2 * 100, 1)} Prozent der Paare die wärmere.${S.gegen === 'hoch' ? ' ' + abgleich(kw, "Cliff's delta [unbeschattet vs hoch]", 3) + '.' : ''}`);
+        const nk = gr[KLASSEN.indexOf(S.gegen)].length;
+        einordnung(R, { ...SKALA.delta, wertText: 'δ = ' }, d, q => (q.ton === 'gut' ? 'Die beiden Klassen trennen sich weitgehend.' : 'Die beiden Klassen überlappen sich deutlich.') + (nk < 100 ? ` Die Klasse ${S.gegen} umfasst allerdings nur ${z(nk, 0)} Kanten.` : ''));
         absatz(R, 'Jeder Punkt ist eine Kante, die Kästen umfassen die mittlere Hälfte jeder Klasse, der Strich ist der Median. ε² ist der Anteil der Rangunterschiede, der auf die Klasse zurückgeht, ab 0,14 gilt er als groß. Der p-Wert sagt bei so vielen Kanten wenig, die Effektstärke sagt, wie groß der Unterschied ist.', 'klein');
         if (S.wahl) { const q = alle.find(p => p.id === S.wahl); if (q) absatz(R, `<strong>${X.kanteName(q.id)}</strong>: ${z(q.t, 2)} °C, ${KLASSEN[q.k]}.`); }
       }
@@ -434,8 +496,13 @@
         const k = n => (kw.kennwerte[n] || {}).wert;
         R.info.innerHTML = '';
         absatz(R, `<strong>Moran's I</strong> für ${V[S.v][0].toLowerCase() === 'temperatur' ? 'die Temperatur' : 'die ' + V[S.v][0]} über ${z(D.n, 0)} aktive Kanten, je acht nächste Nachbarn: <strong>${z(D.I, 3)}</strong>. ${S.lage === 'zufall' ? 'Mit zufällig vertauschten Werten liegt es nahe null.' : abgleich(kw, V[S.v][1], 3) + '.'}`);
+        einordnung(R, { ...SKALA.moran, wertText: 'I = ' }, D.I, S.lage === 'zufall'
+          ? 'Ohne räumliche Ordnung verschwindet die Klumpung. So sähen unabhängige Beobachtungen aus.'
+          : 'Benachbarte Kanten ähneln sich. Für Umfelddaten ist das normal und kein Fehler der Daten. Für die Statistik ist es eine Grenze, denn p-Werte und Intervalle fallen zu optimistisch aus. Die Absicherung stützt sich deshalb auf Effektstärken.');
         absatz(R, 'Jeder Punkt ist eine Kante: waagerecht ihr eigener Wert, senkrecht das Mittel ihrer acht nächsten Nachbarn. Die Steigung der Linie ist Moran’s I. Liegen die Punkte von links unten nach rechts oben, ähneln sich Nachbarn. Dann sind die Kanten keine unabhängigen Beobachtungen.', 'klein');
         absatz(R, `Aus dem Notebook: Auf dem Temperaturraster beträgt Moran's I ${z(k("Moran's I LST-Raster (Queen)"), 3)}. Die 2,36 Millionen Pixel entsprechen deshalb nur rund ${z(k('effektives n Pixel-Temp~TCD'), 0)} unabhängigen Beobachtungen. Die geographisch gewichtete Regression mit ${z(k('GWR Bandbreite (Nachbarn)'), 0)} Nachbarn erklärt örtlich im Median ${z(k('GWR lokales R2 Median') * 100, 0)} Prozent. Das räumliche Lag-Modell ergibt ρ = ${z(k('Spatial Lag rho'), 2)}, das räumliche Fehlermodell λ = ${z(k('Spatial Error lambda'), 2)}.`, 'klein');
+        einordnung(R, { ...SKALA.r2, name: 'örtliches Bestimmtheitsmaß der geographisch gewichteten Regression, Median', wertText: 'R² = ' }, k('GWR lokales R2 Median'),
+          `Örtlich erklären Baumbedeckung und Versiegelung meist den größten Teil der Temperatur. Die Spanne von 11 bis 98 Prozent zeigt aber, dass die Wirkung nicht überall gleich stark ist. Die örtlichen Gewichte liegen im Median bei ${z(k('GWR beta TCD Median'), 2)} für die Baumbedeckung und ${z(k('GWR beta IMD Median'), 2)} für die Versiegelung. Sie zeigen in dieselbe Richtung wie das Modell aus Schritt 35, das globale Ergebnis ist also kein Mittel aus gegenläufigen örtlichen Effekten.`);
       }
       lw.c.addEventListener('click', ev => { const q = treffer(lw, ev, D.pkt, SK.sx, SK.sy); if (!q) return; S.wahl = q.id; zeichnen(); kanteWaehlen(ctx, q.id, { variable: S.v }); });
       neu(); X.beiThema(lw.c, zeichnen);
@@ -487,6 +554,9 @@
         const sim = S.sim, m = mittel(sim), sd = Math.sqrt(mittel(sim.map(v => (v - m) * (v - m)))), mx = Math.max(...sim), ge = sim.filter(v => v >= D.beob).length;
         R.info.innerHTML = '';
         absatz(R, `<strong>${z(sim.length, 0)} Zufallsverteilungen</strong> über ${z(D.N, 0)} Kanten, je Gefahr ${D.k.map(v => z(v, 0)).join(', ')} hoch belastete Kanten wie beobachtet. Erwartung <strong>${z(m, 1)}</strong> mit Standardabweichung ${z(sd, 1)}, höchstens ${z(mx, 0)}. Beobachtet sind <strong>${D.beob}</strong>, das ${z(D.beob / m, 1)}-Fache. ${ge ? `${ge} Durchläufe erreichten diesen Wert.` : `Kein Durchlauf erreichte ihn, p ≤ ${z(1 / (sim.length + 1), 4)}.`}`);
+        einordnung(R, { ...SKALA.abstand, wertText: 'Abstand ' }, (D.beob - m) / (sd || 1), S.raum === 'alle'
+          ? 'Gegen diese Erwartung wirkt die Häufung übertrieben groß, weil die Zufallserwartung über Kanten ohne Index gebildet ist. Der Wert liegt weit außerhalb der Skala.'
+          : `Beobachtet ist das ${z(D.beob / m, 1)}-Fache der Erwartung. Die Häufung ist damit klar überzufällig. Gekoppelte Gefahren belegt sie trotzdem nicht, denn die gemeinsame Verbindungsbedeutung erzeugt einen Teil davon.`);
         absatz(R, S.raum === 'alle'
           ? 'So hat die ursprüngliche Auswertung gerechnet. Die hoch belasteten Kanten landen dabei auch auf Kanten ohne Verbindungsbedeutung, die gar keinen Index haben. Die Zufallserwartung fällt dadurch viel zu klein aus.'
           : 'Gemischt wird nur über die aktiven Kanten, denn nur sie tragen einen Index. Die Säulen zeigen, wie oft eine Zahl mehrfach belasteter Kanten im Zufall vorkam. Die Linie liegt weit rechts davon, die Häufung ist also überzufällig. Ein Teil davon geht auf die Verbindungsbedeutung zurück, die in allen drei Indizes steckt.', 'klein');
@@ -531,8 +601,10 @@
         const k = n => (kw.kennwerte[n] || {}).wert;
         R.info.innerHTML = '';
         absatz(R, `<strong>${VAR[S.v]}</strong> gegen die Basis: Spearman ρ = ${z(D.rho, 3)}. Von den Top 25 sind <strong>${D.gem}</strong> gemeinsam, Jaccard-Index ${z(D.jac, 3)}. ${abgleich(kw, 'Top-25 Jaccard vi_pct_heat vs ' + S.v.replace('vi_pct_heat_', 'vi_pct_heat_'), 3)}.`);
+        einordnung(R, { ...SKALA.jaccard, wertText: 'Jaccard ' }, D.jac, 'Die Spitzengruppe bleibt fast dieselbe. Nur an der Grenze der Top 25 tauschen einzelne Kanten. Deshalb stützt sich die Arbeit auf den Robustheitskern und nicht auf eine einzelne Liste.');
         R.info.appendChild(U.el('p', { class: 'klein', html: `<span style="color:${F.hervorhebung}">●</span> in beiden Top 25 <span style="color:${F.fest}">●</span> nur in der Basis <span style="color:${F.umweg}">●</span> nur in der Variante. Punkte auf der gestrichelten Linie haben in beiden Fassungen denselben Wert. Die Aufschläge heben einzelne Kanten an, die Gesamtreihenfolge bleibt fast gleich.` }));
         absatz(R, `<strong>Kendall's W</strong> über alle vier Varianten: <strong>${z(W, 3)}</strong>, eins hieße identische Reihenfolge. ${abgleich(kw, "Kendall's W (Suszept.-Varianten)", 3)}, Intraklassen-Korrelation ${z(k('ICC(2,1) Suszept.-Varianten'), 3)}.`);
+        einordnung(R, { ...SKALA.konkordanzW, wertText: 'W = ' }, W, 'Die Varianten ordnen die Kanten praktisch gleich. Die Aufschläge für Betonbelag und fehlende Beschattung verschieben die Rangfolge kaum, das Ergebnis hängt also nicht an diesen Setzungen.');
         absatz(R, `<strong>Pufferweiten</strong>, Rangkorrelation der Komposittemperatur gegen 50 m, Kendall's W über alle sechs Weiten ${z(k("Kendall's W (Pufferbreiten)"), 3)}:`);
         R.info.appendChild(balken(kw.puffer.filter(p => p.m !== 50).map(p => ({ text: `${p.m} m`, wert: p.rho })), 1, WK.stil.rampe('heat').farbe(0.7), 3));
       }
@@ -580,6 +652,12 @@
         if (S.mass === 'versatz') absatz(R, `<strong>Mittlerer Versatz</strong>: Das Komposit aller Aufnahmen ist ${z(a.bias, 1)} K wärmer als Landsat. Die Aufnahmen am Nachmittag liegen darüber, die am Vormittag weit darunter. Der Versatz folgt also der Uhrzeit der Aufnahme, Landsat überfliegt den Landkreis am Vormittag.`);
         else if (S.mass === 'fehler') absatz(R, `<span style="color:${hv}">●</span> <strong>RMSE</strong>, die Wurzel der mittleren quadratischen Abweichung, gewichtet große Abweichungen stärker. <span style="color:${zw}">●</span> <strong>MAE</strong>, der mittlere absolute Fehler, zählt alle gleich. Liegen beide weit auseinander, prägen einzelne große Abweichungen das Bild. Beim Komposit aller Aufnahmen sind es ${z(a.rmse, 2)} und ${z(a.mae, 2)} K.`);
         else absatz(R, `<span style="color:${hv}">●</span> <strong>r</strong> misst den Gleichlauf der Kanten, <span style="color:${zw}">●</span> die <strong>Konkordanz nach Lin</strong> zusätzlich die Nähe zur Linie gleicher Werte. Sie liegt immer unter r, weil sie den Versatz mitbewertet. Für die Rangfolge der Kanten zählt der Gleichlauf, für absolute Temperaturen die Konkordanz.`);
+        if (S.mass === 'versatz') einordnung(R, { ...SKALA.kelvin, name: 'mittlerer Versatz, Komposit aller Aufnahmen', wertText: 'Versatz ' }, a.bias, 'Absolut weichen die beiden Sensoren deutlich voneinander ab. Für die Arbeit ist das tragbar, weil sie nur die Rangfolge der Kanten nutzt und keine Gradzahlen.');
+        else if (S.mass === 'fehler') einordnung(R, { ...SKALA.kelvin, name: 'RMSE, Komposit aller Aufnahmen', wertText: 'RMSE ' }, a.rmse, `Die typische Abweichung ist etwa so groß wie der Interquartilsabstand aller Kantentemperaturen von ${z((kw.kennwerte['lst_p90_mean: IQR'] || {}).wert, 1)} K. Als absolute Temperatur taugt die Komposittemperatur deshalb nicht, als Maß für die Rangfolge schon.`);
+        else {
+          einordnung(R, { ...SKALA.staerke, name: 'Gleichlauf r, Komposit aller Aufnahmen', wertText: 'r = ' }, a.r, 'Beide Sensoren ordnen die Kanten ähnlich ein. Das ist die Ebene, auf der die Arbeit die Komposittemperatur nutzt.');
+          einordnung(R, { ...SKALA.ccc, wertText: 'Konkordanz ' }, a.ccc, 'Als Ersatz für eine Messung des anderen Sensors taugen die Werte nicht. Das erwartet man bei verschiedenen Überflugzeiten, und es ist der Grund, warum die Arbeit nur Ränge verwendet.');
+        }
         absatz(R, `Die Werte stammen aus dem Notebook, je Kante gerechnet über ${z(a.n, 0)} aktive Kanten. Gegenprobe mit dem Deutschen Wetterdienst: Die mittlere Zahl heißer Tage von 2016 bis 2025 hängt über ${z(kw.kennwerte['DWD hot_days ~ LST (Spearman)'].n, 0)} Kanten nur mit ρ = ${z(kw.kennwerte['DWD hot_days ~ LST (Spearman)'].wert, 2)} mit der Komposittemperatur zusammen. Das Klima der Luft unterscheidet die Kanten kaum, das Muster der Oberfläche schon.`, 'klein');
         const kk = X.kartenKnopf(ctx, { preset: 'lst', ebenen: ['hot_days'] }, 'Komposittemperatur und heiße Tage'); if (kk) R.info.appendChild(U.el('div', { class: 'sb-info-kopf' }, kk));
       }
@@ -634,6 +712,10 @@
         const e = S.ergebnis.get(S.sigma), hv = F.hervorhebung;
         R.info.innerHTML = '';
         absatz(R, `Bei σ = <strong>${z(S.sigma, 2)} K</strong> bleiben im Mittel <strong>${z(e.m * 100, 0)} Prozent</strong> der 50 höchstbewerteten Kanten an der Spitze, in 95 Prozent der Durchläufe zwischen ${z(e.lo * 100, 0)} und ${z(e.hi * 100, 0)} Prozent.`);
+        einordnung(R, { ...SKALA.sigma, wertText: 'σ = ' }, S.sigma, S.sigma <= 1.0001
+          ? 'Eine Unsicherheit in dieser Größe ist für Temperaturen aus Satellitendaten üblich.'
+          : S.sigma < 3.3 ? 'Eine so große Unsicherheit ist eine vorsichtige Annahme.' : 'Rauschen dieser Größe übersteigt die Unterschiede zwischen den Kanten selbst. Das ist eine bewusst pessimistische Obergrenze.');
+        einordnung(R, { ...SKALA.ueberlappung, wertText: 'Anteil ' }, e.m, q => (q.ton === 'gut' ? 'Die Spitzengruppe bleibt zum größten Teil erhalten. ' : q.ton === 'mittel' ? 'Ein spürbarer Teil der Spitze tauscht. ' : 'Die Liste zerfällt weitgehend, was bei dieser Annahme erwartbar ist. ') + 'Betroffen ist vor allem die harte Grenze bei Platz 50, deshalb berichtet die Arbeit die Spitze als oberstes Dezil und als Robustheitskern.');
         R.info.appendChild(U.el('p', { class: 'klein', html: `Jeder Durchlauf addiert auf die Komposittemperatur aller ${z(n, 0)} aktiven Kanten ein zufälliges Rauschen, bildet Rang und Index neu und zählt die Kanten, die in den Top 50 bleiben. <span style="color:${hv}">●</span> live gerechnet, ■ grau die Werte des Notebooks mit je 500 Durchläufen. Die gestrichelten Linien markieren den Interquartilsabstand aller Kantentemperaturen und die Abweichung zwischen Landsat und dem zeitnahen ECOSTRESS-Komposit. Rauschen in dieser Größe ist eine pessimistische Annahme.` }));
       }
       rechnen(); X.beiThema(lw.c, zeichnen);
@@ -649,6 +731,7 @@
       R.leiste.appendChild(reg.el); R.zweite.appendChild(fluss.el);
       const lw = flaeche(R);
       const idx = { pl: zeilen(null, 'vi_pct'), he: zeilen(null, 'vi_pct_heat') };
+      const AKTIV_N = WK.daten.features.filter(fe => aktiv(fe.properties)).length;
       let D = null;
       function rechnen() {
         const fl = zeilen(null, S.fluss === 'bf' ? 'vi_pct_fluvial' : 'vi_pct_fluvial_voll');
@@ -681,7 +764,8 @@
       function text(akt) {
         R.info.innerHTML = '';
         absatz(R, `Ab dem <strong>${akt.p}. Perzentil</strong> zählen je Gefahr ${akt.je.map(v => z(v, 0)).join(', ')} Kanten als hoch belastet. <strong>${z(akt.n, 0)} Kanten</strong> sind es in mindestens zwei Gefahren zugleich.`);
-        R.info.appendChild(U.el('p', { class: 'klein', html: `Die Linie ist live aus den Indizes der Karte gerechnet, ■ grau die drei Werte des Notebooks. Die Zahl hängt stark an der Schwelle, die Aussage nicht: Es bleibt eine kleine, klar abgegrenzte Menge innerhalb der aktiven Kanten. Die Arbeit zählt das Flusshochwasser brückenfrei und kommt beim obersten Dezil auf 106 Kanten.` }));
+        einordnung(R, { ...SKALA.anteilAktiv, wertText: 'Anteil ' }, akt.n / AKTIV_N, q => (q.ton === 'gut' ? 'Auch bei dieser Schwelle bleibt eine kleine, klar abgegrenzte Menge. Die Aussage hängt also nicht an der Wahl des obersten Dezils.' : 'Bei dieser großzügigen Schwelle wächst die Menge deutlich. Für eine Priorisierung wäre sie weniger scharf.'));
+        R.info.appendChild(U.el('p', { class: 'klein', html: `Die Linie ist live aus den Indizes der Karte gerechnet, ■ grau die drei Werte des Notebooks. Die Zahl hängt stark an der Schwelle, die Aussage weniger. Die Arbeit zählt das Flusshochwasser brückenfrei und kommt beim obersten Dezil auf 106 Kanten.` }));
         const kk = X.kartenKnopf(ctx, { preset: 'belastungsprofil' }, 'Belastungsprofil der Arbeit'); if (kk) R.info.appendChild(U.el('div', { class: 'sb-info-kopf' }, kk));
       }
       rechnen(); X.beiThema(lw.c, zeichnen);
