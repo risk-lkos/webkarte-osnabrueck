@@ -524,6 +524,7 @@ details.erk-bild[open] > summary { margin-bottom: 4px; }
 .erk-zelle:hover { stroke: var(--fg); stroke-width: 2; }
 .erk-fuss { font-size: 11px; color: var(--fg2); font-style: italic; margin: 2px 0 0; }
 button.gp-bild { font-size: 12.5px; }
+.erk-sprung { margin: 6px 0 2px; }
 .profil-leinwand { cursor: pointer; }
 .dj-kante.klickbar, .dj-knoten.zentrum { cursor: pointer; }
 .dj-kante.klickbar:hover path:last-of-type { filter: brightness(1.15); stroke-width: 7; }

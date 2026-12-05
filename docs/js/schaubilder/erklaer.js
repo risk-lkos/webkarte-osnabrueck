@@ -4,7 +4,7 @@
    jedes Bild bei jedem Oeffnen gleich aussieht.
    Modi: verteilungsmasse, korrelation, ausgleichsgerade (Ansicht r2 = Bestimmtheitsmass), partielle_korrelation,
    konfidenzintervall, standardabweichung, signifikanz, effektstaerke, morans_i, raeumliche_regression,
-   permutationstest, kendalls_w, fehlermasse, monte_carlo.
+   permutationstest, kendalls_w, fehlermasse, monte_carlo, modularitaet (Netzbegriff).
    WK.erklaer.ausklapp(bild, ctx, titel) liefert ein Ausklappfeld, das das Bild erst beim Oeffnen baut. */
 (() => {
   const X = WK.sbx, U = WK.util;
@@ -494,6 +494,48 @@
       }
       zeichnen(0.5);
     },
+
+    modularitaet(R) {
+      const C = farben(), NAME = ['A', 'B', 'C', 'D'], MITTE = [[110, 72], [370, 72], [110, 188], [370, 188]];
+      // je Gemeinde fuenf Knoten im Fuenfeck, Ring und zwei Sehnen
+      const kn = [];
+      MITTE.forEach(([cx, cy], g) => { for (let i = 0; i < 5; i++) { const w = (-90 + 72 * i) * Math.PI / 180; kn.push({ g, x: cx + 32 * Math.cos(w), y: cy + 32 * Math.sin(w) }); } });
+      const innen = [];
+      for (let g = 0; g < 4; g++) { const o = g * 5; for (const [a, b] of [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [0, 3]]) innen.push({ a: o + a, b: o + b, zw: false }); }
+      // Verbindungen zwischen den Gemeinden: jeweils die einander naechsten Knoten, die zweite Verbindung je Paar ueber die naechstbesten
+      const naechste = (g, h) => [0, 1, 2, 3, 4].map(i => g * 5 + i).sort((i, j) => Math.hypot(kn[i].x - MITTE[h][0], kn[i].y - MITTE[h][1]) - Math.hypot(kn[j].x - MITTE[h][0], kn[j].y - MITTE[h][1]));
+      const zwischen = [[0, 1, 0], [2, 3, 0], [0, 2, 0], [1, 3, 0], [0, 1, 1], [2, 3, 1], [0, 2, 1], [1, 3, 1]].map(([g, h, n]) => ({ a: naechste(g, h)[n], b: naechste(h, g)[n], zw: true }));
+      const S = { k: 3, zu: new Set() };
+      const reg = X.regler('Verbindungen zwischen den Gemeinden', { min: 3, max: 8, step: 1, wert: 3, format: v => String(v) }, v => { S.k = v; for (const id of [...S.zu]) if (id >= innen.length + v) S.zu.delete(id); zeichnen(); });
+      R.leiste.appendChild(reg.el);
+      R.zweite.append(U.el('span', { class: 'klein' }, 'Eine Straße anklicken sperrt sie.'), X.knopf('Sperrungen aufheben', 'Alle gesperrten Straßen wieder öffnen', () => { S.zu.clear(); zeichnen(); }));
+      const svg = flaeche(R, 250);
+      function zeichnen() {
+        svg.innerHTML = '';
+        const kanten = innen.concat(zwischen.slice(0, S.k)), offen = kanten.filter((_, i) => !S.zu.has(i));
+        // Zusammenhang ohne die gesperrten Strassen
+        const p = kn.map((_, i) => i), f = i => (p[i] === i ? i : (p[i] = f(p[i])));
+        for (const k of offen) p[f(k.a)] = f(k.b);
+        const ab = [1, 2, 3].filter(g => f(g * 5) !== f(0));
+        MITTE.forEach(([cx, cy], g) => {
+          const weg = ab.includes(g);
+          e(svg, 'circle', { cx, cy, r: 48, fill: weg ? C.hv : C.neutral, 'fill-opacity': weg ? 0.14 : 0.08, stroke: weg ? C.hv : 'none', 'stroke-dasharray': '4 4' });
+          text(svg, cx, g < 2 ? cy - 54 : cy + 62, `Gemeinde ${NAME[g]}${weg ? ', abgeschnitten' : ''}`, { 'text-anchor': 'middle', class: 'sbx-label', fill: weg ? C.hv : 'var(--fg2)' });
+        });
+        kanten.forEach((k, i) => {
+          const a = kn[k.a], b = kn[k.b], zu = S.zu.has(i);
+          e(svg, 'line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: zu ? C.hv : (k.zw ? C.vi : 'var(--fg2)'), 'stroke-width': k.zw ? 4 : 2.5, 'stroke-dasharray': zu ? '5 4' : null, 'stroke-opacity': zu ? 0.9 : 0.85 });
+          const hit = e(svg, 'line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: 'transparent', 'stroke-width': 12, class: 'erk-zelle' });
+          hit.addEventListener('click', () => { if (zu) S.zu.delete(i); else S.zu.add(i); zeichnen(); });
+        });
+        kn.forEach(n => e(svg, 'circle', { cx: n.x, cy: n.y, r: 5, fill: ab.includes(n.g) ? C.hv : 'var(--fg)', stroke: 'var(--bg)', 'stroke-width': 1.5 }));
+        const nInnen = offen.filter(k => !k.zw).length, nZw = offen.filter(k => k.zw).length;
+        const abText = ab.length ? `<strong>${ab.length > 1 ? 'Die Gemeinden ' + ab.map(g => NAME[g]).join(' und ') + ' sind' : 'Gemeinde ' + NAME[ab[0]] + ' ist'} von Gemeinde A abgeschnitten.</strong>` : 'Alle vier Gemeinden sind untereinander erreichbar.';
+        info(R, `${offen.length} offene Straßen, davon ${nInnen} innerhalb der Gemeinden und ${nZw} zwischen ihnen, das sind ${z(nInnen / Math.max(1, offen.length) * 100, 0)} Prozent innen. ${abText}`,
+          'Jede Gemeinde ist in sich dicht vernetzt, untereinander hängen die Gemeinden nur an wenigen Straßen. So ein Netz heißt modular. Innerhalb einer Gemeinde gibt es fast immer einen Umweg. Fällt dagegen eine der wenigen Verbindungen zwischen den Gemeinden aus, kann eine ganze Gemeinde abgeschnitten werden. Mit dem Regler kommen Verbindungen hinzu, das Netz wird weniger modular, und einzelne Sperrungen bleiben folgenlos. Im Landkreis Osnabrück bilden die Gemeinden solche lokal vernetzten Module.');
+      }
+      zeichnen();
+    },
   };
 
   WK.schaubild.typ('erklaer', (spec) => {
@@ -507,10 +549,10 @@
     return R.wrap;
   });
 
-  // Ausklappfeld, baut das Bild erst beim ersten Oeffnen
-  function ausklapp(bild, ctx, titel) {
+  // Ausklappfeld, baut das Bild erst beim ersten Oeffnen; nach = Element unter dem Bild (etwa der Sprung zu den Daten)
+  function ausklapp(bild, ctx, titel, nach) {
     const det = U.el('details', { class: 'erk-bild' }, U.el('summary', {}, titel || bild.titel || 'Einfach erklärt'));
-    det.addEventListener('toggle', () => { if (det.open && !det.dataset.gebaut) { det.dataset.gebaut = '1'; det.appendChild(WK.schaubild.erzeugen(bild, ctx || {})); } });
+    det.addEventListener('toggle', () => { if (det.open && !det.dataset.gebaut) { det.dataset.gebaut = '1'; det.appendChild(WK.schaubild.erzeugen(bild, ctx || {})); if (nach) det.appendChild(nach); } });
     return det;
   }
   WK.erklaer = { ausklapp, get modi() { return Object.keys(MODI); } };

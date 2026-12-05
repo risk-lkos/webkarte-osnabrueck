@@ -42,7 +42,16 @@
    "formen": [
     "Verbindungsbedeutung(?:en)?",
     "Link Importance"
-   ]
+   ],
+   "bild": {
+    "typ": "dijkstra",
+    "modus": "mittel"
+   },
+   "sprung": {
+    "kapitel": "verbindungsbedeutung",
+    "folie": "mittelung-uber-alle-paare",
+    "text": "Im Handbuch: Folie „Mittelung über alle Paare“"
+   }
   },
   "demand_nodes": {
    "titel": "Demand Nodes (Gemeindezentren)",
@@ -97,7 +106,16 @@
    "lang": "Verfügbarkeit von mehr als einem Weg zwischen zwei Netzwerkknoten. Aktive Redundanz verteilt den Verkehr bereits im Alltagsbetrieb auf mehrere Routen, passive Redundanz wird erst im Störungsfall aktiviert (Snelder et al. 2012; Rivera-Royero et al. 2022). In dieser Arbeit gemeinsam mit den Umwegkosten als Verwundbarkeitstreiber V1 erfasst.",
    "formen": [
     "Redundanz(?:en)?"
-   ]
+   ],
+   "bild": {
+    "typ": "dijkstra",
+    "modus": "sperren"
+   },
+   "sprung": {
+    "kapitel": "verbindungsbedeutung",
+    "folie": "sperrung-einer-kante",
+    "text": "Im Handbuch: Folie „Sperrung einer Kante“"
+   }
   },
   "site_exposure": {
    "titel": "Standortbetroffenheit (Site Exposure)",
@@ -625,7 +643,13 @@
    ],
    "lang": "Algorithmus zur Berechnung der kürzesten Wege von einem Startknoten zu allen anderen Knoten eines gewichteten Graphen. Dient in dieser Arbeit der Neuberechnung der kürzesten Reisezeiten nach jeder Kantensperrung (Dijkstra 1959).",
    "bild": {
-    "typ": "dijkstra"
+    "typ": "dijkstra",
+    "modus": "dijkstra"
+   },
+   "sprung": {
+    "kapitel": "verbindungsbedeutung",
+    "folie": "kurzeste-wege-mit-dijkstra",
+    "text": "Im Handbuch: Folie „Kürzeste Wege mit Dijkstra“"
    }
   },
   "kritische_infrastruktur": {
@@ -657,6 +681,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "verteilungsmasse"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a33",
+    "text": "Jetzt mit den Daten der Arbeit: Diagramm der Verteilungen, Schritt 33"
    }
   },
   "korrelation": {
@@ -676,6 +706,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "korrelation"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a34",
+    "text": "Jetzt mit den Daten der Arbeit: Streudiagramm der Zusammenhänge, Schritt 34"
    }
   },
   "konfidenzintervall": {
@@ -693,6 +729,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "konfidenzintervall"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a34",
+    "text": "Jetzt mit den Daten der Arbeit: Streudiagramm der Zusammenhänge, Schritt 34"
    }
   },
   "partielle_korrelation": {
@@ -715,6 +757,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "partielle_korrelation"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a35",
+    "text": "Jetzt mit den Daten der Arbeit: Diagramm der partiellen Korrelation, Schritt 35"
    }
   },
   "effektstaerke": {
@@ -733,6 +781,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "effektstaerke"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a36",
+    "text": "Jetzt mit den Daten der Arbeit: Temperatur je Beschattungsklasse, Schritt 36"
    }
   },
   "morans_i": {
@@ -752,6 +806,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "morans_i"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a37",
+    "text": "Jetzt mit den Daten der Arbeit: Moran-Streudiagramm, Schritt 37"
    }
   },
   "raeumliche_regression": {
@@ -770,6 +830,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "raeumliche_regression"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a37",
+    "text": "Jetzt mit den Daten der Arbeit: Moran-Streudiagramm, Schritt 37"
    }
   },
   "permutationstest": {
@@ -789,6 +855,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "permutationstest"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a38",
+    "text": "Jetzt mit den Daten der Arbeit: Permutationstest selbst würfeln, Schritt 38"
    }
   },
   "kendalls_w": {
@@ -807,6 +879,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "kendalls_w"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a39",
+    "text": "Jetzt mit den Daten der Arbeit: Varianten im Vergleich, Schritt 39"
    }
   },
   "fehlermasse": {
@@ -827,6 +905,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "fehlermasse"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a40",
+    "text": "Jetzt mit den Daten der Arbeit: Fehlermaße der ECOSTRESS-Komposite, Schritt 40"
    }
   },
   "monte_carlo": {
@@ -845,6 +929,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "monte_carlo"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a41",
+    "text": "Jetzt mit den Daten der Arbeit: Monte-Carlo-Simulation selbst rechnen, Schritt 41"
    }
   },
   "bestimmtheitsmass": {
@@ -861,6 +951,12 @@
     "typ": "erklaer",
     "modus": "ausgleichsgerade",
     "ansicht": "r2"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a35",
+    "text": "Jetzt mit den Daten der Arbeit: Diagramm der partiellen Korrelation, Schritt 35"
    }
   },
   "standardabweichung": {
@@ -895,6 +991,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "signifikanz"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a36",
+    "text": "Jetzt mit den Daten der Arbeit: Temperatur je Beschattungsklasse, Schritt 36"
    }
   },
   "retrieval": {
@@ -923,6 +1025,12 @@
    "bild": {
     "typ": "erklaer",
     "modus": "ausgleichsgerade"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "der-ganze-arbeitsablauf",
+    "schritt": "a35",
+    "text": "Jetzt mit den Daten der Arbeit: Diagramm der partiellen Korrelation, Schritt 35"
    }
   },
   "ecostress": {
@@ -1003,7 +1111,11 @@
    "formen": [
     "Modularität",
     "modularen Netzwerken"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "modularitaet"
+   }
   },
   "inhaltsanalyse": {
    "titel": "Qualitative Inhaltsanalyse",
@@ -1023,7 +1135,16 @@
    ],
    "formen": [
     "Zonenstatistik(?:en)?"
-   ]
+   ],
+   "bild": {
+    "typ": "komposit",
+    "modus": "puffer"
+   },
+   "sprung": {
+    "kapitel": "hitze-methode",
+    "folie": "vom-pixel-zur-kante",
+    "text": "Im Handbuch: Folie „Vom Pixel zur Kante“"
+   }
   },
   "ipcc": {
    "titel": "IPCC und SREX",

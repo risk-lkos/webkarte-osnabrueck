@@ -122,7 +122,7 @@ WK.handbuch = (() => {
     S.standEl.textContent = S.daten.stand ? `Stand ${S.daten.stand}` : '';
     if (opts.glossar) { zeigeKapitel('glossar', 0, { begriff: opts.glossar, bild: opts.bild }); }
     else if (opts.treffer) { springen(opts.treffer); }
-    else if (opts.kapitel && kapitel(opts.kapitel)) zeigeKapitel(opts.kapitel, opts.folie || 0);
+    else if (opts.kapitel && kapitel(opts.kapitel)) zeigeKapitel(opts.kapitel, opts.folie || 0, { schritt: opts.schritt });
     else if (opts.start || !S.gezeigt) zeigeStart();
     else neuZeichnen();                                   // wieder geoeffnet: an derselben Stelle, Karte bleibt wie sie ist
     S.gezeigt = true;
@@ -264,6 +264,7 @@ WK.handbuch = (() => {
     if (vonRect && neuesKapitel && !reduziert()) zoomAus(box, vonRect);
     if (opts.markieren) markieren(fl, opts.markieren);
     if (opts.begriff) begriffAnspringen(fl, opts.begriff, opts.bild);
+    if (opts.schritt) schrittAnspringen(fl, opts.schritt);
     if (!opts.ohneKarte && S.karteFolgt) karteAnwenden(karteSpec(k, f));
     WK.bus.emit('handbuch', { offen: S.offen });
   }
@@ -315,7 +316,7 @@ WK.handbuch = (() => {
     const aus = [];
     for (const [key, b] of Object.entries(begr)) {
       const a = b.glossar ? arbeit.find(x => x.titel === b.glossar) : null;
-      aus.push({ key, titel: b.titel, kurz: b.kurz || '', lang: a ? a.text : (b.lang || ''), arbeit: !!a, siehe: b.siehe || [], bild: b.bild || null });
+      aus.push({ key, titel: b.titel, kurz: b.kurz || '', lang: a ? a.text : (b.lang || ''), arbeit: !!a, siehe: b.siehe || [], bild: b.bild || null, sprung: b.sprung || null });
     }
     for (const a of arbeit) if (!verknuepft.has(a.titel)) aus.push({ key: 'arbeit:' + a.titel, titel: a.titel, kurz: '', lang: a.text, arbeit: true, siehe: [] });
     aus.sort((x, y) => x.titel.localeCompare(y.titel, 'de'));
@@ -337,7 +338,7 @@ WK.handbuch = (() => {
         // Begriffe in den Texten springen zum jeweiligen Eintrag der Liste
         const text = t => WK.glossar.verlinken ? WK.glossar.verlinken(t, e.key, k => { if (inp.value) { inp.value = ''; zeichnen(); } begriffAnspringen(wrap, k); }) : t;
         if (e.kurz) art.appendChild(U.el('p', {}, text(e.kurz)));
-        if (e.bild && WK.erklaer) art.appendChild(WK.erklaer.ausklapp(e.bild, { handbuch: api }, 'Einfach erklärt, mit Bild'));
+        if (e.bild && WK.erklaer) art.appendChild(WK.erklaer.ausklapp(e.bild, { handbuch: api }, 'Einfach erklärt, mit Bild', sprungKnopf(e.sprung)));
         if (e.lang) art.appendChild(e.kurz ? U.el('details', {}, U.el('summary', {}, 'Wortlaut im Glossar der Arbeit'), U.el('p', {}, text(e.lang))) : U.el('p', {}, text(e.lang), ' ', U.el('span', { class: 'klein' }, '· Glossar der Arbeit')));
         const chips = e.siehe.filter(s => (WK.daten.glossar.begriffe || {})[s]);
         if (chips.length) art.appendChild(U.el('div', { class: 'hb-chips' }, U.el('span', { class: 'klein' }, 'siehe:'), ...chips.map(s => U.el('button', { type: 'button', onclick: () => begriffAnspringen(wrap, s) }, WK.daten.glossar.begriffe[s].titel))));
@@ -355,6 +356,24 @@ WK.handbuch = (() => {
     const det = (bild && el.querySelector('details.erk-bild')) || el.querySelector('details:not(.erk-bild)');
     if (det) det.open = true;
     setTimeout(() => { try { el.scrollIntoView({ block: 'start' }); } catch (e) { /* leer */ } el.classList.add('hb-blink'); setTimeout(() => el.classList.remove('hb-blink'), 1600); }, 30);
+  }
+  // Sprung vom Erklaerbild zu den Daten der Arbeit: { kapitel, folie, schritt, text }
+  function sprungKnopf(s) {
+    if (!s || !s.kapitel) return null;
+    return U.el('p', { class: 'erk-sprung' }, U.el('button', { type: 'button', class: 'aktiv', onclick: () => zeigeKapitel(s.kapitel, s.folie || 0, { schritt: s.schritt }) }, '▸ ' + (s.text || 'Im Handbuch zeigen')));
+  }
+  // Schritt in einem Ablaufschaubild der Folie waehlen und sein Diagramm aufklappen; das Schaubild laedt asynchron
+  function schrittAnspringen(fl, id) {
+    let n = 0;
+    const t = setInterval(() => {
+      const w = fl.isConnected ? [...fl.querySelectorAll('*')].find(x => x.sbApi) : null;
+      if (!w) { if (++n > 80 || !fl.isConnected) clearInterval(t); return; }
+      clearInterval(t);
+      w.sbApi.waehlen(id);
+      const det = w.querySelector('details.sb-diagramm');
+      if (det && !det.open) det.open = true;
+      setTimeout(() => { try { (det || w).scrollIntoView({ block: 'start' }); } catch (e) { /* leer */ } }, 60);
+    }, 100);
   }
   const slug = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

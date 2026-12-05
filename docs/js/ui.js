@@ -285,7 +285,7 @@ WK.ui = (() => {
     S.dialog.querySelector('.dialog-box').style.width = opts.breit ? 'min(1200px, 100%)' : 'min(960px, 100%)';
     return box;
   }
-  function dialogSchliessen() { S.dialog.hidden = true; }
+  function dialogSchliessen() { if (S.dialog) S.dialog.hidden = true; }
   function melden(text, ms) {
     if (!S.meldung) { S.meldung = U.el('div', { style: { position: 'fixed', left: '50%', bottom: '40px', transform: 'translateX(-50%)', background: 'rgba(28,30,33,.92)', color: '#fff', padding: '8px 14px', borderRadius: '8px', zIndex: 60, fontSize: '13px', boxShadow: 'var(--schatten)' } }); document.body.appendChild(S.meldung); }
     S.meldung.textContent = text; S.meldung.hidden = false;
