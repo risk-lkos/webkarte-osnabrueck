@@ -302,7 +302,8 @@ WK.handbuch = (() => {
       for (const key of f.bedienung) { const b = (gl.bedienung || {})[key]; if (!b) continue; dl.appendChild(U.el('dt', {}, b.titel)); dl.appendChild(U.el('dd', {}, b.kurz)); }
       box.appendChild(dl);
     }
-    if (f.tour && WK.tour) box.appendChild(U.el('p', {}, U.el('button', { type: 'button', class: 'aktiv', onclick: () => { schliessen(); WK.tour.start(f.tour); } }, f.tour === 'willkommen' ? 'Geführte Tour starten' : 'An der Karte zeigen ›')));
+    if (f.tour === 'statistik' && WK.statTour) box.appendChild(U.el('p', {}, U.el('button', { type: 'button', class: 'aktiv', onclick: () => WK.statTour.start() }, 'Tour „Statistik in fünf Minuten“ starten')));
+    else if (f.tour && WK.tour) box.appendChild(U.el('p', {}, U.el('button', { type: 'button', class: 'aktiv', onclick: () => { schliessen(); WK.tour.start(f.tour); } }, f.tour === 'willkommen' ? 'Geführte Tour starten' : 'An der Karte zeigen ›')));
     if (k.typ === 'glossar') box.appendChild(glossarListe(opts));
     if (f.schaubild && WK.schaubild) { try { box.appendChild(WK.schaubild.erzeugen(f.schaubild, { handbuch: api, kapitel: k, folie: f })); } catch (e) { console.warn('Schaubild', e); } }
     return box.childNodes.length ? box : null;
@@ -347,6 +348,7 @@ WK.handbuch = (() => {
       if (!n) liste.appendChild(U.el('p', { class: 'hinweis' }, 'Kein Begriff gefunden.'));
     };
     inp.addEventListener('input', U.debounce(zeichnen, 100));
+    if (WK.statTour) wrap.appendChild(U.el('p', { class: 'klein' }, 'Die Statistikbegriffe gibt es auch als kurze Tour mit Bildern: ', U.el('button', { type: 'button', onclick: () => WK.statTour.start() }, 'Statistik in fünf Minuten ›')));
     wrap.appendChild(inp); wrap.appendChild(liste); zeichnen();
     return wrap;
   }

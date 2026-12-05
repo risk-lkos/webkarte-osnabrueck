@@ -266,7 +266,8 @@
    "formen": [
     "Gefährdungsstufen?",
     "H-Schemas?",
-    "H-Stufen?"
+    "H-Stufen?",
+    "H[1-6]"
    ]
   },
   "ortsgekoppelt": {
@@ -1156,7 +1157,8 @@
    ],
    "formen": [
     "IPCC",
-    "SREX"
+    "SREX",
+    "AR[4-6]"
    ]
   },
   "datenhalter": {
@@ -1192,8 +1194,84 @@
    ],
    "formen": [
     "EPSG:25832",
-    "EPSG"
+    "EPSG",
+    "ETRS89"
    ]
+  },
+  "forschungsfragen": {
+   "titel": "Forschungsfragen FF1 und FF2, Hypothesen Hyp1 bis Hyp3",
+   "kurz": "Die Hauptfrage der Arbeit verbindet zwei Anliegen, die in zwei Teilfragen überführt werden. Die erste Teilfrage, kurz FF1, fragt, wie sich die klimabezogene Vulnerabilität des Straßennetzes im Raum verteilt und welche Abschnitte sich daraus als räumliche Prioritäten für präventive Anpassung ableiten lassen. Die zweite Teilfrage, kurz FF2, fragt, wie die institutionellen Reaktionsmuster der zuständigen Behörden mit diesen Vulnerabilitäten umgehen und inwiefern sie diese reproduzieren oder mildern. Drei Hypothesen leiten die Prüfung. Hyp1 zielt auf die räumliche Konzentration der Gefahrendeterminante, Hyp2 auf die akkumulierende Exposition und Hyp3 auf die Reaktionsdeterminante mit dem Fail-Safe-Paradigma. Die Kürzel Hyp1 bis Hyp3 unterscheiden die Hypothesen von den Gefährdungsstufen H1 bis H6.",
+   "formen": [
+    "FF[12]",
+    "Hyp[1-3]"
+   ],
+   "siehe": [
+    "gefaehrdungsstufe"
+   ]
+  },
+  "treiber": {
+   "titel": "Treiber und ihre Kürzel",
+   "kurz": "Innerhalb jeder Determinante wirken einzelne, benannte Treiber. Die Arbeit führt sie mit Kurzlabels, damit Methodik, Ergebnisse und Diskussion dieselben Bezugspunkte verwenden. V1 steht für Redundanz und Umwegkosten und V3 für Zentralität bei der Vulnerabilität. E1 steht für Betroffenheit und E2 für Umfang bei der Exposition. G-p, G-f und G-h stehen für die drei Gefahren. R1 bis R7 sind die qualitativ erhobenen Reaktionstreiber, sieben einzeln adressierbare Kategorien aus dem Kategoriensystem der Inhaltsanalyse: R1 Umleitungsmanagement, R2 Detektion und Lagebild, R3 Instandsetzung, R4 präventive Vorsorge, R5 bauliche Anpassung, R6 Planung und Governance sowie R7 reaktionsbedingte Risikoerzeugung.",
+   "formen": [
+    "Reaktionstreiber",
+    "R[1-7]",
+    "V[13]",
+    "E[12]",
+    "G-[pfh]"
+   ],
+   "siehe": [
+    "redundanz",
+    "exposition",
+    "verwundbarkeit",
+    "gefahr",
+    "inhaltsanalyse"
+   ]
+  },
+  "rnp": {
+   "titel": "Road Network Performance (RNP)",
+   "kurz": "Unter dem Begriff Road Network Performance hat sich in den vergangenen drei Jahrzehnten ein breites Forschungsfeld herausgebildet, das sich mit der systematischen Erfassung und Bewertung von Stärken und Schwächen in Straßennetzen befasst. RNP ist der übergreifende Rahmen, in dem verschiedene Konzepte eingeordnet und zueinander in Beziehung gesetzt werden, unter anderem Konnektivität, Vulnerabilität und Resilienz. Das Handbuch widmet ihm ein eigenes Kapitel.",
+   "formen": [
+    "Road Network Performance",
+    "RNP"
+   ],
+   "siehe": [
+    "konnektivitaet",
+    "verbindungszuverlaessigkeit",
+    "reisezeitzuverlaessigkeit",
+    "moes"
+   ]
+  },
+  "moes": {
+   "titel": "Measures of Effectiveness (MOEs)",
+   "kurz": "Konkrete Messgrößen, mit denen quantitative Ansätze über mathematische Modelle die Leistung eines Straßennetzes direkt messen. Qualitative Ansätze liefern konzeptionelle Einordnungen und Einblicke in Wirkungsmechanismen und Managementstrategien. Erst quantitative Maße unterstützen dagegen eine Priorisierung von Präventions-, Vorbereitungs- und Anpassungsmaßnahmen.",
+   "formen": [
+    "Measures of Effectiveness",
+    "MOEs?"
+   ],
+   "siehe": [
+    "rnp"
+   ]
+  },
+  "anc": {
+   "titel": "Average Node Connectivity (ANC)",
+   "kurz": "Das von Boeing eingeführte Maß gibt an, wie viele Knoten im Durchschnitt entfernt werden müssen, um ein zufällig gewähltes Knotenpaar voneinander zu trennen. Eine niedrige ANC zeigt brüchige Stellen im Netzwerk an, an denen bereits der Ausfall weniger Komponenten die Erreichbarkeit ganzer Teilbereiche gefährdet. Urbane Netze weisen in der Regel aufgrund ihrer Gitter- oder Rasterstrukturen eine höhere ANC auf als periphere oder ländliche Netzwerke, was auf ihre größere strukturelle Redundanz zurückzuführen ist.",
+   "formen": [
+    "Average Node Connectivity",
+    "ANC"
+   ],
+   "siehe": [
+    "konnektivitaet",
+    "gradverteilung"
+   ]
+  },
+  "habs": {
+   "titel": "Hazard-affected bodies (HABs)",
+   "kurz": "Die von Gefahren betroffenen Einheiten. Auf jeder räumlichen Skala, von der Gemeinde über den Landkreis bis zum Nationalstaat, unterscheidet sich die Resilienz aufgrund ihrer Attribute, also der ökonomischen, institutionellen, sozialen und ökologischen Eigenschaften unterschiedlicher Lokalitäten.",
+   "formen": [
+    "hazard-affected bodies",
+    "HABs?"
+   ],
+   "siehe": []
   }
  },
  "gruppen": {

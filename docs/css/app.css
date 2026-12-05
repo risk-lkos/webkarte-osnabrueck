@@ -201,6 +201,9 @@ tr:hover .hilfe-knopf.dezent, .hilfe-knopf.dezent:focus, .hilfe-knopf.dezent.akt
 .tour-punkte { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
 .tour-punkte span { width: 6px; height: 6px; border-radius: 50%; background: var(--bg3); }
 .tour-punkte span.an { background: var(--akzent); }
+.tour-karte.stat-tour { width: min(620px, calc(100vw - 16px)); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.stat-tour-daten { border-top: 1px solid var(--bg3); margin-top: 8px; padding-top: 4px; }
+.stat-tour-marke { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--fg2); margin-bottom: 2px; }
 .farbe-punkt { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); flex: none; }
 .balken { display: inline-block; height: 10px; width: 44px; border-radius: 2px; border: 1px solid rgba(0,0,0,.15); flex: none; }
 
