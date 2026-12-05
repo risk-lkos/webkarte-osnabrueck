@@ -209,6 +209,14 @@
   function aufbauen(R, spec, ctx, kw) {
     const modus = MODI[spec.modus] ? spec.modus : 'verteilung';
     MODI[modus](R, ctx, kw, spec);
+    // Einfaches Erklaerbild zum Verfahren, mit erfundenem Zahlenbeispiel (erklaer.js)
+    const EINFACH = {
+      verteilung: ['verteilungsmasse', 'Median, Interquartilsabstand und Schiefe'], zusammenhang: ['korrelation', 'Korrelation nach Pearson und Spearman'],
+      partiell: ['partielle_korrelation', 'partielle Korrelation'], beschattung: ['effektstaerke', 'Effektstärke und Cliff’s δ'],
+      raeumlich: ['morans_i', 'Moran’s I'], permutation: ['permutationstest', 'Permutationstest'], konkordanz: ['kendalls_w', 'Kendall’s W und Jaccard-Index'],
+      fehler: ['fehlermasse', 'Versatz, RMSE und Konkordanz'], montecarlo: ['monte_carlo', 'Monte-Carlo-Simulation'],
+    }[modus];
+    if (EINFACH && WK.erklaer) R.wrap.appendChild(WK.erklaer.ausklapp({ typ: 'erklaer', modus: EINFACH[0] }, ctx, `Einfach erklärt: ${EINFACH[1]}`));
   }
 
   const MODI = {

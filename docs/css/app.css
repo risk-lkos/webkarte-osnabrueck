@@ -515,6 +515,15 @@ a.hb-auto:hover, a.gl-link:hover, a.hb-auto:focus-visible, a.gl-link:focus-visib
 .stat-grenzen > span { position: absolute; top: 1px; transform: translateX(-50%); }
 .stat-ampel > p { margin: 3px 0 2px; font-size: 13px; }
 .stat-ampel-quelle { font-size: 11px; color: var(--fg2); margin-bottom: 2px; }
+/* Einfache Erklaerbilder (erklaer.js) im Glossar und unter den Statistik-Diagrammen */
+details.erk-bild { margin: 8px 0 4px; border: 1px solid var(--bg3); border-radius: 8px; padding: 4px 8px; }
+details.erk-bild > summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--akzent, var(--fg)); padding: 2px 0; }
+details.erk-bild[open] > summary { margin-bottom: 4px; }
+.erk-svg { display: block; width: 100%; max-width: 560px; margin: 0 auto; }
+.erk-zelle { cursor: pointer; }
+.erk-zelle:hover { stroke: var(--fg); stroke-width: 2; }
+.erk-fuss { font-size: 11px; color: var(--fg2); font-style: italic; margin: 2px 0 0; }
+button.gp-bild { font-size: 12.5px; }
 .profil-leinwand { cursor: pointer; }
 .dj-kante.klickbar, .dj-knoten.zentrum { cursor: pointer; }
 .dj-kante.klickbar:hover path:last-of-type { filter: brightness(1.15); stroke-width: 7; }

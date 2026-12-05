@@ -11,7 +11,7 @@ WK.glossar = (() => {
     if (!spec) return null;
     if (spec.begriff) {
       const b = (d.begriffe || {})[spec.begriff]; if (!b) return null;
-      return { titel: b.titel, kurz: b.kurz, lang: b.lang, begriffe: b.siehe || [], art: b.lang ? 'Begriff aus dem Glossar der Arbeit' : 'Begriff' };
+      return { titel: b.titel, kurz: b.kurz, lang: b.lang, bild: b.bild || null, begriffe: b.siehe || [], art: b.lang ? 'Begriff aus dem Glossar der Arbeit' : 'Begriff' };
     }
     if (spec.gruppe) {
       const g = WK.daten.gruppe ? WK.daten.gruppe(spec.gruppe) : null, e = (d.gruppen || {})[spec.gruppe] || {};
@@ -103,6 +103,8 @@ WK.glossar = (() => {
     const chips = (e.begriffe || []).filter(k => (D().begriffe || {})[k]);
     if (chips.length) p.appendChild(U.el('div', { class: 'gp-chips' }, U.el('span', { class: 'klein' }, 'Begriffe:'), ...chips.map(k => U.el('button', { onclick: () => zeigen(anker, { begriff: k }) }, D().begriffe[k].titel))));
     const imHandbuch = spec.begriff && WK.handbuch;
+    // Erklaerbild: zu gross fuer das Popover, deshalb im Glossar des Handbuchs geoeffnet
+    if (e.bild && imHandbuch) p.appendChild(U.el('p', {}, U.el('button', { class: 'gp-bild', onclick: () => { schliessen(); WK.handbuch.oeffnen({ glossar: spec.begriff, bild: true }); } }, '▸ Einfach erklärt, mit Bild')));
     p.appendChild(U.el('div', { class: 'gp-fuss' }, U.el('span', { class: 'klein' }, e.art || ''),
       U.el('button', { class: 'gp-link', onclick: () => { schliessen(); if (imHandbuch) WK.handbuch.oeffnen({ glossar: spec.begriff }); else if (WK.handbuch) WK.handbuch.oeffnen({ kapitel: 'glossar' }); else dialog(); } }, imHandbuch ? 'im Handbuch' : 'ganzes Glossar')));
     p.hidden = false;

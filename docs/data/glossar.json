@@ -7,6 +7,9 @@
    "kurz": "Abschnitt des Straßennetzes zwischen zwei Knoten (Kreuzung, Einmündung oder Ende) aus OpenStreetMap. Die Kante ist die kleinste Einheit aller Kennwerte; das Straßennetz der Arbeit hat 72.238 Kanten.",
    "siehe": [
     "aktive_kante"
+   ],
+   "formen": [
+    "Kanten?"
    ]
   },
   "aktive_kante": {
@@ -91,7 +94,10 @@
     "cut_link",
     "konnektivitaet"
    ],
-   "lang": "Verfügbarkeit von mehr als einem Weg zwischen zwei Netzwerkknoten. Aktive Redundanz verteilt den Verkehr bereits im Alltagsbetrieb auf mehrere Routen, passive Redundanz wird erst im Störungsfall aktiviert (Snelder et al. 2012; Rivera-Royero et al. 2022). In dieser Arbeit gemeinsam mit den Umwegkosten als Verwundbarkeitstreiber V1 erfasst."
+   "lang": "Verfügbarkeit von mehr als einem Weg zwischen zwei Netzwerkknoten. Aktive Redundanz verteilt den Verkehr bereits im Alltagsbetrieb auf mehrere Routen, passive Redundanz wird erst im Störungsfall aktiviert (Snelder et al. 2012; Rivera-Royero et al. 2022). In dieser Arbeit gemeinsam mit den Umwegkosten als Verwundbarkeitstreiber V1 erfasst.",
+   "formen": [
+    "Redundanz(?:en)?"
+   ]
   },
   "site_exposure": {
    "titel": "Standortbetroffenheit (Site Exposure)",
@@ -120,7 +126,10 @@
     "Perzentilnormierung",
     "Perzentilrang(?:e?s)?",
     "Perzentilränge[n]?"
-   ]
+   ],
+   "bild": {
+    "typ": "perzentil"
+   }
   },
   "bezugsmenge": {
    "titel": "Bezugsmenge",
@@ -146,7 +155,10 @@
    "formen": [
     "Verschneidungsindex(?:es)?",
     "Verschneidungsindizes"
-   ]
+   ],
+   "bild": {
+    "typ": "verschneidung"
+   }
   },
   "rohindex": {
    "titel": "Unnormierte Fassung eines Index",
@@ -310,7 +322,11 @@
     "komposit",
     "beschattung_tcd"
    ],
-   "lang": "Satellitengestützt gemessene Temperatur der Erd- bzw. Fahrbahnoberfläche (hier Landsat 8/9, Thermalband ST_B10; ECOSTRESS als Kreuzvergleich). Als Indikator der Materialbeanspruchung der Lufttemperatur überlegen, da sonnenexponierter Asphalt bis zu 65 °C erreicht. Korreliert negativ mit dem Vegetationsanteil und positiv mit dem Versiegelungsgrad (Weng et al. 2004)."
+   "lang": "Satellitengestützt gemessene Temperatur der Erd- bzw. Fahrbahnoberfläche (hier Landsat 8/9, Thermalband ST_B10; ECOSTRESS als Kreuzvergleich). Als Indikator der Materialbeanspruchung der Lufttemperatur überlegen, da sonnenexponierter Asphalt bis zu 65 °C erreicht. Korreliert negativ mit dem Vegetationsanteil und positiv mit dem Versiegelungsgrad (Weng et al. 2004).",
+   "formen": [
+    "Landoberflächentemperatur(?:en)?",
+    "LST"
+   ]
   },
   "hitzewellenlage": {
    "titel": "Komposittemperatur (90. Perzentil)",
@@ -337,7 +353,10 @@
    "formen": [
     "Komposite?n?",
     "Kompositbildung"
-   ]
+   ],
+   "bild": {
+    "typ": "komposit"
+   }
   },
   "beschattung_tcd": {
    "titel": "Baumbedeckung und Versiegelung",
@@ -345,6 +364,10 @@
    "siehe": [
     "lst",
     "materielle_anfaelligkeit"
+   ],
+   "formen": [
+    "Baumbedeckung(?:sdichte)?",
+    "Versiegelung(?:sgrad)?"
    ]
   },
   "compound_index": {
@@ -369,7 +392,10 @@
    "lang": "Extreme Auswirkungen, die von mehreren statistisch abhängigen Variablen oder Ereignissen abhängen; auch eine Kombination für sich genommen nicht extremer Variablen kann zu einer extremen Auswirkung führen (Leonard et al. 2014). Im Simpson-Framework der Gefahrendeterminante zugeordnet und von der Aggregation abgegrenzt (Simpson et al. 2021). Ein Compound-Index beschreibt entsprechend die kausal gekoppelte Gleichzeitigkeit; er wird in dieser Arbeit nicht gebildet. Vgl. Aggregation, Belastungsprofil.",
    "formen": [
     "Compound[- ]Events?"
-   ]
+   ],
+   "bild": {
+    "typ": "compound"
+   }
   },
   "belastungsprofil": {
    "titel": "Belastungsprofil",
@@ -383,7 +409,10 @@
    "lang": "Zweite Ebene der Determinanten-Interaktion: die Überlagerung der drei gefahrenspezifischen Verschneidungsindizes (pluvial, fluvial, thermisch) auf demselben Netz. Eine Kante gilt als hoch belastet, sobald sie das oberste Dezil ihres jeweiligen Index erreicht; die Schwelle ist relativ definiert, da die Bezugsmengen der Gefahren erheblich voneinander abweichen. Das Profil ist als Zusammenschau der je Gefahr höchstbewerteten Kanten zu lesen, nicht als gemeinsame Eintrittswahrscheinlichkeit, und bildet eine Aggregation, keine Compound-Betrachtung ab (Simpson et al. 2021). Vgl. Aggregation, Compound Events.",
    "formen": [
     "Belastungsprofils?"
-   ]
+   ],
+   "bild": {
+    "typ": "belastungsprofil"
+   }
   },
   "baulastebene": {
    "titel": "Baulastebene (Baulastträger)",
@@ -407,7 +436,10 @@
     "exposition",
     "verwundbarkeit"
    ],
-   "lang": "Im Simpson-Framework nicht ein isoliertes physikalisches Ereignis, sondern das Resultat interagierender atmosphärischer und geophysikalischer Treiber wie Temperatur, Niederschlag oder Windgeschwindigkeit. Umfasst physische Vorbedingungen wie gesättigte Böden sowie compound weather and climate events (Simpson et al. 2021). In dieser Arbeit Starkregen, Flusshochwasser und Hitze."
+   "lang": "Im Simpson-Framework nicht ein isoliertes physikalisches Ereignis, sondern das Resultat interagierender atmosphärischer und geophysikalischer Treiber wie Temperatur, Niederschlag oder Windgeschwindigkeit. Umfasst physische Vorbedingungen wie gesättigte Böden sowie compound weather and climate events (Simpson et al. 2021). In dieser Arbeit Starkregen, Flusshochwasser und Hitze.",
+   "formen": [
+    "Gefahr(?:en)?"
+   ]
   },
   "exposition": {
    "titel": "Exposition",
@@ -418,7 +450,10 @@
     "gefahr",
     "verwundbarkeit"
    ],
-   "lang": "Im Simpson-Framework die raum-zeitliche Präsenz menschlicher, ökologischer oder technologischer Systeme an Orten, an denen Gefahren auftreten können. Sie verändert sich im Zeitverlauf und kann durch spezifische Treiber akkumulieren (Simpson et al. 2021). Für Straßeninfrastruktur akkumuliert sie durch Investitionsstau und veraltete Planungsstandards. In dieser Arbeit über die Treiber Betroffenheit (E1) und Umfang (E2) erfasst. Von der Exposition der RNP-Forschung im Sinne der konditionalen Vulnerabilität nach Jenelius et al. (2006) zu unterscheiden."
+   "lang": "Im Simpson-Framework die raum-zeitliche Präsenz menschlicher, ökologischer oder technologischer Systeme an Orten, an denen Gefahren auftreten können. Sie verändert sich im Zeitverlauf und kann durch spezifische Treiber akkumulieren (Simpson et al. 2021). Für Straßeninfrastruktur akkumuliert sie durch Investitionsstau und veraltete Planungsstandards. In dieser Arbeit über die Treiber Betroffenheit (E1) und Umfang (E2) erfasst. Von der Exposition der RNP-Forschung im Sinne der konditionalen Vulnerabilität nach Jenelius et al. (2006) zu unterscheiden.",
+   "formen": [
+    "Exposition(?:en)?"
+   ]
   },
   "verwundbarkeit": {
    "titel": "Verwundbarkeit (Vulnerabilität)",
@@ -429,7 +464,11 @@
     "gefahr",
     "exposition"
    ],
-   "lang": "In dieser Arbeit synonym verwendet. Im Simpson-Framework die Prädisposition eines Systems, durch das Auftreten einer Gefahr nachteilig beeinflusst zu werden, einschließlich Sensitivität und fehlender Bewältigungs- und Anpassungskapazität (Simpson et al. 2021). In der RNP-Forschung nach Berdica (2002) die Anfälligkeit des Straßenverkehrssystems gegenüber Vorfällen, die zu erheblichen Beeinträchtigungen seiner Funktionsfähigkeit führen können. In dieser Arbeit über die Verbindungsbedeutung erfasst. Vgl. Konditionale Vulnerabilität."
+   "lang": "In dieser Arbeit synonym verwendet. Im Simpson-Framework die Prädisposition eines Systems, durch das Auftreten einer Gefahr nachteilig beeinflusst zu werden, einschließlich Sensitivität und fehlender Bewältigungs- und Anpassungskapazität (Simpson et al. 2021). In der RNP-Forschung nach Berdica (2002) die Anfälligkeit des Straßenverkehrssystems gegenüber Vorfällen, die zu erheblichen Beeinträchtigungen seiner Funktionsfähigkeit führen können. In dieser Arbeit über die Verbindungsbedeutung erfasst. Vgl. Konditionale Vulnerabilität.",
+   "formen": [
+    "Verwundbarkeit(?:en)?",
+    "Vulnerabilität(?:en)?"
+   ]
   },
   "starkregen_szenarien": {
    "titel": "Starkregen-Szenarien (BKG)",
@@ -580,9 +619,14 @@
    ],
    "glossar": "Dijkstra-Algorithmus",
    "formen": [
-    "Dijkstra-Algorithmus"
+    "Dijkstra-Algorithmus",
+    "Algorithmus von Dijkstra",
+    "Kantengewichte?s?"
    ],
-   "lang": "Algorithmus zur Berechnung der kürzesten Wege von einem Startknoten zu allen anderen Knoten eines gewichteten Graphen. Dient in dieser Arbeit der Neuberechnung der kürzesten Reisezeiten nach jeder Kantensperrung (Dijkstra 1959)."
+   "lang": "Algorithmus zur Berechnung der kürzesten Wege von einem Startknoten zu allen anderen Knoten eines gewichteten Graphen. Dient in dieser Arbeit der Neuberechnung der kürzesten Reisezeiten nach jeder Kantensperrung (Dijkstra 1959).",
+   "bild": {
+    "typ": "dijkstra"
+   }
   },
   "kritische_infrastruktur": {
    "titel": "Kritische Infrastruktur",
@@ -607,8 +651,13 @@
    "formen": [
     "Interquartilsabstands?",
     "Wölbung",
-    "Schiefe(?= von| der| des)"
-   ]
+    "Schiefe(?= von| der| des)",
+    "Medians?"
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "verteilungsmasse"
+   }
   },
   "korrelation": {
    "titel": "Korrelation nach Pearson und Spearman",
@@ -621,8 +670,13 @@
    "formen": [
     "Pearson",
     "Spearman",
-    "Korrelationskoeffizienten?"
-   ]
+    "Korrelationskoeffizienten?",
+    "Korrelation(?:en)?"
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "korrelation"
+   }
   },
   "konfidenzintervall": {
    "titel": "Konfidenzintervall und Bootstrap",
@@ -632,10 +686,14 @@
     "morans_i"
    ],
    "formen": [
-    "Konfidenzintervalls?",
     "Bootstrap",
-    "nach Fisher"
-   ]
+    "nach Fisher",
+    "Konfidenzintervall(?:e|en|s)?"
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "konfidenzintervall"
+   }
   },
   "partielle_korrelation": {
    "titel": "Partielle Korrelation und Regressionsmodell",
@@ -653,7 +711,11 @@
     "Kollinearität",
     "Multikollinearität",
     "VIF"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "partielle_korrelation"
+   }
   },
   "effektstaerke": {
    "titel": "Kruskal-Wallis-Test, Effektstärke und Cliff's δ",
@@ -667,7 +729,11 @@
     "Effektstärken?",
     "ε²",
     "Cliff[’']s δ"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "effektstaerke"
+   }
   },
   "morans_i": {
    "titel": "Räumliche Autokorrelation, Moran's I und effektive Stichprobengröße",
@@ -682,7 +748,11 @@
     "räumliche[nr]? Autokorrelation",
     "effektive[nr]? Stichprobengröße",
     "räumliche[nr]? Abhängigkeit"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "morans_i"
+   }
   },
   "raeumliche_regression": {
    "titel": "Geographisch gewichtete Regression und räumliche Regressionsmodelle",
@@ -696,7 +766,11 @@
     "Lag-Modells?",
     "Fehlermodells?",
     "lokale[ns]? R²"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "raeumliche_regression"
+   }
   },
   "permutationstest": {
    "titel": "Permutationstest, Zufallserwartung und p-Wert",
@@ -711,7 +785,11 @@
     "Zufallserwartung",
     "p-Werte?",
     "Nullverteilung"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "permutationstest"
+   }
   },
   "kendalls_w": {
    "titel": "Kendall's W, Intraklassen-Korrelation und Jaccard-Index",
@@ -725,7 +803,11 @@
     "Kendall[’']s W",
     "Intraklassen-Korrelation",
     "Jaccard-Index(?:es)?"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "kendalls_w"
+   }
   },
   "fehlermasse": {
    "titel": "Fehlermaße: Versatz, RMSE, MAE und Konkordanz nach Lin",
@@ -741,7 +823,11 @@
     "mittlere[nr]? absolute[nr]? Fehler",
     "Konkordanz nach Lin",
     "Fehlermaße?n?"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "fehlermasse"
+   }
   },
   "monte_carlo": {
    "titel": "Monte-Carlo-Simulation",
@@ -755,7 +841,11 @@
     "Monte-Carlo-Simulation(?:en)?",
     "Messunsicherheit",
     "Top-50-Überlappung"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "monte_carlo"
+   }
   },
   "bestimmtheitsmass": {
    "titel": "Bestimmtheitsmaß R²",
@@ -766,7 +856,12 @@
    ],
    "formen": [
     "Bestimmtheitsmaß(?:es)?"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "ausgleichsgerade",
+    "ansicht": "r2"
+   }
   },
   "standardabweichung": {
    "titel": "Standardabweichung und Normalverteilung",
@@ -780,7 +875,11 @@
     "Standardabweichung(?:en)?",
     "Normalverteilung",
     "normalverteilte[nrs]?"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "standardabweichung"
+   }
   },
   "signifikanz": {
    "titel": "Signifikanz",
@@ -792,7 +891,11 @@
    ],
    "formen": [
     "Signifikanz(?:tests?)?"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "signifikanz"
+   }
   },
   "retrieval": {
    "titel": "Retrieval-Unsicherheit",
@@ -816,7 +919,11 @@
    "formen": [
     "Ausgleichsgeraden?",
     "kleinsten Quadrate"
-   ]
+   ],
+   "bild": {
+    "typ": "erklaer",
+    "modus": "ausgleichsgerade"
+   }
   },
   "ecostress": {
    "titel": "ECOSTRESS",
@@ -840,6 +947,131 @@
    ],
    "formen": [
     "Landsat"
+   ]
+  },
+  "flexibilitaet": {
+   "titel": "Flexibilität und Agilität",
+   "kurz": "Zwei Eigenschaften eines erweiterten Resilienzverständnisses, das über die Robustheit hinausgeht. Flexibilität beschreibt die Fähigkeit, Systemparameter umzukonfigurieren, um auf vorhersehbare Veränderungen zu reagieren. Agilität bezeichnet die Fähigkeit zur Anpassung und Weiterentwicklung unter kontinuierlichen und unvorhergesehenen Veränderungen.",
+   "siehe": [
+    "robustheit",
+    "redundanz"
+   ],
+   "formen": [
+    "Flexibilität",
+    "Agilität"
+   ]
+  },
+  "planaritaet": {
+   "titel": "Planarität",
+   "kurz": "Ein planarer Graph lässt sich so in einer Ebene darstellen, dass sich seine Kanten ausschließlich an Knoten kreuzen. Straßennetze sind in der Regel nahezu planar, weil Über- und Unterführungen, Brücken und Tunnel zwar vorkommen, aber im Verhältnis zur Gesamtzahl der Kanten selten sind. Nach der Eulerschen Formel hat ein planarer Graph mit N Knoten höchstens 3N − 6 Kanten.",
+   "siehe": [
+    "gradverteilung",
+    "kante"
+   ],
+   "formen": [
+    "Planarität",
+    "planare[nr]? Graph(?:en)?"
+   ],
+   "bild": {
+    "typ": "netzform"
+   }
+  },
+  "gradverteilung": {
+   "titel": "Knotengrad und Gradverteilung",
+   "kurz": "Der Grad eines Knotens ist die Zahl der Verbindungen, die an ihm zusammenkommen. Die Gradverteilung ist die Verteilung dieser Zahl über alle Knoten. In Straßennetzen ist sie schmal und stark um den Mittelwert konzentriert, die meisten Kreuzungen sind drei- oder vierarmig. Boeing ermittelte für 27.000 US-amerikanische Straßennetze einen mittleren Durchschnittsgrad von etwa 2,9 Straßen pro Knoten. In skalenfreien Netzwerken folgt die Gradverteilung dagegen einem Potenzgesetz, und einzelne Knoten haben als Hubs extrem viele Verbindungen.",
+   "siehe": [
+    "planaritaet",
+    "kante"
+   ],
+   "formen": [
+    "Gradverteilung(?:en)?",
+    "Knotengrade?s?",
+    "Durchschnittsgrade?s?"
+   ],
+   "bild": {
+    "typ": "netzform",
+    "modus": "graph"
+   }
+  },
+  "modularitaet": {
+   "titel": "Modularität",
+   "kurz": "Von modularen Netzwerken spricht man, wenn dicht vernetzte Knotengruppen untereinander nur schwach verbunden sind. Die Verbindungen zwischen den Modulen sind für die Robustheit des Gesamtsystems besonders wichtig. Eine steigende Modularität kann die Anfälligkeit für kaskadierende Ausfälle erhöhen, weil der Ausfall einer solchen Verbindung ganze Teilsysteme isolieren kann. Im Landkreis Osnabrück bilden die Gemeinden lokal vernetzte Module.",
+   "siehe": [
+    "kritische_infrastruktur",
+    "redundanz"
+   ],
+   "formen": [
+    "Modularität",
+    "modularen Netzwerken"
+   ]
+  },
+  "inhaltsanalyse": {
+   "titel": "Qualitative Inhaltsanalyse",
+   "kurz": "Die Interviews der Arbeit werden mit der inhaltlich strukturierenden qualitativen Inhaltsanalyse nach Kuckartz in sieben Phasen ausgewertet. Ihr Ziel ist ein geordnetes Kategoriensystem aus dem Material. Das Verfahren dient als methodische Brücke, um die Praxiserfahrungen der Akteure systematisch in das Klimarisiko-Framework zu übersetzen.",
+   "siehe": [],
+   "formen": [
+    "(?:qualitative[nr]? )?Inhaltsanalyse"
+   ]
+  },
+  "zonenstatistik": {
+   "titel": "Zonenstatistik",
+   "kurz": "Die Zonenstatistik fasst die Werte aller Rasterzellen, die in einer Fläche liegen, zu einem Kennwert zusammen. In der Arbeit ist die Fläche der Puffer um eine Kante. So wird etwa die Komposittemperatur als mittlerer Wert im 50-m-Puffer auf die Kante übertragen.",
+   "siehe": [
+    "lst",
+    "hitzewellenlage",
+    "kante"
+   ],
+   "formen": [
+    "Zonenstatistik(?:en)?"
+   ]
+  },
+  "ipcc": {
+   "titel": "IPCC und SREX",
+   "kurz": "Der IPCC ist der Weltklimarat der Vereinten Nationen, der den Stand der Klimaforschung in Sachstandsberichten zusammenfasst, abgekürzt AR4, AR5 und AR6. In den Berichten bis einschließlich AR4 spielte das Konzept des Risikos eine untergeordnete Rolle. Der Sonderbericht zu Extremereignissen, kurz SREX, markierte einen Wendepunkt. Er setzte Klimarisiko erstmals explizit mit Katastrophenrisiko gleich und zerlegte es in die drei Komponenten Gefahr, Exposition und Verwundbarkeit.",
+   "siehe": [
+    "gefahr",
+    "exposition",
+    "verwundbarkeit"
+   ],
+   "formen": [
+    "IPCC",
+    "SREX"
+   ]
+  },
+  "datenhalter": {
+   "titel": "BKG, NLWKN und DWD",
+   "kurz": "Die Behörden, deren Daten die Arbeit nutzt. Das BKG, das Bundesamt für Kartographie und Geodäsie, stellt die Hinweiskarte Starkregengefahren bereit. Der NLWKN, der Niedersächsische Landesbetrieb für Wasserwirtschaft, Küsten- und Naturschutz, stellt die Hochwassergefahrenkarten nach der EG-Hochwasserrisikomanagement-Richtlinie bereit. Aus den Stationsreihen des DWD, des Deutschen Wetterdienstes, wurden heiße Tage und Trockenperioden bestimmt.",
+   "siehe": [
+    "hqextrem",
+    "landsat"
+   ],
+   "formen": [
+    "BKG",
+    "NLWKN",
+    "DWD"
+   ]
+  },
+  "osm": {
+   "titel": "OpenStreetMap und OSMnx",
+   "kurz": "OpenStreetMap, kurz OSM, ist eine frei nutzbare Weltkarte, die von Freiwilligen erstellt wird. Aus ihr stammt das Straßennetz der Arbeit. OSMnx ist ein Programmpaket, das Straßennetze aus OpenStreetMap als Graph aus Knoten und Kanten aufbereitet. Brücken und Tunnel lassen sich über ihre Markierungen in den OpenStreetMap-Rohdaten erkennen.",
+   "siehe": [
+    "kante"
+   ],
+   "formen": [
+    "OpenStreetMap",
+    "OSMnx",
+    "OSM"
+   ]
+  },
+  "epsg": {
+   "titel": "EPSG:25832",
+   "kurz": "Kennung des Koordinatenbezugssystems ETRS89 mit UTM-Abbildung in Zone 32 Nord. In diesem System werden Entfernungen und Flächen in Metern gerechnet. Die Landsat-Szenen wurden auf ein gemeinsames 30-m-Raster in EPSG:25832 gebracht.",
+   "siehe": [
+    "landsat"
+   ],
+   "formen": [
+    "EPSG:25832",
+    "EPSG"
    ]
   }
  },
