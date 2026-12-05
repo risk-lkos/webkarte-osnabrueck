@@ -599,7 +599,7 @@
   },
   "verteilungsmasse": {
    "titel": "Median, Interquartilsabstand, Schiefe und Wölbung",
-   "kurz": "Vier Maße beschreiben die Form einer Verteilung. Der Median ist der mittlere Wert der sortierten Liste, je die Hälfte der Kanten liegt darüber und darunter. Einzelne Extremwerte verschieben ihn nicht. Der Interquartilsabstand ist die Breite der mittleren Hälfte, vom 25. bis zum 75. Perzentil. Die Schiefe misst die Asymmetrie. Ist sie positiv, reicht ein langer Ausläufer zu hohen Werten, ab etwa eins gilt sie als stark. Die Wölbung misst, wie häufig extreme Werte sind, null entspricht einer Normalverteilung. Die Verbindungsbedeutung ist mit einer Schiefe von 26,8 extrem schief, die Komposittemperatur mit 0,07 fast symmetrisch. Deshalb verschneidet die Arbeit Perzentilränge und keine Rohwerte. Die Werte stammen aus einer Zusatzauswertung, die nicht Teil der abgegebenen Arbeit ist.",
+   "kurz": "Vier Maße beschreiben die Form einer Verteilung. Der Median ist der mittlere Wert der sortierten Liste, je die Hälfte der Kanten liegt darüber und darunter. Einzelne Extremwerte verschieben ihn nicht. Der Interquartilsabstand ist die Breite der mittleren Hälfte, vom 25. bis zum 75. Perzentil. Die Schiefe misst die Asymmetrie. Ist sie positiv, reicht ein langer Ausläufer zu hohen Werten. Die Wölbung misst, wie häufig extreme Werte sind, null entspricht einer Normalverteilung. Die Verbindungsbedeutung ist mit einer Schiefe von 26,8 extrem schief, die Komposittemperatur mit 0,07 fast symmetrisch. Deshalb verschneidet die Arbeit Perzentilränge und keine Rohwerte. Die Werte stammen aus einer Zusatzauswertung, die nicht Teil der abgegebenen Arbeit ist.",
    "siehe": [
     "perzentilnormierung",
     "korrelation"
@@ -616,8 +616,7 @@
    "siehe": [
     "absicherung",
     "partielle_korrelation",
-    "konfidenzintervall",
-    "richtwerte"
+    "konfidenzintervall"
    ],
    "formen": [
     "Pearson",
@@ -639,11 +638,10 @@
   },
   "partielle_korrelation": {
    "titel": "Partielle Korrelation und Regressionsmodell",
-   "kurz": "Hängen zwei erklärende Größen selbst zusammen, lässt sich ihre Wirkung nicht an den einfachen Korrelationen ablesen. Baumbedeckung und Versiegelung korrelieren mit r = −0,47. Die partielle Korrelation rechnet die jeweils andere Größe heraus und misst den Zusammenhang, der danach übrig bleibt. Für die Baumbedeckung bei gleicher Versiegelung sind es −0,42, für die Versiegelung bei gleicher Baumbedeckung +0,69. Ein lineares Regressionsmodell schätzt beide Wirkungen zugleich. Standardisierte Gewichte machen Größen mit verschiedenen Einheiten vergleichbar, hier +0,63 für die Versiegelung und −0,30 für die Baumbedeckung. Zusammen erklären beide 67 Prozent der Streuung der Kantentemperatur. Der Varianzinflationsfaktor von 1,28 zeigt, dass sich beide Größen trennen lassen, ab etwa fünf würden die Gewichte unzuverlässig.",
+   "kurz": "Hängen zwei erklärende Größen selbst zusammen, lässt sich ihre Wirkung nicht an den einfachen Korrelationen ablesen. Baumbedeckung und Versiegelung korrelieren mit r = −0,47. Die partielle Korrelation rechnet die jeweils andere Größe heraus und misst den Zusammenhang, der danach übrig bleibt. Für die Baumbedeckung bei gleicher Versiegelung sind es −0,42, für die Versiegelung bei gleicher Baumbedeckung +0,69. Ein lineares Regressionsmodell schätzt beide Wirkungen zugleich. Standardisierte Gewichte machen Größen mit verschiedenen Einheiten vergleichbar, hier +0,63 für die Versiegelung und −0,30 für die Baumbedeckung. Zusammen erklären beide 67 Prozent der Streuung der Kantentemperatur. Der Varianzinflationsfaktor misst, wie stark sich die beiden erklärenden Größen überlappen, hier beträgt er 1,28.",
    "siehe": [
     "korrelation",
-    "raeumliche_regression",
-    "richtwerte"
+    "raeumliche_regression"
    ],
    "formen": [
     "partiellen? Korrelation(?:en)?",
@@ -657,11 +655,10 @@
   },
   "effektstaerke": {
    "titel": "Kruskal-Wallis-Test, Effektstärke und Cliff's δ",
-   "kurz": "Der Kruskal-Wallis-Test prüft, ob sich mehrere Gruppen in ihren Werten unterscheiden. Er rechnet nur mit Rangplätzen und verträgt deshalb schiefe Daten. Bei Tausenden Kanten wird fast jeder noch so kleine Unterschied signifikant, der p-Wert sagt dann wenig. Die Effektstärke beschreibt stattdessen, wie groß der Unterschied ist. ε² ist der Anteil der Rangunterschiede, der auf die Gruppe zurückgeht, ab 0,14 gilt er als groß. Cliff's δ vergleicht zwei Gruppen paarweise. Es ist der Anteil der Paare, in denen die erste Gruppe höher liegt, abzüglich des Anteils, in dem sie niedriger liegt. Für die vier Beschattungsklassen ergibt sich ε² = 0,28, zwischen unbeschatteten und hoch beschatteten Kanten δ = 0,996. Die Mediane der Komposittemperatur sinken dabei um 6,4 K.",
+   "kurz": "Der Kruskal-Wallis-Test prüft, ob sich mehrere Gruppen in ihren Werten unterscheiden. Er rechnet nur mit Rangplätzen und verträgt deshalb schiefe Daten. Bei Tausenden Kanten wird fast jeder noch so kleine Unterschied signifikant, der p-Wert sagt dann wenig. Die Effektstärke beschreibt stattdessen, wie groß der Unterschied ist. ε² ist der Anteil der Rangunterschiede, der auf die Gruppe zurückgeht. Cliff's δ vergleicht zwei Gruppen paarweise. Es ist der Anteil der Paare, in denen die erste Gruppe höher liegt, abzüglich des Anteils, in dem sie niedriger liegt. Für die vier Beschattungsklassen ergibt sich ε² = 0,28, zwischen unbeschatteten und hoch beschatteten Kanten δ = 0,996. Die Mediane der Komposittemperatur sinken dabei um 6,4 K.",
    "siehe": [
     "beschattung_tcd",
-    "permutationstest",
-    "richtwerte"
+    "permutationstest"
    ],
    "formen": [
     "Kruskal-Wallis-Tests?",
@@ -733,8 +730,7 @@
    "siehe": [
     "lst",
     "komposit",
-    "absicherung",
-    "richtwerte"
+    "absicherung"
    ],
    "formen": [
     "mittlere[nr]? Versatz",
@@ -760,11 +756,10 @@
   },
   "bestimmtheitsmass": {
    "titel": "Bestimmtheitsmaß R²",
-   "kurz": "Das Bestimmtheitsmaß gibt an, welcher Anteil der Unterschiede einer Größe sich aus einer oder mehreren anderen Größen erklären lässt. Es reicht von null bis eins und wird meist in Prozent gelesen. Bei einer einzelnen erklärenden Größe ist es das Quadrat des Korrelationskoeffizienten r. Über alle Pixel des Landkreises erklärt die Baumbedeckung mit r = −0,666 rund 44 Prozent der Temperaturunterschiede, die Versiegelung mit r = +0,308 nur 10 Prozent. Das lineare Modell aus beiden Größen erreicht auf den aktiven Kanten R² = 0,67. Der Rest geht auf Einflüsse zurück, die das Modell nicht enthält. Ein hohes Bestimmtheitsmaß zeigt einen engen Zusammenhang, aber keine Ursache.",
+   "kurz": "Das Bestimmtheitsmaß gibt an, welcher Anteil der Unterschiede einer Größe sich aus einer oder mehreren anderen Größen erklären lässt. Es reicht von null bis eins und wird meist in Prozent gelesen. Bei einer einzelnen erklärenden Größe ist es das Quadrat des Korrelationskoeffizienten r. Über alle Pixel des Landkreises erklärt die Baumbedeckung mit r = −0,666 rund 44 Prozent der Temperaturunterschiede, die Versiegelung mit r = +0,308 rund 10 Prozent. Das lineare Modell aus beiden Größen erreicht auf den aktiven Kanten R² = 0,67. Der Rest geht auf Einflüsse zurück, die das Modell nicht enthält.",
    "siehe": [
     "korrelation",
-    "partielle_korrelation",
-    "richtwerte"
+    "partielle_korrelation"
    ],
    "formen": [
     "Bestimmtheitsmaß(?:es)?"
@@ -772,7 +767,7 @@
   },
   "standardabweichung": {
    "titel": "Standardabweichung und Normalverteilung",
-   "kurz": "Die Standardabweichung, abgekürzt σ, misst, wie weit Werte im Mittel um ihren Durchschnitt streuen. Die Normalverteilung ist die symmetrische Glockenkurve, mit der sich zufällige Messfehler meist gut beschreiben lassen. Kleine Abweichungen sind dabei häufig und große selten. Rund zwei Drittel der Werte liegen höchstens eine Standardabweichung vom Mittel entfernt, rund 95 Prozent höchstens zwei. Ein Wert mehr als drei Standardabweichungen über dem Mittel einer Zufallsverteilung gilt deshalb als sehr ungewöhnlich. Im Permutationstest liegen die beobachteten 104 mehrfach belasteten Kanten rund zwölf Standardabweichungen über der Zufallserwartung. In der Monte-Carlo-Simulation ist σ die angenommene Messunsicherheit der Temperatur.",
+   "kurz": "Die Standardabweichung, abgekürzt σ, misst, wie weit Werte im Mittel um ihren Durchschnitt streuen. Die Normalverteilung ist die symmetrische Glockenkurve. Sie ist die übliche Annahme für zufällige Messfehler ohne bekannte Richtung: Kleine Abweichungen sind wahrscheinlicher als große, eine Über- oder Unterschätzung ist gleich wahrscheinlich. Im Permutationstest beträgt die Standardabweichung der Zufallserwartung 5,5 Kanten. In der Monte-Carlo-Simulation ist σ die angenommene Messunsicherheit der Temperatur in Kelvin.",
    "siehe": [
     "permutationstest",
     "monte_carlo",
@@ -786,7 +781,7 @@
   },
   "signifikanz": {
    "titel": "Signifikanz",
-   "kurz": "Ein Ergebnis heißt statistisch signifikant, wenn sein p-Wert unter einer vorher festgelegten Grenze liegt, meist 0,05. Signifikanz sagt nur, dass der Zufall das Ergebnis kaum erklärt. Ob der Effekt groß oder wichtig ist, sagt sie nicht. Mit wachsender Zahl der Beobachtungen wird auch ein winziger Unterschied signifikant. Bei 4.211 Kanten oder 2,36 Millionen Pixeln ist das fast immer der Fall. Hängen benachbarte Beobachtungen zusammen, fällt der p-Wert zusätzlich zu klein aus. Die Zusatzauswertung stützt sich deshalb auf Effektstärken und Konfidenzintervalle.",
+   "kurz": "Ein Ergebnis heißt statistisch signifikant, wenn sein p-Wert unter einer vorher festgelegten Grenze liegt. Signifikanz sagt nur, dass der Zufall das Ergebnis kaum erklärt. Ob der Effekt groß oder wichtig ist, sagt sie nicht. Bei 4.211 Kanten oder 2,36 Millionen Pixeln wird praktisch jeder Zusammenhang formal signifikant. Hängen benachbarte Beobachtungen zusammen, fällt der p-Wert zusätzlich zu optimistisch aus. Die Zusatzauswertung stützt sich deshalb auf Effektstärken und Konfidenzintervalle.",
    "siehe": [
     "permutationstest",
     "effektstaerke",
@@ -794,19 +789,6 @@
    ],
    "formen": [
     "Signifikanz(?:tests?)?"
-   ]
-  },
-  "richtwerte": {
-   "titel": "Richtwerte zur Einordnung statistischer Kennwerte",
-   "kurz": "Ob ein Kennwert klein oder groß ist, hängt vom Fach und von der Frage ab. Für eine erste Einordnung gibt es Faustregeln. Ein Korrelationskoeffizient gilt ab einem Betrag von etwa 0,3 als schwach, ab 0,5 als mittel und ab 0,7 als stark. ε² gilt ab 0,01 als klein, ab 0,06 als mittel und ab 0,14 als groß, Cliff's δ ab 0,15, 0,33 und 0,47. Ein Varianzinflationsfaktor über fünf gilt als kritisch. Die Konkordanz nach Lin gilt erst ab etwa 0,9 als ausreichend, um eine Messung durch eine andere zu ersetzen. Die Diagramme zu den Schritten 33 bis 42 zeigen jeden Wert auf einer solchen Skala. Die Farbe der Zone zeigt, ob der Wert die Aussage der Arbeit stützt, sie nur mit Einschränkung stützt oder eine Grenze markiert. Die Grenzen sind Konventionen und keine scharfen Schwellen. In der Arbeit sind sie nicht mit einer Quelle belegt.",
-   "siehe": [
-    "korrelation",
-    "effektstaerke",
-    "fehlermasse"
-   ],
-   "formen": [
-    "Faustregeln?",
-    "Richtwerten?"
    ]
   }
  },

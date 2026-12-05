@@ -114,9 +114,6 @@ SCHAUBILD = {
     # Erklaerer und Animationen im Handbuch (Dijkstra, Sperrung, Saum, Index, Komposit)
     "weg": H.WARM, "umweg": "#7570b3", "fest": "#1b9e77", "aktuell": "#e6ab02", "gesperrt": "#d7191c",
     "kreis": "#8a8f98", "saum": "#53dfdd", "wolke": "#9aa3ad",
-    # Einordnung statistischer Kennwerte (Statistik-Diagramme, Schritte 33 bis 42): stuetzt, mit Einschraenkung,
-    # Grenze, ohne Wertung
-    "bewertung_gut": "#1b9e77", "bewertung_mittel": "#e6ab02", "bewertung_kritisch": "#d7191c", "bewertung_neutral": "#9aa3ad",
 }
 
 
