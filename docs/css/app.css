@@ -499,6 +499,22 @@ a.hb-auto:hover, a.gl-link:hover, a.hb-auto:focus-visible, a.gl-link:focus-visib
 .stat-spur { height: 10px; background: var(--bg2, var(--bg3)); border-radius: 3px; overflow: hidden; }
 .stat-fuellung { display: block; height: 100%; }
 .stat-zahl { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg2); }
+/* Ampel nach den Aussagen der frueheren Fassung (Abschnitt 5.7, Anhang C), Farben aus dem Farbschema (bewertung_*) */
+.stat-ampel { margin: 6px 0 10px; padding: 6px 8px 3px; border-left: 4px solid var(--bg3); background: var(--bg2, transparent); border-radius: 0 4px 4px 0; max-width: 520px; }
+.stat-ampel-kopf { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.stat-lampen { display: inline-flex; gap: 3px; padding: 3px 4px; border-radius: 9px; background: var(--bg3); flex: none; }
+.stat-lampe { width: 10px; height: 10px; border-radius: 50%; opacity: 0.18; }
+.stat-lampe.an { opacity: 1; box-shadow: 0 0 0 1.5px var(--bg); }
+.stat-skala { position: relative; display: flex; height: 18px; margin-top: 12px; border-radius: 4px; }
+.stat-zone { flex: none; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; line-height: 1; color: var(--fg); opacity: 0.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+.stat-zone:first-of-type { border-radius: 4px 0 0 4px; }
+.stat-zone:nth-last-child(2) { border-radius: 0 4px 4px 0; }
+.stat-zone.aktiv { opacity: 1; font-weight: 700; color: #fff; text-shadow: 0 0 2px rgba(0, 0, 0, 0.55); }
+.stat-zeiger { position: absolute; top: -9px; width: 0; height: 0; margin-left: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--fg); }
+.stat-grenzen { position: relative; height: 14px; font-size: 10.5px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.stat-grenzen > span { position: absolute; top: 1px; transform: translateX(-50%); }
+.stat-ampel > p { margin: 3px 0 2px; font-size: 13px; }
+.stat-ampel-quelle { font-size: 11px; color: var(--fg2); margin-bottom: 2px; }
 .profil-leinwand { cursor: pointer; }
 .dj-kante.klickbar, .dj-knoten.zentrum { cursor: pointer; }
 .dj-kante.klickbar:hover path:last-of-type { filter: brightness(1.15); stroke-width: 7; }
