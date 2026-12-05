@@ -633,7 +633,8 @@
    ],
    "formen": [
     "Konfidenzintervalls?",
-    "Bootstrap"
+    "Bootstrap",
+    "nach Fisher"
    ]
   },
   "partielle_korrelation": {
@@ -650,7 +651,8 @@
     "Varianzinflationsfaktors?",
     "standardisierten? Gewichte",
     "Kollinearität",
-    "Multikollinearität"
+    "Multikollinearität",
+    "VIF"
    ]
   },
   "effektstaerke": {
@@ -692,7 +694,8 @@
    "formen": [
     "geographisch gewichtete[nr]? Regression",
     "Lag-Modells?",
-    "Fehlermodells?"
+    "Fehlermodells?",
+    "lokale[ns]? R²"
    ]
   },
   "permutationstest": {
@@ -789,6 +792,54 @@
    ],
    "formen": [
     "Signifikanz(?:tests?)?"
+   ]
+  },
+  "retrieval": {
+   "titel": "Retrieval-Unsicherheit",
+   "kurz": "Retrieval heißt das Verfahren, mit dem aus den rohen Satellitenmessungen eine Oberflächentemperatur in Kelvin bestimmt wird. Die Retrieval-Unsicherheit ist der Fehler, den diese Bestimmung selbst mitbringt. Als plausibel gelten in der Fernerkundung Werte von einigen Zehntel bis zu wenigen Kelvin. Die Monte-Carlo-Simulation rechnet mit 0,5, 1, 2 und 4,5 K. Der größte Wert entspricht keiner typischen Retrieval-Unsicherheit mehr, sondern der Abweichung zwischen Landsat und ECOSTRESS. Er dient als bewusst pessimistische Obergrenze.",
+   "siehe": [
+    "monte_carlo",
+    "lst",
+    "fehlermasse"
+   ],
+   "formen": [
+    "Retrieval(?:-Unsicherheit)?"
+   ]
+  },
+  "ausgleichsgerade": {
+   "titel": "Ausgleichsgerade",
+   "kurz": "Die Ausgleichsgerade wird so durch eine Punktwolke gelegt, dass die Summe der quadrierten Abstände der Punkte zur Geraden in senkrechter Richtung am kleinsten ist. Das Verfahren heißt deshalb Methode der kleinsten Quadrate. Die Steigung der Geraden gibt an, um wie viel sich die Größe auf der senkrechten Achse im Mittel ändert, wenn die Größe auf der waagerechten Achse um eine Einheit zunimmt. Wie eng die Punkte an der Geraden liegen, misst der Korrelationskoeffizient r.",
+   "siehe": [
+    "korrelation",
+    "bestimmtheitsmass"
+   ],
+   "formen": [
+    "Ausgleichsgeraden?",
+    "kleinsten Quadrate"
+   ]
+  },
+  "ecostress": {
+   "titel": "ECOSTRESS",
+   "kurz": "Thermischer Aufnahmesensor an der Internationalen Raumstation. Anders als ein Satellit auf fester Umlaufbahn überfliegt er das Gebiet zu wechselnden Tageszeiten. Die Arbeit nutzt das Produkt ECO_L2T_LSTE.002 mit 70 m Auflösung. Aus 123 Aufnahmen an 32 Tagen entstand ein eigenständiges Komposit, dessen Temperaturserie mit der Landsat-Temperaturserie verglichen wurde. Es dient als sensorunabhängige Gegenmessung zur Komposittemperatur.",
+   "siehe": [
+    "landsat",
+    "lst",
+    "fehlermasse"
+   ],
+   "formen": [
+    "ECOSTRESS"
+   ]
+  },
+  "landsat": {
+   "titel": "Landsat 8 und 9",
+   "kurz": "Die Satelliten Landsat 8 und 9 von USGS und NASA liefern die Oberflächentemperatur der Arbeit. Genutzt wird das Thermalband ST_B10 aus Collection 2, Level 2. Die Analyse beruht auf 103 Szenen an 53 Aufnahmeterminen zwischen dem 08.09.2016 und dem 10.07.2026, davon gehen 50 in die Kompositbildung ein. Der Landkreis liegt auf zwei Kachelzeilen desselben Orbits, deshalb entfallen auf jeden Überflug zwei Szenen. Landsat überfliegt den Landkreis am Vormittag und verfehlt das tägliche Temperaturmaximum. Für die Rangfolge der Kanten ist das unerheblich, für absolute Aussagen nicht.",
+   "siehe": [
+    "lst",
+    "komposit",
+    "ecostress"
+   ],
+   "formen": [
+    "Landsat"
    ]
   }
  },
