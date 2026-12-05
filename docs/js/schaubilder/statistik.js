@@ -189,7 +189,8 @@
     box.appendChild(U.el('div', { class: 'stat-ampel-kopf' }, lampen, U.el('span', { html: `<strong>${a.titel}</strong>${a.wert ? ': ' + a.wert : ''}` })));
     if (skala) box.append(...skala);
     if (text) box.appendChild(U.el('p', { html: text }));
-    box.appendChild(U.el('div', { class: 'stat-ampel-quelle' }, ton === 'aus' ? 'Die frühere Fassung der Arbeit trifft hierzu keine Aussage.' : (a.quelleVoll || `Einordnung nach ${a.quelle || 'Anhang C'} der früheren Fassung der Arbeit.`)));
+    // Quellenzeile nur noch bei dunkler Ampel; quelle/quelleVoll bleiben im Code als Beleg der Einordnung
+    if (ton === 'aus') box.appendChild(U.el('div', { class: 'stat-ampel-quelle' }, 'Die frühere Fassung der Arbeit trifft hierzu keine Aussage.'));
     R.info.appendChild(box);
   }
   function balken(liste, max, farbe, d) {
